@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C107146",
+  "confidence": "high",
+  "reason": "C107146 is the only candidate with an exact surname, exact first name and ZIP match; the other two share the surname and ZIP but their first names conflict with the check.",
+  "review_question": null,
+  "amount_to_record": 35.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1029,
+  "output_tokens": 351,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

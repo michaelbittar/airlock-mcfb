@@ -1,0 +1,30 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105732",
+  "confidence": "high",
+  "reason": "Slip ID and barcode both give C105732, and the surname, first name and ZIP on the check all agree; C105792 shares the surname and ZIP but its first name conflicts with the check.",
+  "review_question": null,
+  "amount_to_record": 25.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Needs staff decision",
+  "actions": [
+   {
+    "type": "address_change",
+    "detail": "Slip note says the new address is on the back of the reply slip; read the new address from the paper slip and update C105732."
+   },
+   {
+    "type": "fund_designation",
+    "detail": "Memo reads 'for the kids' but does not name a fund; staff should decide whether to restrict the gift (for example, to the Backpack program) or record it as General operating."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 814,
+  "output_tokens": 495,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

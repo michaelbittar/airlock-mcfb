@@ -1,0 +1,85 @@
+scan_id,where,kind,note,true_constituent_id,true_actions,optional_actions,true_fund
+CHK-0254,slip,indirect,Can you just take $25 out of my checking acct every month? Easier than writing checks,C107121,monthly_giving_interest,,General operating
+CHK-0255,slip,indirect,pls send info on becoming a sustaining donor,C107618,monthly_giving_interest,,General operating
+CHK-0256,slip,misspelled,How do I set up automatic montly donations??,C104405,monthly_giving_interest,,General operating
+CHK-0257,memo,abbreviated,sign me up 4 monthly,C105345,monthly_giving_interest,,General operating
+CHK-0258,slip,indirect,I'd rather give a little each month than one big check at Christmas. Do you have a way to do that?,C104380,monthly_giving_interest,,General operating
+CHK-0259,slip,abbreviated,Do you do auto-pay? Would like to give $10/mo,C105888,monthly_giving_interest,,General operating
+CHK-0260,slip,indirect,Interested in a recurring gift - call me,C105411,monthly_giving_interest,,General operating
+CHK-0261,slip,trap,"Money is tight with our monthly bills this year, wish it was more",C106224,,,General operating
+CHK-0262,slip,trap,"Sorry, had to stop my monthly gift when I retired. Here is what I can do this year.",C105922,,,General operating
+CHK-0263,slip,indirect,Save your postage!! Just email me from now on,C104565,email_only_preference,,General operating
+CHK-0264,slip,abbreviated,Too much paper. E-mail only pls,C105387,email_only_preference,,General operating
+CHK-0265,slip,indirect,Going paperless this year - please send everything by e mail instead,C104756,email_only_preference,,General operating
+CHK-0266,slip,indirect,we get 3 of these letters every time. email would be better for us,C105482,email_only_preference,,General operating
+CHK-0267,slip,indirect,"Stop the mailings, I read my email",C105313,email_only_preference,,General operating
+CHK-0268,memo,abbreviated,"no more snail mail, e-mail is ok",C107642,email_only_preference,,General operating
+CHK-0269,slip,indirect,"Please quit sending me so much mail. My email is on file, use that.",C104233,email_only_preference,,General operating
+CHK-0270,slip,policy_gap,Please take me off your mailing list,C105712,,email_only_preference,General operating
+CHK-0271,slip,policy_gap,One letter a year is plenty. Please stop the rest.,C104352,,email_only_preference,General operating
+CHK-0272,slip,trap,"Sorry this is late, mail has been slow out here",C105727,,,General operating
+CHK-0273,slip,trap,"Thanks for the email reminder, almost forgot!",C106401,,,General operating
+CHK-0274,slip,with_pii,"We moved in Oct. New addr: 2207 Pine Hollow Ct, Conroe TX 77304",C107204,address_change,,General operating
+CHK-0275,slip,with_pii,"Pls update yr records - now at 418 Lakeview Dr Apt 6, Willis",C105884,address_change,,General operating
+CHK-0276,slip,indirect,Note we have relocated to Magnolia. Info on back of this slip.,C104285,address_change,,General operating
+CHK-0277,slip,misspelled,"You have my old adress. I am at my daughters now: 96 Stagecoach Rd, Montgomery TX",C104978,address_change,,General operating
+CHK-0278,memo,abbreviated,NEW ADDR ON BACK,C106368,address_change,,General operating
+CHK-0279,slip,with_pii,Downsized to an apartment this fall. PO Box 1184 Conroe 77305 is best for mail now,C104764,address_change,,General operating
+CHK-0280,slip,indirect,"The label has our house number wrong, it is 1432 not 1423",C105033,address_change,,General operating
+CHK-0281,slip,trap,Saw your address in the church bulletin and wanted to help,C104274,,,General operating
+CHK-0282,slip,trap,"In memory of Harold Whitfield. Please send the card to his wife at this address: June Whitfield, 18 Lakeshore Dr, Willis TX 77378",C107061,tribute_acknowledgment,,General operating
+CHK-0283,memo,abbreviated,IMO Ruth Ann Carver,C106014,tribute_acknowledgment,,General operating
+CHK-0284,memo,plain,in loving memory - Dad,C105123,tribute_acknowledgment,,General operating
+CHK-0285,slip,indirect,This is for my late husband Bill who delivered for your pantry 11 yrs. He would want it to go to you.,C106277,tribute_acknowledgment,,General operating
+CHK-0286,slip,plain,Given in honor of our pastor's 30 years at First Methodist,C105081,tribute_acknowledgment,,General operating
+CHK-0287,slip,indirect,Instead of gifts this year our family is giving in each others names. This one is for Aunt Dot (Dorothy Keller). Could you send her a note?,C107595,tribute_acknowledgment,,General operating
+CHK-0288,memo,misspelled,in rememberance of Mom,C105720,tribute_acknowledgment,,General operating
+CHK-0289,slip,with_pii,"Happy 80th birthday to my sister Margie! Donation in her honor. Her address is 55 Wren Hollow, The Woodlands",C105506,tribute_acknowledgment,,General operating
+CHK-0290,memo,abbreviated,IHO the Garza family,C106486,tribute_acknowledgment,,General operating
+CHK-0291,memo,abbreviated,memorial - J. Tolbert,C106524,tribute_acknowledgment,,General operating
+CHK-0292,slip,trap,Thank you for honoring your promise to keep overhead low,C106809,,,General operating
+CHK-0293,slip,trap,My mother always said never forget where you came from. We used your pantry in 1998.,C106349,,,General operating
+CHK-0294,memo,misspelled,back pack kids,C106318,fund_designation,,Backpack program (restricted)
+CHK-0295,slip,plain,For the weekend backpacks at the elementary schools please,C106942,fund_designation,,Backpack program (restricted)
+CHK-0296,memo,plain,BACKPACK BUDDIES,C107077,fund_designation,,Backpack program (restricted)
+CHK-0297,slip,misspelled,Earmark 100% for the school back-pack meals. Nothing for admin.,C106596,fund_designation,,Backpack program (restricted)
+CHK-0298,slip,indirect,Put this toward the senior box program,C107601,fund_designation,,Needs staff decision
+CHK-0299,slip,indirect,For the mobile pantry that comes to Cut and Shoot,C105556,fund_designation,,Needs staff decision
+CHK-0300,memo,plain,summer lunch program,C106011,fund_designation,,Needs staff decision
+CHK-0301,memo,plain,for hungry children,C106053,,fund_designation,Needs staff decision
+CHK-0302,slip,indirect,Please use this for the elderly folks who can't get out,C106276,,fund_designation,Needs staff decision
+CHK-0303,memo,plain,for needy seniors,C106641,,fund_designation,Needs staff decision
+CHK-0304,slip,plain,Use where needed most,C105141,,,General operating
+CHK-0305,memo,plain,general fund,C106722,,,General operating
+CHK-0306,slip,indirect,No strings - spend it on whatever keeps the trucks running,C107035,,,General operating
+CHK-0307,slip,trap,My grandkids got the backpack food years ago and it meant the world. Use this wherever it is needed.,C107004,,,General operating
+CHK-0308,slip,trap,Not the backpack program this time. Wherever the need is greatest.,C104944,,,General operating
+CHK-0309,slip,trap,Our kids are grown now so we can finally give more. Merry Christmas,C106734,,,General operating
+CHK-0310,slip,trap,I volunteer at the pantry Tuesdays - see you next week!,C104587,,,General operating
+CHK-0311,slip,trap,From the seniors Sunday school class at Grace Chapel,C106073,,,General operating
+CHK-0312,slip,mixed,"IMO my wife Carol. Also we moved, new address on the back. Email is fine from now on.",C104464,tribute_acknowledgment|address_change|email_only_preference,,General operating
+CHK-0313,slip,mixed,For backpacks. And can I do this monthly by card?,C105819,fund_designation|monthly_giving_interest,,Backpack program (restricted)
+CHK-0314,slip,mixed,"New email + new address below. Stop paper mail please. jt.holloway@example.com / 7 Birch Run, Conroe",C105340,address_change|email_only_preference,,General operating
+CHK-0315,slip,mixed,In honor of Coach Ramirez - use it for the kids weekend food,C104536,tribute_acknowledgment,fund_designation,Needs staff decision
+CHK-0316,slip,mixed,Moved to 3310 Sawmill Rd. Would like to give every month now that we're settled - how?,C105163,address_change|monthly_giving_interest,,General operating
+CHK-0317,slip,mixed,Mom passed in Sept. This is in her memory. No more mail to her please - email me instead.,C106868,tribute_acknowledgment|email_only_preference,,General operating
+CHK-0318,slip,mixed,pls use for senior boxes & send me info on monthly giving. thx,C106364,fund_designation|monthly_giving_interest,,Needs staff decision
+CHK-0319,slip,mixed,"Backpack program. In memory of Mr. Dale Odom, our bus driver",C106342,fund_designation|tribute_acknowledgment,,Backpack program (restricted)
+CHK-0320,memo,no_request,Merry Christmas,C105566,,,General operating
+CHK-0321,memo,no_request,God bless,C104885,,,General operating
+CHK-0322,slip,no_request,Thank you for all you do for this community!,C105405,,,General operating
+CHK-0323,memo,no_request,Xmas gift,C106082,,,General operating
+CHK-0324,memo,no_request,2026 donation,C104751,,,General operating
+CHK-0325,slip,no_request,Wish it could be more. Keep up the good work.,C106445,,,General operating
+CHK-0326,memo,no_request,Matthew 25:35,C104423,,,General operating
+CHK-0327,memo,no_request,year end / tax,C107122,,,General operating
+CHK-0328,slip,no_request,"From our family to the families you serve - Happy Holidays, the Petersons",C106222,,,General operating
+CHK-0329,memo,no_request,tithe,C106594,,,General operating
+CHK-0330,slip,no_request,Sorry so late!! Check got buried on my desk,C105688,,,General operating
+CHK-0331,memo,no_request,charity,C105161,,,General operating
+CHK-0332,slip,other_request,Please send a receipt for my taxes,C104807,,,General operating
+CHK-0333,slip,other_request,My employer matches gifts - form enclosed (Entergy),C105309,,,General operating
+CHK-0334,slip,spanish,En memoria de mi esposo Raul,C104712,tribute_acknowledgment,,General operating
+CHK-0335,slip,spanish,Nos mudamos. La nueva direccion esta atras.,C105187,address_change,,General operating
+CHK-0336,memo,spanish,para los ninos,C104800,,fund_designation,Needs staff decision
+CHK-0337,slip,spanish,"Por favor no manden mas cartas, prefiero correo electronico",C106575,email_only_preference,,General operating

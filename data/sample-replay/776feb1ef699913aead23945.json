@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105790",
+  "confidence": "high",
+  "reason": "Slip ID and barcode both give C105790, and the surname is exact, the initial fits and the ZIP agrees; C106565 has the same name evidence but no ID tie.",
+  "review_question": null,
+  "amount_to_record": 300.0,
+  "amount_note": "Written and numeric amounts agree at $300; this is higher than the donor's previous largest gift of $35.",
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": [
+   {
+    "type": "tribute_acknowledgment",
+    "detail": "Memo says 'in memory'; no honoree name survived redaction, so check the paper check and slip for who the gift honors and any acknowledgment recipient."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1314,
+  "output_tokens": 425,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

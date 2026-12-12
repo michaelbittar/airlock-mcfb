@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C105438",
+  "confidence": "low",
+  "reason": "The only candidate, C105438 (a two-person household), matches the surname and ZIP and the amount is typical for it, but the first name on the check matches neither person on the record and there is no slip or barcode ID.",
+  "review_question": "Is the check writer a member of household C105438 (same surname and ZIP, but a different first name from both people on the record), or a different donor who needs a new record?",
+  "amount_to_record": 110.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Memo restricts the gift to the backpack program."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 533,
+  "output_tokens": 243,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

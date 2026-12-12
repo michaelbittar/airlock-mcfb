@@ -1,0 +1,8 @@
+{
+  "note": "The rebuilt airlock (eight kinds and the word list) as measured at 12:51 on Dec 12, 2026, before the rules of D19 were added. That version of the code is not kept as a separate file, so this is a recorded figure, not one a script reproduces. Source: docs/BUILD_LOG.md and docs/DATA_RULES.md, 'What was tested'.",
+  "label": "Second build",
+  "cases": 377,
+  "cases_leaked": 39,
+  "secrets_leaked": 42,
+  "blocked": 8
+}

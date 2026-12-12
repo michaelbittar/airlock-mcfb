@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C107690",
+  "confidence": "low",
+  "reason": "The slip ID gives C107690, and its first name and ZIP agree with the check, but its surname does not match; C106684 matches the surname and first name but not the ZIP; C105328 matches the surname and ZIP but has a different first name.",
+  "review_question": "The check surname does not match C107690, the household record on the reply slip. Is the check writer a member of household C107690, for example under a different or changed surname? Or does the gift belong to C106684 (same name, different ZIP) or to the household of C105328 (same surname and ZIP, different first name)?",
+  "amount_to_record": 195.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1030,
+  "output_tokens": 625,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

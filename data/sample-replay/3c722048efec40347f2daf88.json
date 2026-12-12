@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105619",
+  "confidence": "high",
+  "reason": "The slip ID gives C105619, and that record's surname, first name and ZIP all agree with the check; household C105672 shares the names but not the ZIP, and C107029 has a conflicting first name.",
+  "review_question": null,
+  "amount_to_record": 180.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1036,
+  "output_tokens": 303,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C104722",
+  "confidence": "high",
+  "reason": "Slip ID gives C104722, and the surname, first name and ZIP on the check all agree with that record; the other candidate, C104738, has a conflicting first name.",
+  "review_question": null,
+  "amount_to_record": 250.0,
+  "amount_note": "Written and numeric amounts agree at 250.00. This is above the donor's largest past gift of 205.00, although the matcher rated it typical.",
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "tribute_acknowledgment",
+    "detail": "Memo says 'in memory'. The honoree's name is not visible in the redacted text, so read it from the paper check or slip before sending any acknowledgment."
+   },
+   {
+    "type": "fund_designation",
+    "detail": "Slip note says 'Use for Backpack program'. Restrict the gift to the Backpack program."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 801,
+  "output_tokens": 468,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

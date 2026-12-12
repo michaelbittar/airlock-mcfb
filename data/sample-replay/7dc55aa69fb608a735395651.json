@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105780",
+  "confidence": "high",
+  "reason": "C105780 is the only candidate with an exact surname, an exact first name and a matching ZIP. C106575 shares the surname and ZIP but its first name conflicts with the check, so it is likely another household member. The $165 gift is higher than C105780 has ever given, but that does not outweigh the name and ZIP evidence.",
+  "review_question": null,
+  "amount_to_record": 165.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 779,
+  "output_tokens": 426,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

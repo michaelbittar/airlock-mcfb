@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105229",
+  "confidence": "high",
+  "reason": "The barcode gives C105229, and that record's surname is an exact match, the initial on the check fits and the ZIP agrees; the $50 gift is typical for this household. No other candidate fits as well: C105449's ZIP differs and C104501's first name conflicts.",
+  "review_question": null,
+  "amount_to_record": 50.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1047,
+  "output_tokens": 287,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 2731
+ }
+}

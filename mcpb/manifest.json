@@ -1,0 +1,68 @@
+{
+  "manifest_version": "0.4",
+  "name": "airlock",
+  "display_name": "Airlock: mailed checks to donor IDs",
+  "version": "0.2.0",
+  "description": "Match mailed checks to Raiser's Edge donor IDs with Claude. Donor names, addresses, ZIPs and check numbers never leave this computer.",
+  "long_description": "Built for the Montgomery County Food Bank's Development team.\n\nSave the day's check-scan file and Raiser's Edge export as usual, then ask Claude: **\"Match today's checks with Airlock.\"**\n\n- Airlock reads the exports on this computer and matches names locally.\n- Claude sees only donor IDs, match clues, amounts and giving patterns, never a name, address, ZIP or check number. Every answer Airlock gives Claude passes a leak guard.\n- A check is marked ready only when two independent keys agree: Airlock's rules and Claude. Everything else comes to you with a specific question, and you can answer in the chat.\n- You get an Excel keying sheet, follow-ups for Donor Relations, and deposit totals for Accounting.\n\nNothing is ever written into Raiser's Edge. You key every gift.",
+  "author": {
+    "name": "Airlock team, Houston Claude Code Impact Lab"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "uv",
+    "entry_point": "main.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "--no-dev", "main.py"],
+      "env": {
+        "AIRLOCK_EXPORTS": "${user_config.exports_folder}",
+        "AIRLOCK_HOME": "${user_config.results_folder}"
+      }
+    }
+  },
+  "tools": [
+    {"name": "find_check_files", "description": "Find the check-scan and Raiser's Edge export files on this computer (names and dates only)"},
+    {"name": "start_deposit", "description": "Prepare a deposit: match names locally and build name-free evidence"},
+    {"name": "get_checks", "description": "One page of name-free evidence for Claude to decide"},
+    {"name": "record_decisions", "description": "Save Claude's decision for each check"},
+    {"name": "finish_deposit", "description": "Apply the two-key check and save the Excel keying sheet"},
+    {"name": "review_queue", "description": "The checks that still need you, with the evidence for each"},
+    {"name": "resolve_checks", "description": "Save your own decisions, by donor ID, and update the keying sheet"},
+    {"name": "list_deposits", "description": "Recent deposits, to pick up earlier work"},
+    {"name": "open_results", "description": "Open the keying sheet, report or folder"}
+  ],
+  "prompts": [
+    {
+      "name": "match_checks",
+      "description": "Match today's mailed checks to donor IDs",
+      "text": "Use Airlock to match today's mailed checks. Find the export files and check with me which ones to use. Then decide every check, save the keying sheet, and tell me in plain words what's ready to key and what needs me."
+    },
+    {
+      "name": "review_checks",
+      "description": "Go through the checks that still need me",
+      "text": "Use Airlock to go through the checks that still need me, one at a time. If you don't know which deposit, show me my recent deposits first."
+    }
+  ],
+  "user_config": {
+    "exports_folder": {
+      "type": "directory",
+      "title": "Where you save the exports",
+      "description": "The folder you save the check-scan file and Raiser's Edge exports in. Airlock also looks in Downloads, Desktop and Documents.",
+      "default": "${HOME}/Downloads",
+      "required": false
+    },
+    "results_folder": {
+      "type": "directory",
+      "title": "Where to save results",
+      "description": "Airlock saves each deposit's keying sheet here, in a folder named by date.",
+      "default": "${DOCUMENTS}/Airlock",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {"python": ">=3.12"}
+  },
+  "keywords": ["food bank", "donations", "checks", "donor matching", "privacy"]
+}

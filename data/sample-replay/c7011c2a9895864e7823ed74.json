@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "NEW",
+  "donor_id": null,
+  "confidence": "high",
+  "reason": "The local matcher found no candidate records and the reply slip carries no donor ID, so search Raiser's Edge first and create a new record if none is found.",
+  "review_question": null,
+  "amount_to_record": 65.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 281,
+  "output_tokens": 134,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

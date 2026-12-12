@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+
+# python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# generated. On a staff machine out/ and .cache/ hold real donor IDs, so they never go into git.
+# The three eval files below are built only from the invented sample and stress data.
+out/*
+!out/leak_eval.json
+!out/stress_eval.json
+!out/stress_eval_rows.csv
+.cache/
+
+# local-only
+reference/
+prompt.md
+.DS_Store

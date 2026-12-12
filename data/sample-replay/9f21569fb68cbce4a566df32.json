@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C105187",
+  "confidence": "low",
+  "reason": "The slip ID gives C105187, whose first name and ZIP match the check but whose surname does not; C105964 and C107588 share the check's surname and ZIP but have a different first name, so no candidate fits fully.",
+  "review_question": "Is the check writer the person on C105187 under a changed surname (update the record), a member of household C105964 or C107588 who used someone else's slip, or a new donor?",
+  "amount_to_record": 270.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1039,
+  "output_tokens": 466,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

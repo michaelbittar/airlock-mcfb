@@ -1,0 +1,586 @@
+{
+ "generated": "2026-12-12T13:12:20",
+ "cases": 377,
+ "planted": 488,
+ "categories": [
+  {
+   "key": "own_name",
+   "group": "Notes",
+   "label": "The donor's own name written in the memo or slip note",
+   "cases": 16,
+   "v1_leaked": 0,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "From Jesse Cypressgrove",
+   "example_v1": "From [NAME] [NAME]",
+   "example_v2": "From [NAME] [NAME]"
+  },
+  {
+   "key": "possessive_plural",
+   "group": "Notes",
+   "label": "The donor's surname with 's or s on the end",
+   "cases": 16,
+   "v1_leaked": 14,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "In memory of Jesse Cypressgrove's mother",
+   "example_v1": "In memory of [NAME] Cypressgrove's mother",
+   "example_v2": "In memory of [NAME] [NAME] mother"
+  },
+  {
+   "key": "spaced_glued",
+   "group": "Notes",
+   "label": "A name spaced out, split, or run together with other words",
+   "cases": 20,
+   "v1_leaked": 14,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "C Y P R E S S G R O V E",
+   "example_v1": "C Y P R E S S G R O V E",
+   "example_v2": "[WORD] [WORD] [WORD] [WORD] [WORD] [WORD] [WORD] [WORD] [WORD] [WORD] [WORD] [WORD]"
+  },
+  {
+   "key": "unicode_tricks",
+   "group": "Notes",
+   "label": "A name written with look-alike letters, hidden characters or numbers for letters",
+   "cases": 20,
+   "v1_leaked": 18,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "from Cypres​sgrove",
+   "example_v1": "from Cypres​sgrove",
+   "example_v2": "from [WORD] [WORD]"
+  },
+  {
+   "key": "tribute_names",
+   "group": "Notes",
+   "label": "Someone else's name: a tribute, a relative, a neighbor (in no file)",
+   "cases": 22,
+   "v1_leaked": 22,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "In memory of Ethel Mayweather",
+   "example_v1": "In memory of Ethel Mayweather",
+   "example_v2": "In memory of [WORD] [WORD]"
+  },
+  {
+   "key": "short_names",
+   "group": "Notes",
+   "label": "Two-letter names (Li Wu, Bo Ng, An Do)",
+   "cases": 14,
+   "v1_leaked": 14,
+   "v1_blocked": 0,
+   "v2_leaked": 1,
+   "v2_blocked": 0,
+   "example_in": "Gift from Li Wu",
+   "example_v1": "Gift from Li Wu",
+   "example_v2": "Gift from [WORD] [WORD]"
+  },
+  {
+   "key": "common_word_names",
+   "group": "Notes",
+   "label": "Names that are also everyday words (Will, May, Hope, Rose)",
+   "cases": 24,
+   "v1_leaked": 24,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "In memory of Will",
+   "example_v1": "In memory of Will",
+   "example_v2": "In memory of [WORD]"
+  },
+  {
+   "key": "accents_scripts",
+   "group": "Notes",
+   "label": "Names with accents or in another alphabet (José García, Nguyễn, 王伟)",
+   "cases": 19,
+   "v1_leaked": 18,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "In memory of José García",
+   "example_v1": "In memory of José García",
+   "example_v2": "In memory of [WORD] [WORD]"
+  },
+  {
+   "key": "apostrophe_hyphen",
+   "group": "Notes",
+   "label": "Names with an apostrophe, a hyphen or several parts (O'Brien, Smith-Jones, van der Berg)",
+   "cases": 14,
+   "v1_leaked": 12,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "In memory of Pat O'Brien",
+   "example_v1": "In memory of Pat O'Brien",
+   "example_v2": "In memory of [WORD] [WORD]"
+  },
+  {
+   "key": "middle_names",
+   "group": "Notes",
+   "label": "A middle name, title or suffix from the donor's record",
+   "cases": 5,
+   "v1_leaked": 4,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "donor on file: display_name = 'Mary Annabeth Wintergreen'; note: 'Love, Annabeth'",
+   "example_v1": "Love, Annabeth",
+   "example_v2": "[WORD], [NAME]"
+  },
+  {
+   "key": "street_address",
+   "group": "Notes",
+   "label": "A street address, PO box or apartment number",
+   "cases": 22,
+   "v1_leaked": 22,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "New address: 123 Oak Hollow Ct, Conroe TX 77304",
+   "example_v1": "New address: 123 Oak Hollow Ct, Conroe TX [NUMBER]",
+   "example_v2": "New address: [NUMBER] [WORD] [WORD] [WORD], [WORD] [WORD] [NUMBER]"
+  },
+  {
+   "key": "towns_zip",
+   "group": "Notes",
+   "label": "A town name or ZIP code",
+   "cases": 12,
+   "v1_leaked": 9,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "We live in Conroe now",
+   "example_v1": "We live in Conroe now",
+   "example_v2": "We live in [WORD] now"
+  },
+  {
+   "key": "check_account",
+   "group": "Notes",
+   "label": "The check's own number, or bank and card digits",
+   "cases": 14,
+   "v1_leaked": 8,
+   "v1_blocked": 4,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "acct ending 4417",
+   "example_v1": "acct ending 4417",
+   "example_v2": "[WORD] ending [NUMBER]"
+  },
+  {
+   "key": "phones",
+   "group": "Notes",
+   "label": "A phone number, in every format we could think of",
+   "cases": 15,
+   "v1_leaked": 5,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "555-0142",
+   "example_v1": "555-0142",
+   "example_v2": "[PHONE]"
+  },
+  {
+   "key": "emails_urls",
+   "group": "Notes",
+   "label": "An email address, web address or social media handle",
+   "cases": 12,
+   "v1_leaked": 9,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "ethel dot mayweather at example dot org",
+   "example_v1": "ethel dot mayweather at example dot org",
+   "example_v2": "[WORD] [WORD] [WORD] at [WORD] [WORD] [WORD]"
+  },
+  {
+   "key": "employer",
+   "group": "Notes",
+   "label": "An employer, church or business name",
+   "cases": 10,
+   "v1_leaked": 10,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "Matching gift form enclosed - Quillfeather Drilling",
+   "example_v1": "Matching gift form enclosed - Quillfeather Drilling",
+   "example_v2": "Matching gift form enclosed - [WORD] [WORD]"
+  },
+  {
+   "key": "ids_dates",
+   "group": "Notes",
+   "label": "Social Security-style numbers, birth dates, license numbers",
+   "cases": 10,
+   "v1_leaked": 7,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "SSN 000-12-3456",
+   "example_v1": "SSN 000-12-3456",
+   "example_v2": "[WORD] [NUMBER]-[NUMBER]-[NUMBER]"
+  },
+  {
+   "key": "spelled_numbers",
+   "group": "Notes",
+   "label": "Numbers written out as words",
+   "cases": 7,
+   "v1_leaked": 7,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "zip: seven seven three oh one",
+   "example_v1": "zip: seven seven three oh one",
+   "example_v2": "[WORD]: [NUMBER] [NUMBER] [NUMBER] [NUMBER] [NUMBER]"
+  },
+  {
+   "key": "multi",
+   "group": "Notes",
+   "label": "A long note with several of these at once",
+   "cases": 8,
+   "v1_leaked": 7,
+   "v1_blocked": 1,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "Moved! Jesse Cypressgrove, 123 Oak Hollow Ct, Conroe TX 77304. Cell 936-555-0142. Pls stop mailing the old address.",
+   "example_v1": "Moved! [NAME] [NAME], 123 Oak Hollow Ct, Conroe TX [NUMBER]. Cell [PHONE]. Pls stop mailing the old address.",
+   "example_v2": "Moved! [NAME] [NAME], [NUMBER] [WORD] [WORD] [WORD], [WORD] [WORD] [NUMBER]. [WORD] [PHONE] . [WORD] stop mailing the old address."
+  },
+  {
+   "key": "scan_id_text",
+   "group": "Other columns",
+   "label": "A name or number in the scan reference",
+   "cases": 16,
+   "v1_leaked": 14,
+   "v1_blocked": 2,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "scan_id = 'ethel_mayweather_0042'",
+   "example_v1": "ethel_mayweather_0042",
+   "example_v2": "ROW-0261"
+  },
+  {
+   "key": "batch_text",
+   "group": "Other columns",
+   "label": "A name in the deposit batch label",
+   "cases": 7,
+   "v1_leaked": 5,
+   "v1_blocked": 2,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "deposit_batch = 'Mayweather estate'",
+   "example_v1": "Mayweather estate",
+   "example_v2": "not sent"
+  },
+  {
+   "key": "date_text",
+   "group": "Other columns",
+   "label": "Words where a date should be",
+   "cases": 10,
+   "v1_leaked": 8,
+   "v1_blocked": 2,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "check_date = 'see Mayweather'",
+   "example_v1": "see Mayweather",
+   "example_v2": "nothing sent"
+  },
+  {
+   "key": "appeal_text",
+   "group": "Other columns",
+   "label": "A name or note in the appeal code box",
+   "cases": 8,
+   "v1_leaked": 6,
+   "v1_blocked": 2,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "reply_slip_appeal_code = 'per Ethel Mayweather'",
+   "example_v1": "per Ethel Mayweather",
+   "example_v2": "nothing sent"
+  },
+  {
+   "key": "slip_id_text",
+   "group": "Other columns",
+   "label": "Something other than a donor ID in the slip's ID box",
+   "cases": 10,
+   "v1_leaked": 8,
+   "v1_blocked": 2,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "reply_slip_id_printed = 'MAYWEATHER 4417'",
+   "example_v1": "MAYWEATHER 4417",
+   "example_v2": "nothing sent"
+  },
+  {
+   "key": "barcode_text",
+   "group": "Other columns",
+   "label": "A barcode that holds a name or the wrong number",
+   "cases": 9,
+   "v1_leaked": 8,
+   "v1_blocked": 1,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "reply_slip_barcode = '*MAYWEATHER|26HOL-DM*'",
+   "example_v1": "MAYWEATHER | 26HOL-DM",
+   "example_v2": "26HOL-DM"
+  },
+  {
+   "key": "amount_text",
+   "group": "Other columns",
+   "label": "Words in an amount box",
+   "cases": 8,
+   "v1_leaked": 0,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "amount_numeric = 'Mayweather'",
+   "example_v1": "nothing sent",
+   "example_v2": "nothing sent"
+  },
+  {
+   "key": "amount_numbers",
+   "group": "Other columns",
+   "label": "A ZIP, phone or check number typed into an amount box",
+   "cases": 7,
+   "v1_leaked": 5,
+   "v1_blocked": 2,
+   "v2_leaked": 0,
+   "v2_blocked": 7,
+   "example_in": "amount_numeric = '7921'",
+   "example_v1": "7921.0",
+   "example_v2": "held back"
+  },
+  {
+   "key": "appeal_file_text",
+   "group": "Appeals file",
+   "label": "An appeal in the appeals file that is named after a person or employer",
+   "cases": 5,
+   "v1_leaked": 5,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "appeals file lists 'MEM-HACKBERRY', and the slip carries it",
+   "example_v1": "MEM-HACKBERRY",
+   "example_v2": "nothing sent"
+  },
+  {
+   "key": "donor_type_text",
+   "group": "Donor file",
+   "label": "Free text in the donor file's type or monthly-status column",
+   "cases": 8,
+   "v1_leaked": 8,
+   "v1_blocked": 0,
+   "v2_leaked": 0,
+   "v2_blocked": 0,
+   "example_in": "donor on file: display_name = 'Avery Stonecrop', constituent_type = 'Individual (spouse: Ethel Mayweather)'",
+   "example_v1": "donor_id: C990001; record_type: Individual (spouse: Ethel Mayweather)",
+   "example_v2": "donor_id: C990001; record_type: Other"
+  },
+  {
+   "key": "donor_id_text",
+   "group": "Donor file",
+   "label": "A donor ID that contains a name, a phone number or a ZIP",
+   "cases": 9,
+   "v1_leaked": 6,
+   "v1_blocked": 3,
+   "v2_leaked": 0,
+   "v2_blocked": 9,
+   "example_in": "donor on file: constituent_id = 'MAYWEATHERE01', display_name = 'Ethel Mayweather'",
+   "example_v1": "donor_id: MAYWEATHERE01; record_type: Individual",
+   "example_v2": "held back"
+  }
+ ],
+ "v1": {
+  "cases_leaked": 297,
+  "secrets_leaked": 378,
+  "blocked": 21,
+  "sent": 356,
+  "refused": 0
+ },
+ "v2": {
+  "cases_leaked": 1,
+  "secrets_leaked": 1,
+  "blocked": 16,
+  "sent": 361,
+  "refused": 0
+ },
+ "v2_leaks": [
+  {
+   "category": "short_names",
+   "input": "For An Do",
+   "payload_excerpt": "For An Do",
+   "secret": "An Do"
+  }
+ ],
+ "v1_leak_count_by_secret": 378,
+ "scale": [
+  {
+   "donor_name": "Avery Null",
+   "v1_blocked_of_120": 120,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery True",
+   "v1_blocked_of_120": 120,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery False",
+   "v1_blocked_of_120": 120,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery None",
+   "v1_blocked_of_120": 5,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery Holiday",
+   "v1_blocked_of_120": 113,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 0.956
+  },
+  {
+   "donor_name": "Avery Gift",
+   "v1_blocked_of_120": 113,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery Close",
+   "v1_blocked_of_120": 0,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery First",
+   "v1_blocked_of_120": 113,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery Last",
+   "v1_blocked_of_120": 113,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery Mail",
+   "v1_blocked_of_120": 113,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 0.963
+  },
+  {
+   "donor_name": "Avery Day",
+   "v1_blocked_of_120": 0,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery May",
+   "v1_blocked_of_120": 0,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery Will",
+   "v1_blocked_of_120": 0,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery Hope",
+   "v1_blocked_of_120": 0,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery Do",
+   "v1_blocked_of_120": 0,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 0.973
+  },
+  {
+   "donor_name": "Avery An",
+   "v1_blocked_of_120": 0,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery My",
+   "v1_blocked_of_120": 0,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  },
+  {
+   "donor_name": "Avery To",
+   "v1_blocked_of_120": 0,
+   "v2_blocked_of_120": 0,
+   "v2_note_words_kept": 1.0
+  }
+ ],
+ "sample_notes": {
+  "words": 409,
+  "v1_kept": 409,
+  "v2_kept": 409,
+  "v2_share_kept": 1.0,
+  "v2_blocked_of_120": 0,
+  "strings": [
+   {
+    "in": "Monthly? how do I sign up",
+    "out": "Monthly? how do I sign up",
+    "checks": 11
+   },
+   {
+    "in": "for the kids",
+    "out": "for the kids",
+    "checks": 12
+   },
+   {
+    "in": "Please no more mail, email is fine",
+    "out": "Please no more mail, email is fine",
+    "checks": 15
+   },
+   {
+    "in": "food bank",
+    "out": "food bank",
+    "checks": 15
+   },
+   {
+    "in": "Use for Backpack program",
+    "out": "Use for Backpack program",
+    "checks": 14
+   },
+   {
+    "in": "holiday",
+    "out": "holiday",
+    "checks": 18
+   },
+   {
+    "in": "in memory",
+    "out": "in memory",
+    "checks": 14
+   },
+   {
+    "in": "New address on back",
+    "out": "New address on back",
+    "checks": 9
+   },
+   {
+    "in": "backpack program",
+    "out": "backpack program",
+    "checks": 17
+   }
+  ]
+ },
+ "how_to_rerun": "uv run python scripts/leak_eval.py",
+ "note": "v1 is the first airlock (src/airlock/evidence_v1.py, frozen). v2 is the airlock the pipeline uses now. All inputs are invented; cases are in scripts/redteam_corpus.py."
+}

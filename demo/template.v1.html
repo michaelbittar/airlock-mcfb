@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airlock check matching</title>
+<meta name="claude:search" content="An interactive demo of Airlock, a tool that matches mailed donation checks to donor ID numbers while the AI never sees a donor's name. A paper check passes through a leak guard and becomes a name-free evidence card, then two independent keys decide. Below are a grid of 120 sample checks, accuracy against an answer key, the privacy receipt, the Excel keying sheet and follow-up lists.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eaf3ee);--mute:light-dark(#4a5560,#9db3a6);
+--line:light-dark(#e3e8e5,#1c3327);--mist:light-dark(#eafaf2,#0b2016);--panel:light-dark(#ffffff,#0c1b13);
+--green:#00a862;--deep:light-dark(#007a47,#3ad08c);--amber:#d99a00;--coral:#ef5b44;--blue:#4767e8;
+--paper:#eef5ef;--pink:#0b0b10}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,.fig b,.tier b,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.2vw,50px);line-height:1.05;margin:.2em 0 .6em;max-width:30ch}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 .4em;max-width:30ch}
+p{margin:.4em 0}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:68ch}
+.top{font-size:15px;color:var(--mute);margin:0}
+.top b{color:var(--ink);font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+/* scene */
+.scene{display:grid;grid-template-columns:minmax(0,1.05fr) 92px minmax(0,1fr);gap:14px;align-items:stretch;margin-top:8px}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--mute);margin:0 0 6px}
+.check{position:relative;background:var(--paper) repeating-linear-gradient(135deg,rgba(0,110,70,.045) 0 2px,transparent 2px 9px);
+ color:#13231a;border:1px solid #c5d6ca;border-radius:8px;padding:16px 18px 12px;box-shadow:0 1px 0 #fff inset,0 10px 24px -14px rgba(10,40,25,.45);font-size:14px}
+.ctop{display:flex;justify-content:space-between;gap:12px}
+.pname{font-weight:600;font-size:15px}
+.addr,.cdate{font-size:13px;color:#3c5446}
+.cno{text-align:right;font-size:13px;white-space:nowrap}
+.cpay{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:14px;border-bottom:1px solid #9fb6a6;padding-bottom:4px}
+.lbl{font-size:11.5px;color:#4b6455;text-transform:none}
+.payee{font-weight:600;flex:1}
+.box{border:1.5px solid #7f9a89;border-radius:4px;padding:1px 8px;font-weight:600;background:#f9fcf9;white-space:nowrap}
+.cwords{margin-top:10px;border-bottom:1px solid #9fb6a6;padding-bottom:3px;font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-size:20px;line-height:1.1}
+.cbot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:10px}
+.memo{font-size:13.5px;border-bottom:1px solid #9fb6a6;flex:1;padding-bottom:2px;min-height:22px}
+.sig{width:120px;height:30px;stroke:#1f3a8a;fill:none;stroke-width:1.6;border-bottom:1px solid #9fb6a6}
+.micr{margin-top:10px;font:13px/1 "OCR A Std","OCR-A",ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#2c3d33}
+.slip{margin-top:10px;background:#fffdf7;color:#2a2a22;border:1px solid #e2dcc8;border-top:2px dashed #cfc6a8;border-radius:4px 4px 8px 8px;padding:10px 14px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.slip.none{color:#7a7560;font-style:italic}
+.bars{display:inline-block;width:92px;height:22px;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 3px,#222 3px 4px,transparent 4px 7px,#222 7px 10px,transparent 10px 11px)}
+.hand{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-size:19px;line-height:1.1;color:#1f3a8a;flex-basis:100%}
+.red{position:relative;white-space:pre-wrap}
+.red::after{content:"";position:absolute;inset:-1px -3px;background:var(--pink);border-radius:2px;transform:scaleX(0);transform-origin:left center;transition:transform .5s ease}
+.sealed .red::after{transform:scaleX(1)}
+
+.gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:12.5px;color:var(--mute)}
+.door{width:14px;flex:1;min-height:120px;border-radius:7px;background:linear-gradient(var(--green),var(--deep));position:relative}
+.door::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--bg);border:3px solid var(--green)}
+.gate b{color:var(--ink);font-weight:600;font-size:13px}
+.arrow{font-size:22px;color:var(--green);line-height:1}
+
+.ev{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;opacity:.28;transform:translateX(-10px);transition:opacity .6s ease,transform .6s ease}
+.sent .ev{opacity:1;transform:none}
+.ev h3{font:600 15px/1.3 Inter,system-ui,sans-serif;margin:0 0 8px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0 0 10px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:500}
+.cands{width:100%;border-collapse:collapse;font-size:13px}
+.cands th{font-weight:500;color:var(--mute);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+.cands td{padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.y{color:var(--deep);font-weight:600}.n{color:var(--coral);font-weight:600}.m{color:var(--mute)}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--deep);font-weight:500}
+pre{overflow-x:auto;background:light-dark(#f4f7f5,#081610);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;max-height:260px}
+
+.keys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:14px;margin-top:14px;opacity:.28;transition:opacity .6s ease}
+.decided .keys{opacity:1}
+.key{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel)}
+.key span{font-size:13px;color:var(--mute)}
+.key b{display:block;font:600 18px/1.3 "Space Grotesk",Inter,sans-serif;margin:2px 0}
+.key p{font-size:13.5px;color:var(--mute);margin:0}
+.verdict{border-radius:10px;padding:12px 16px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.verdict span{font-size:13px;opacity:.9}
+.verdict b{font:600 22px/1.2 "Space Grotesk",Inter,sans-serif}
+.verdict p{margin:4px 0 0;font-size:14px}
+.v-AUTO{background:var(--green)}.v-CONFIRM{background:var(--amber)}.v-PERSON{background:var(--coral)}.v-NEW{background:var(--blue)}
+
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.pick button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 16px;min-height:44px;font-size:15px}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick .play{margin-left:auto;border-color:transparent;background:transparent;color:var(--mute)}
+
+/* figures band */
+.figs{background:var(--green);color:#fff}
+.figrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.fig{border-top:2px solid rgba(255,255,255,.55);padding-top:10px}
+.fig b{display:block;font-size:clamp(34px,4.6vw,56px);line-height:1}
+.fig span{display:block;margin-top:6px;font-size:15px;max-width:30ch}
+
+/* piles */
+.piles{background:var(--mist)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.waffle{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.cell{aspect-ratio:2.2/1;border:0;border-radius:4px;padding:0;min-height:22px}
+.cell:hover{outline:2px solid var(--ink);outline-offset:1px}
+.t-AUTO{background:var(--green)}.t-CONFIRM{background:var(--amber)}.t-PERSON{background:var(--coral)}.t-NEW{background:var(--blue)}
+.tiers{display:grid;gap:14px}
+.tier{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tier b{font-size:40px;line-height:1}
+.tier strong{display:block;font-weight:600}
+.tier p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.tier i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* two keys */
+.rows{display:grid;gap:16px;margin-top:10px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 210px;gap:14px;align-items:center}
+.row strong{font-weight:600}
+.bar{height:26px;background:light-dark(#eef2ef,#10241a);border-radius:6px;display:flex;overflow:hidden}
+.bar i{display:block;height:100%}
+.ok{background:var(--green)}.soft{background:light-dark(#9fcdb6,#2d6b4e)}.bad{background:var(--coral);min-width:6px}
+.row span{font-size:15px;color:var(--mute)}
+.row span b{color:var(--ink)}
+
+/* privacy */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:16px}
+.col{border-radius:12px;padding:18px 20px}
+.col h3{margin:0 0 8px;font:600 17px/1.3 Inter,sans-serif}
+.col ul{margin:0;padding-left:20px}.col li{margin:4px 0}
+.sentc{background:var(--mist)}
+.stay{background:light-dark(#0b0b10,#020805);color:#eef3ef}
+.big{font-size:clamp(30px,4vw,48px);line-height:1}
+
+/* monday */
+.sheet{border-collapse:collapse;font-size:13.5px;width:100%;min-width:760px;background:var(--panel)}
+.sheet th{background:#2f3e46;color:#fff;text-align:left;font-weight:600;padding:7px 9px;border:1px solid #2f3e46}
+.sheet td{padding:6px 9px;border:1px solid light-dark(#d5ddd8,#23392d);vertical-align:top}
+.r-AUTO td{background:light-dark(#dff5e8,#0f2c1d)}.r-CONFIRM td{background:light-dark(#fff3cc,#2d2610)}.r-PERSON td{background:light-dark(#ffe1db,#331813)}.r-NEW td{background:light-dark(#e1e8ff,#141c37)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tabs{display:flex;gap:2px;font-size:13px;margin-top:6px;color:var(--mute);flex-wrap:wrap}
+.tabs span{padding:4px 10px;border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px}
+.tabs .on{background:var(--panel);color:var(--ink);font-weight:600}
+.grid3{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px}
+.fu{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:4px 10px;align-items:center;font-size:14.5px}
+.fu .bar{height:10px;grid-column:1/-1;margin-bottom:6px}
+.fu em{font-style:normal;color:var(--mute);font-size:13px}
+.fu b{text-align:right}
+.tot{display:grid;gap:10px}
+.tot div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.tot .sum{border:0;font-weight:600;font-size:18px}
+
+/* runs */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.step{border-top:3px solid var(--green);padding-top:10px}
+.step strong{display:block;font:600 18px/1.3 "Space Grotesk",Inter,sans-serif;margin-bottom:4px}
+.step p{color:var(--mute);margin:0}
+.cost{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cost div{background:var(--mist);border-radius:12px;padding:16px 18px}
+foot,footer{display:block;color:var(--mute);font-size:13.5px;border-top:1px solid var(--line)}
+
+@media (max-width:900px){
+ .scene{grid-template-columns:minmax(0,1fr)}
+ .gate{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 10px;border-block:3px solid var(--green);padding:8px 0}
+ .door{display:none}
+ .arrow{transform:rotate(90deg)}
+ .keys,.grid2,.grid3,.cols,.cost{grid-template-columns:minmax(0,1fr)}
+ .figrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .row{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){.waffle{grid-template-columns:repeat(10,minmax(0,1fr))}.pick .play{margin-left:0}.figrow{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="band" id="top">
+<div class="wrap">
+ <p class="top"><b>Airlock</b> · matching mailed checks to Raiser's Edge donor IDs for the Montgomery County Food Bank</p>
+ <h1>75 of 120 holiday checks matched hands-free, none wrong, and Claude never saw a name</h1>
+ <div id="stage">
+  <div class="scene">
+   <figure>
+    <figcaption>On the coordinator's desk: the paper check and reply slip (invented sample)</figcaption>
+    <div id="paper"></div>
+   </figure>
+   <div class="gate" aria-hidden="true">
+    <div class="door"></div>
+    <b>Leak guard</b>
+    <span>names, ZIPs and check numbers stay here</span>
+    <div class="arrow">→</div>
+   </div>
+   <figure>
+    <figcaption>All Claude sees: the evidence packet</figcaption>
+    <div class="ev" id="ev"></div>
+   </figure>
+  </div>
+  <div class="keys" id="keys"></div>
+ </div>
+ <div class="pick" id="pick" role="group" aria-label="Example checks"></div>
+</div>
+</header>
+
+<section class="band figs">
+<div class="wrap figrow" id="figs"></div>
+</section>
+
+<section class="band piles">
+<div class="wrap grid2">
+ <div>
+  <h2>Where the 120 checks went</h2>
+  <p class="lead">Each block is one sample check, grouped by what happens next. Select one to send it through the airlock above.</p>
+  <div class="waffle" id="waffle" style="margin-top:16px"></div>
+ </div>
+ <div class="tiers" id="tiers"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+ <h2>Two keys catch each other's mistakes</h2>
+ <p class="lead">Neither key is trusted alone. A check skips the person only when the rules on this computer and Claude name the same donor, each from its own evidence.</p>
+ <div class="rows" id="rows"></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+ <h2>What Claude saw, and what never left the building</h2>
+ <div class="cols">
+  <div class="col sentc">
+   <h3>Sent to Claude</h3>
+   <ul>
+    <li>Donor ID numbers of the possible matches</li>
+    <li>Yes or no: does the surname, first name, ZIP match</li>
+    <li>Amounts, dates and appeal codes</li>
+    <li>Giving patterns: usual gift, last gift, holiday gifts</li>
+    <li>Memo and slip notes with names blacked out</li>
+   </ul>
+  </div>
+  <div class="col stay">
+   <h3>Stayed on this computer</h3>
+   <ul>
+    <li>Names on the checks and in Raiser's Edge</li>
+    <li>Addresses and ZIP codes</li>
+    <li>Check numbers and bank details</li>
+    <li>The memo and slip notes as written</li>
+   </ul>
+  </div>
+ </div>
+ <p class="lead" id="priv" style="margin-top:14px"></p>
+</div>
+</section>
+
+<section class="band piles">
+<div class="wrap">
+ <h2>What the coordinator opens in the morning</h2>
+ <p class="lead">An Excel keying sheet with one tab per bank deposit, sorted the way gifts are keyed. Donor IDs only: names stay on the paper check and in Raiser's Edge. Nothing is written into Raiser's Edge; a person keys every gift.</p>
+ <div class="scroll" style="margin-top:14px"><table class="sheet" id="sheet"></table></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="grid3">
+  <div>
+   <h3 style="font:600 18px/1.3 Inter,sans-serif;margin:0 0 10px">Follow-ups found on the slips and in giving history</h3>
+   <div class="fu" id="fu"></div>
+  </div>
+  <div>
+   <h3 style="font:600 18px/1.3 Inter,sans-serif;margin:0 0 10px">Deposit totals for Accounting</h3>
+   <div class="tot" id="tot"></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+ <h2>How it runs</h2>
+ <div class="steps">
+  <div class="step"><strong>Save the day's exports</strong><p>The check-scan file and the Raiser's Edge donor and gift exports go into one folder, the exports staff already pull.</p></div>
+  <div class="step"><strong>Airlock runs by itself</strong><p>Names are matched on this computer. Claude double-checks with donor IDs only. One command, which IT can schedule for each morning.</p></div>
+  <div class="step"><strong>A person finishes it</strong><p>Key the green rows, answer the questions, pass the follow-ups to Donor Relations and the totals to Accounting.</p></div>
+ </div>
+ <div class="cost" id="cost"></div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap" id="foot"></div>
+</footer>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = x => x == null ? '—' : '$' + Number(x).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const byId = Object.fromEntries(D.checks.map(c => [c.id, c]));
+const S = D.score;
+const NAME = {AUTO: 'Ready to key', CONFIRM: 'One-click confirm', PERSON: 'A person decides', NEW: 'Probably a new donor'};
+
+const seg = a => a.map(([t, r]) => r ? `<span class="red">${esc(t)}</span>` : esc(t)).join('');
+const mark = v => v === 'exact' || v === true ? '<span class="y">yes</span>'
+  : v === 'close' || v === 'initial' ? `<span class="m">${esc(v)}</span>`
+  : v === 'not_on_check' ? '<span class="m">not on check</span>'
+  : '<span class="n">no</span>';
+
+function paperHTML(c) {
+  const p = c.paper;
+  const place = p.town ? `${p.town}, TX ${p.zip}` : `TX ${p.zip}`;
+  const slip = p.slip
+    ? `<div class="slip"><span>Reply slip · appeal <b>${esc(p.sapp || '—')}</b></span>`
+      + (p.sid ? `<span>Donor ID <b>${esc(p.sid)}</b></span>` : '<span>No ID printed</span>')
+      + (p.bar ? `<span class="bars" title="${esc(p.bar)}"></span>` : '')
+      + (p.hand.length ? `<span class="hand">${seg(p.hand)}</span>` : '') + '</div>'
+    : '<div class="slip none">No reply slip in the envelope</div>';
+  return `<div class="check">
+    <div class="ctop"><div><div class="pname"><span class="red">${esc(p.name)}</span></div><div class="addr"><span class="red">${esc(place)}</span></div></div>
+    <div class="cno">No. <span class="red">${esc(p.no)}</span><div class="cdate">${esc(p.date)}</div></div></div>
+    <div class="cpay"><span class="lbl">Pay to the order of</span><span class="payee">Montgomery County Food Bank</span><span class="box">${money(p.num)}</span></div>
+    <div class="cwords">${esc(p.words)} <span class="lbl">dollars</span></div>
+    <div class="cbot"><div class="memo"><span class="lbl">Memo</span> ${seg(p.memo)}</div>
+      <svg class="sig" viewBox="0 0 120 30" aria-hidden="true"><path d="M4 22c8-14 14-18 16-12s-6 12-2 10 10-16 14-14-2 14 2 12 8-10 12-9 0 8 4 7 10-8 16-8 6 6 12 4 12-6 18-6"/></svg></div>
+    <div class="micr">⑆ ••••••••• ⑆ •••••••• ⑈ <span class="red">${esc(p.no)}</span></div>
+  </div>${slip}`;
+}
+
+function evHTML(c) {
+  const e = c.ev;
+  if (!e) return '<h3>Not sent</h3><p>The leak guard held this packet back; a person matches it by hand.</p>';
+  const amount = e.amounts_disagree
+    ? `${money(e.amount_numeric)} in numbers, ${money(e.amount_written)} in words`
+    : money(e.amount_written ?? e.amount_numeric);
+  const slip = [e.slip_donor_id && `ID ${e.slip_donor_id}`, e.barcode_donor_id && `barcode ${e.barcode_donor_id}`].filter(Boolean).join(' · ') || 'none';
+  const rows = (e.candidates || []).map(k => `<tr><td><b>${esc(k.donor_id)}</b></td><td>${mark(k.surname_match)}</td><td>${mark(k.first_name_match)}</td><td>${mark(k.zip_match)}</td><td>${money(k.usual_gift)}</td><td>${esc(k.days_since_last_gift ?? '—')}</td><td>${esc(k.past_holiday_mail_gifts)}</td></tr>`).join('');
+  return `<h3>Evidence packet ${esc(e.scan_ref)}</h3>
+    <dl class="kv">
+      <dt>Amount</dt><dd>${amount}</dd>
+      <dt>Appeal</dt><dd>${esc(e.slip_appeal_code || e.barcode_appeal_code || 'none')}</dd>
+      <dt>Donor ID on slip</dt><dd>${esc(slip)}</dd>
+      <dt>Who wrote it</dt><dd>${esc(String(e.payer_kind).replace(/_/g, ' '))}, ${esc(e.people_on_check)} ${e.people_on_check === 1 ? 'person' : 'people'} · ZIP in service area: ${e.payer_zip_in_service_area ? 'yes' : 'no'}</dd>
+      ${e.memo_redacted ? `<dt>Memo</dt><dd>${esc(e.memo_redacted)}</dd>` : ''}
+      ${e.slip_note_redacted ? `<dt>Slip note</dt><dd>${esc(e.slip_note_redacted)}</dd>` : ''}
+    </dl>
+    ${rows ? `<div class="scroll" style="border:0"><table class="cands"><thead><tr><th>Possible donor</th><th>Surname</th><th>First name</th><th>ZIP</th><th>Usual gift</th><th>Days since last</th><th>Holiday gifts</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="m">No possible donor found on file.</p>'}
+    <details><summary>The exact packet sent to Claude</summary><pre>${esc(JSON.stringify(e, null, 1))}</pre></details>`;
+}
+
+function keysHTML(c) {
+  const [rd, rid, rwhy] = c.rules;
+  const cl = c.claude || ['—', null, '', 'Claude was not asked.'];
+  const head = {AUTO: `Key it as ${c.k}`, CONFIRM: `Confirm ${c.k}`, PERSON: 'Over to a person', NEW: 'Search before creating'}[c.t];
+  const body = c.t === 'AUTO' ? 'Both keys named the same donor.' : (c.q || '');
+  return `<div class="key"><span>Rules key, on this computer</span><b>${esc(rd)}${rid ? ' ' + esc(rid) : ''}</b><p>${esc(rwhy)}</p></div>
+    <div class="key"><span>Claude, from the packet only</span><b>${esc(cl[0])}${cl[1] ? ' ' + esc(cl[1]) : ''}</b><p>${esc(cl[3])}</p></div>
+    <div class="verdict v-${esc(c.t)}"><span>${esc(NAME[c.t])}</span><b>${esc(head)}</b><p>${esc(body)}</p></div>`;
+}
+
+let timers = [], auto = null, idx = 0;
+const stage = $('stage');
+function show(id) {
+  const c = byId[id];
+  if (!c) return;
+  timers.forEach(clearTimeout); timers = [];
+  stage.classList.remove('sealed', 'sent', 'decided');
+  $('paper').innerHTML = paperHTML(c);
+  $('ev').innerHTML = evHTML(c);
+  $('keys').innerHTML = keysHTML(c);
+  document.querySelectorAll('#pick [data-id]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+  if (reduced) { stage.classList.add('sealed', 'sent', 'decided'); return; }
+  void stage.offsetWidth;
+  timers.push(setTimeout(() => stage.classList.add('sealed'), 450));
+  timers.push(setTimeout(() => stage.classList.add('sent'), 1250));
+  timers.push(setTimeout(() => stage.classList.add('decided'), 2050));
+}
+function stop() { clearInterval(auto); auto = null; $('play').textContent = 'Play'; }
+function play() {
+  stop(); $('play').textContent = 'Pause';
+  auto = setInterval(() => { idx = (idx + 1) % D.featured.length; show(D.featured[idx].id); }, 9000);
+}
+
+$('pick').innerHTML = D.featured.map(f => `<button type="button" data-id="${esc(f.id)}" aria-pressed="false">${esc(f.label)}</button>`).join('')
+  + '<button type="button" class="play" id="play">Pause</button>';
+$('pick').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.id === 'play') { auto ? stop() : play(); return; }
+  stop(); idx = D.featured.findIndex(f => f.id === b.dataset.id); show(b.dataset.id);
+});
+
+const T = S.tiers;
+$('figs').innerHTML = [
+  [`${S.auto_wrong} wrong`, `of ${S.auto_correct + S.auto_wrong} hands-free matches, scored against the answer key`],
+  [`${Math.min(S.amount_correct, S.appeal_correct)} / ${S.checks}`, 'amounts and appeal codes right, including checks whose words and numbers disagree'],
+  [`${D.privacy.leak_hits}`, `names, ZIPs or check numbers in the ${D.payloads} packets sent to Claude`],
+  [money(D.cost.total), `for all ${S.checks} checks, about ${Math.round(D.cost.per_check * 100)}¢ each`],
+].map(([b, s]) => `<div class="fig"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+const order = ['AUTO', 'CONFIRM', 'PERSON', 'NEW'];
+const sorted = [...D.checks].sort((a, b) => order.indexOf(a.t) - order.indexOf(b.t) || a.id.localeCompare(b.id));
+$('waffle').innerHTML = sorted.map(c => `<button type="button" class="cell t-${esc(c.t)}" data-id="${esc(c.id)}" title="${esc(c.id)} · ${esc(NAME[c.t])}${c.k ? ' · ' + esc(c.k) : ''} · ${money(c.amt)}" aria-label="${esc(c.id)}, ${esc(NAME[c.t])}"></button>`).join('');
+$('waffle').addEventListener('click', e => {
+  const b = e.target.closest('.cell');
+  if (!b) return;
+  stop(); show(b.dataset.id);
+  $('top').scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+});
+
+const amtC = D.checks.filter(c => c.t === 'CONFIRM' && /words and numbers disagree/.test(c.q || '')).length;
+const tierText = {
+  AUTO: [`Ready to key`, `Both keys named the same donor. Answer key: ${S.auto_correct} right, ${S.auto_wrong} wrong.`],
+  CONFIRM: [`One-click confirm`, (amtC === (T.CONFIRM || 0) ? 'Words and numbers disagree, so a person confirms the written amount. ' : 'A person confirms the suggested donor or the written amount. ') + `${S.confirm_suggestion_correct} of ${T.CONFIRM || 0} suggestions right.`],
+  PERSON: [`A person decides`, `Each comes with a specific question. The right donor was suggested in ${S.person_hint_correct}.`],
+  NEW: [`Probably a new donor`, `${S.new_correct} truly new; ${S.new_wrong} turned out to be on file, so the sheet says search Raiser's Edge before creating a record.`],
+};
+$('tiers').innerHTML = order.map(t => `<div class="tier"><b>${esc(T[t] || 0)}</b><div><strong><i class="t-${t}"></i>${esc(tierText[t][0])}</strong><p>${esc(tierText[t][1])}</p></div></div>`).join('');
+
+const pct = n => (100 * n / S.checks).toFixed(2) + '%';
+const both = S.auto_correct + S.auto_wrong;
+$('rows').innerHTML = [
+  ['Rules alone', [[S.rules_key_match_correct, 'soft'], [S.rules_key_match_wrong, 'bad']], `<b>${esc(S.rules_key_match_correct)}</b> matches, ${esc(S.rules_key_match_wrong)} wrong, but each still needs a person`],
+  ['Claude alone', [[S.claude_key_match_correct, 'soft'], [S.claude_key_match_wrong, 'bad']], `<b>${esc(S.claude_key_match_correct + S.claude_key_match_wrong)}</b> matches, ${esc(S.claude_key_match_wrong)} wrong`],
+  ['Both agree', [[S.auto_correct, 'ok'], [S.auto_wrong, 'bad']], `<b>${esc(both)}</b> hands-free, ${esc(S.auto_wrong)} wrong`],
+].map(([l, segs, txt]) => `<div class="row"><strong>${esc(l)}</strong><div class="bar">${segs.filter(([n]) => n > 0).map(([n, k]) => `<i class="${k}" style="width:${pct(n)}"></i>`).join('')}</div><span>${txt}</span></div>`).join('')
+  + (S.claude_key_match_wrong > 0 && S.auto_wrong === 0 && S.confirm_suggestion_wrong === 0
+    ? `<p class="lead">Claude's ${S.claude_key_match_wrong === 1 ? 'one wrong match' : esc(S.claude_key_match_wrong) + ' wrong matches'} went to a person instead of the keying sheet. That is the point of two keys.</p>` : '');
+
+$('priv').textContent = `${D.payloads} packets went to Claude. Before each one left, the leak guard checked it for ${D.privacy.forbidden_name_tokens} name words from the check and donor files, every ZIP code and the check's own number, and found ${D.privacy.leak_hits}. Every packet is saved in privacy_receipt.json so anyone can check.`;
+
+const b1 = D.checks.filter(c => c.b === (D.totals[0] || {}).b).sort((a, b) => order.indexOf(a.t) - order.indexOf(b.t) || a.id.localeCompare(b.id));
+const pickRows = [...b1.filter(c => c.t === 'AUTO').slice(0, 3), ...b1.filter(c => c.t !== 'AUTO').slice(0, 5)];
+$('sheet').innerHTML = '<thead><tr><th>Tier</th><th>Status</th><th>Scan</th><th>Check #</th><th>Donor ID</th><th>Amount</th><th>Appeal</th><th>Fund</th><th>What to check</th><th>Follow-ups</th></tr></thead><tbody>'
+  + pickRows.map(c => `<tr class="r-${esc(c.t)}"><td>${esc(c.t)}</td><td>${c.t === 'AUTO' ? 'Ready to key' : '<b>Needs you</b>'}</td><td>${esc(c.id)}</td><td>${esc(c.paper.no)}</td><td>${c.t === 'AUTO' ? esc(c.k) : c.k ? `<span class="m">${esc(c.k)}<br>suggested</span>` : ''}</td><td>${money(c.amt)}</td><td>${esc(c.ap)}</td><td>${esc(c.fund)}</td><td>${esc(c.t === 'AUTO' ? '' : (c.q || ''))}</td><td>${esc(c.acts.join('; '))}</td></tr>`).join('')
+  + `<tr><td colspan="10" class="m">… ${b1.length - pickRows.length} more rows in this deposit</td></tr></tbody>`;
+$('tabs').innerHTML = '<span>Summary</span>' + D.totals.map((t, i) => `<span class="${i === 0 ? 'on' : ''}">Batch ${esc(t.b)}</span>`).join('') + '<span>Follow-ups</span>';
+
+const fmax = Math.max(...D.follow_ups.map(f => f.n), 1);
+$('fu').innerHTML = D.follow_ups.map(f => `<span>${esc(f.label)} <em>· ${esc(f.owner)}</em></span><b>${esc(f.n)}</b><div class="bar"><i class="ok" style="width:${(100 * f.n / fmax).toFixed(1)}%"></i></div>`).join('');
+const sum = D.totals.reduce((a, t) => a + t.total, 0);
+$('tot').innerHTML = D.totals.map(t => `<div><span>Deposit ${esc(t.b)} · ${esc(t.checks)} checks<br><em class="m" style="font-style:normal;font-size:13px">${money(t.backpack)} restricted to Backpack</em></span><b>${money(t.total)}</b></div>`).join('')
+  + `<div class="sum"><span>Total to record</span><span>${money(sum)}</span></div>`;
+
+$('cost').innerHTML = `<div><b class="big">${money(D.cost.total)}</b><p>Claude's cost for these ${esc(S.checks)} checks at list price. At 75 checks a day, a 50-day holiday season is about $${Math.round(D.cost.season)}, under 1% of a $5,000 API budget.</p></div>
+  <div><b class="big">No API key?</b><p>Staff on Claude Enterprise can type "Match today's checks with Airlock" in the Claude app. The Airlock add-on hands Claude the same name-free packets.</p></div>`;
+
+$('foot').innerHTML = `<p>Sample data: every check, name and donor on this page is invented, from the Houston Claude Code Impact Lab's sample files. Generated from the run of ${esc(D.generated)} with ${esc(D.model)}.</p>
+  <p>Built at the Houston Claude Code Impact Lab, December 12, 2026, for the Montgomery County Food Bank (Problem 4, Track B). For the Development Coordinator who keys mailed checks.</p>`;
+
+const start = decodeURIComponent(location.hash.slice(1));
+if (byId[start]) { idx = Math.max(0, D.featured.findIndex(f => f.id === start)); show(start); $('play').textContent = 'Play'; }
+else { show(D.featured[0].id); if (!reduced) play(); else $('play').textContent = 'Play'; }
+addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (byId[h]) { stop(); show(h); } });
+}
+</script>
+</body>
+</html>

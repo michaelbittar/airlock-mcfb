@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C104903",
+  "confidence": "medium",
+  "reason": "Barcode gives C104903, and both people on the joint check match that household record by exact surname and first name. The record's ZIP differs from the check, so the coordinator should confirm the address on file. The other candidate, C106879, matches only one of the two people.",
+  "review_question": null,
+  "amount_to_record": 30.0,
+  "amount_note": "The numeric amount ($40.00) and the written amount ($30.00) disagree. Recording the written amount of $30.00, since it is the legal amount of the check.",
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "The memo line says 'backpack program', so restrict this gift to the Backpack program."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 797,
+  "output_tokens": 549,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": null,
+  "confidence": "low",
+  "reason": "The check is from a trust or organization with no slip ID or barcode. Five records share only the surname, none matches the ZIP, and none has a first name to compare, so no candidate stands out.",
+  "review_question": "Which record does this trust or organization check belong to? It could be one of C104222, C104262, C104362, C104456 or C104592 (all surname-only, none matching the ZIP), an existing organization or trust record, or a new record.",
+  "amount_to_record": 35.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Needs staff decision",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1542,
+  "output_tokens": 601,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 2731
+ }
+}

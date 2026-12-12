@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C105981",
+  "confidence": "medium",
+  "reason": "C105981 has an exact surname, a fitting initial and a ZIP match, but the check shows only an initial and the slip carries no donor ID; C107062 also fits the initial without a ZIP match, and C106158 shares the surname and ZIP with a conflicting first name.",
+  "review_question": "The check shows only a first initial and the slip has no donor ID: is this check from C105981, the individual with the matching surname, initial and ZIP, rather than C107062 or the C106158 household?",
+  "amount_to_record": 90.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Memo and slip note both ask that the gift be used for the Backpack program."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1048,
+  "output_tokens": 469,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

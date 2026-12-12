@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105836",
+  "confidence": "high",
+  "reason": "C105836 matches the check on exact surname, exact first name and ZIP, while the only other candidate (C104275) has a conflicting first name; the $175 gift is well above this donor's past $10 gift, but that does not weaken the name and ZIP match.",
+  "review_question": null,
+  "amount_to_record": 175.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Needs staff decision",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Memo reads 'for the kids' without naming a fund; staff should decide whether this means the Backpack program (restricted) or general operating."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 788,
+  "output_tokens": 562,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

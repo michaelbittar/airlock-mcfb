@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105265",
+  "confidence": "high",
+  "reason": "Barcode gives C105265, whose surname, both first names and ZIP match the joint check. The other same-surname household, C105621, has conflicting first names.",
+  "review_question": null,
+  "amount_to_record": 75.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 792,
+  "output_tokens": 140,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

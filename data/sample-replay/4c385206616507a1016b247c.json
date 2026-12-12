@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C105754",
+  "confidence": "low",
+  "reason": "The check shows only an initial, and two records (C105754 and C106485) both have the exact surname, a fitting initial and the same ZIP; C105754's usual gift of $60 is closer to $45, but no slip or barcode ties the check to either record.",
+  "review_question": "The check carries only a first initial: which record is the payer \u2014 C105754, C106485 (same surname, initial and ZIP), or C104264 (same surname and initial, different ZIP) \u2014 or is it someone new?",
+  "amount_to_record": 45.0,
+  "amount_note": null,
+  "appeal_code": "UNSOL",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1273,
+  "output_tokens": 233,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

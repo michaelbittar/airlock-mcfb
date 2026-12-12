@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C105405",
+  "confidence": "low",
+  "reason": "The only candidate, C105405, shares the exact surname and ZIP, but the first name on the check conflicts with the record and there is no slip ID or barcode, so this may be another member of the same household.",
+  "review_question": "The check's first name differs from C105405's, though the surname and ZIP match: is the check writer part of the same household as C105405 (add the gift there or link a new household member), or a different person who needs a new record?",
+  "amount_to_record": 95.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Needs staff decision",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 539,
+  "output_tokens": 219,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

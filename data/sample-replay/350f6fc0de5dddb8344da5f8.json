@@ -1,0 +1,30 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105008",
+  "confidence": "high",
+  "reason": "The slip ID gives C105008, and the surname, first name and ZIP all match that household record; the other candidate, C105529, has a conflicting first name.",
+  "review_question": null,
+  "amount_to_record": 115.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "The memo line says 'backpack program'. Restrict the gift to the Backpack program."
+   },
+   {
+    "type": "email_only_preference",
+    "detail": "The slip note asks for no more mail and says email is fine. Set the record to email-only communication."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 803,
+  "output_tokens": 399,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

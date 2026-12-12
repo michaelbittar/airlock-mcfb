@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105462",
+  "confidence": "high",
+  "reason": "The reply-slip ID gives C105462, and the surname, first name and ZIP on the check all agree with that record; no other candidate was found.",
+  "review_question": null,
+  "amount_to_record": 35.0,
+  "amount_note": "The numeric amount ($45.00) disagrees with the written amount ($35.00); recording the written amount, which is the legal amount of the check.",
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 543,
+  "output_tokens": 179,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

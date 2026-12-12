@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C104898",
+  "confidence": "low",
+  "reason": "The barcode gives C104898, and the first name and ZIP agree, but the surname on the check does not match that record. C107084 matches the surname and first name but not the ZIP, and the three other same-surname records have conflicting first names.",
+  "review_question": "Is this check writer the donor on barcode record C104898 under a changed surname, or the household record C107084 at a new address? C104898 also shows a gift 1 day ago, so please also confirm this $80 check is not already recorded.",
+  "amount_to_record": 80.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Slip note asks that the gift be used for the Backpack program."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1543,
+  "output_tokens": 694,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

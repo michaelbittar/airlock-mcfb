@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105024",
+  "confidence": "high",
+  "reason": "The reply-slip ID gives C105024, and its surname, first name and ZIP all agree with the check; the other candidates with the same names (C106407, C107145) do not match the ZIP, and C106439 has a conflicting first name.",
+  "review_question": null,
+  "amount_to_record": 20.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "The memo line says 'backpack program'. Restrict the gift to the Backpack program."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1296,
+  "output_tokens": 357,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

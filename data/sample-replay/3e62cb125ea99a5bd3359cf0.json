@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C106419",
+  "confidence": "high",
+  "reason": "C106419 matches the exact surname, exact first names for both people on the joint check and the ZIP, while C104352 has a conflicting first name; note the $20 is well below this household's usual gift and they gave 7 days ago.",
+  "review_question": null,
+  "amount_to_record": 20.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 787,
+  "output_tokens": 380,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

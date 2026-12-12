@@ -1,0 +1,254 @@
+scan_id,class,variant,true_constituent_id,how_built
+CHK-0001,initial,,C105645,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0002,initial,,C106726,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0003,initial,,C106180,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0004,initial,,C106702,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0005,initial,,C104220,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0006,initial,,C104951,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0007,initial,,C107229,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0008,initial,,C104487,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0009,initial,,C105314,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0010,initial,,C105421,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0011,initial,,C106001,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0012,initial,,C107081,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0013,initial,,C105565,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0014,initial,,C106294,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0015,initial,,C104771,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0016,initial,,C106570,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0017,initial,,C105900,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0018,initial,,C106885,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0019,initial,,C106413,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0020,initial,,C104871,Initial + surname + the donor's ZIP; nobody else with this surname shares the initial.
+CHK-0021,wrong_slip_other,,C104592,"The donor's own name and ZIP; the printed slip ID is one digit off (C104392), a real donor with another surname. No barcode."
+CHK-0022,wrong_slip_other,,C105934,"The donor's own name and ZIP; the printed slip ID is one digit off (C105134), a real donor with another surname. No barcode."
+CHK-0023,wrong_slip_other,,C107620,"The donor's own name and ZIP; the printed slip ID is one digit off (C104620), a real donor with another surname. No barcode."
+CHK-0024,wrong_slip_other,,C105045,"The donor's own name and ZIP; the printed slip ID is one digit off (C105046), a real donor with another surname. No barcode."
+CHK-0025,wrong_slip_other,,C104677,"The donor's own name and ZIP; the printed slip ID is one digit off (C104617), a real donor with another surname. No barcode."
+CHK-0026,wrong_slip_other,,C104907,"The donor's own name and ZIP; the printed slip ID is one digit off (C104807), a real donor with another surname. No barcode."
+CHK-0027,wrong_slip_other,,C104386,"The donor's own name and ZIP; the printed slip ID is one digit off (C104326), a real donor with another surname. No barcode."
+CHK-0028,wrong_slip_other,,C106264,"The donor's own name and ZIP; the printed slip ID is one digit off (C104264), a real donor with another surname. No barcode."
+CHK-0029,wrong_slip_other,,C105947,"The donor's own name and ZIP; the printed slip ID is one digit off (C104947), a real donor with another surname. No barcode."
+CHK-0030,wrong_slip_other,,C104686,"The donor's own name and ZIP; the printed slip ID is one digit off (C104386), a real donor with another surname. No barcode."
+CHK-0031,wrong_slip_other,,C106763,"The donor's own name and ZIP; the printed slip ID is one digit off (C105763), a real donor with another surname. No barcode."
+CHK-0032,wrong_slip_other,,C104669,"The donor's own name and ZIP; the printed slip ID is one digit off (C104269), a real donor with another surname. No barcode."
+CHK-0033,wrong_slip_other,,C107648,"The donor's own name and ZIP; the printed slip ID is one digit off (C107348), a real donor with another surname. No barcode."
+CHK-0034,wrong_slip_other,,C104617,"The donor's own name and ZIP; the printed slip ID is one digit off (C104417), a real donor with another surname. No barcode."
+CHK-0035,wrong_slip_other,,C106015,"The donor's own name and ZIP; the printed slip ID is one digit off (C106005), a real donor with another surname. No barcode."
+CHK-0036,wrong_slip_other,,C105593,"The donor's own name and ZIP; the printed slip ID is one digit off (C105523), a real donor with another surname. No barcode."
+CHK-0037,wrong_slip_other,,C104905,"The donor's own name and ZIP; the printed slip ID is one digit off (C104405), a real donor with another surname. No barcode."
+CHK-0038,wrong_slip_other,,C106621,"The donor's own name and ZIP; the printed slip ID is one digit off (C105621), a real donor with another surname. No barcode."
+CHK-0039,wrong_slip_other,,C106798,"The donor's own name and ZIP; the printed slip ID is one digit off (C105798), a real donor with another surname. No barcode."
+CHK-0040,wrong_slip_other,,C105851,"The donor's own name and ZIP; the printed slip ID is one digit off (C105551), a real donor with another surname. No barcode."
+CHK-0041,clean,individual,C105380,"The donor's own name and ZIP, no ID on the slip."
+CHK-0042,clean,individual,C104570,"The donor's own name and ZIP, no ID on the slip."
+CHK-0043,clean,individual,C105732,"The donor's own name and ZIP, no ID on the slip."
+CHK-0044,clean,individual,C105952,"The donor's own name and ZIP, no ID on the slip."
+CHK-0045,clean,individual,C106910,"The donor's own name and ZIP, no ID on the slip."
+CHK-0046,clean,individual,C107654,"The donor's own name and ZIP, no ID on the slip."
+CHK-0047,clean,individual,C104974,"The donor's own name and ZIP, no ID on the slip."
+CHK-0048,clean,individual,C106194,"The donor's own name and ZIP, no ID on the slip."
+CHK-0049,clean,individual,C104392,"The donor's own name and ZIP, no ID on the slip."
+CHK-0050,clean,individual,C105626,"The donor's own name and ZIP, no ID on the slip."
+CHK-0051,clean,individual,C106871,"The donor's own name and ZIP, no ID on the slip."
+CHK-0052,clean,individual,C105052,"The donor's own name and ZIP, no ID on the slip."
+CHK-0053,clean,individual,C104835,"The donor's own name and ZIP, no ID on the slip."
+CHK-0054,clean,individual,C105995,"The donor's own name and ZIP, no ID on the slip."
+CHK-0055,clean,individual,C105143,"The donor's own name and ZIP, no ID on the slip."
+CHK-0056,clean,individual,C106092,"The donor's own name and ZIP, no ID on the slip."
+CHK-0057,clean,joint,C106568,Both people on a household record and its ZIP; neither has a second record.
+CHK-0058,clean,joint,C106284,Both people on a household record and its ZIP; neither has a second record.
+CHK-0059,clean,joint,C106253,Both people on a household record and its ZIP; neither has a second record.
+CHK-0060,clean,joint,C106557,Both people on a household record and its ZIP; neither has a second record.
+CHK-0061,clean,joint,C105551,Both people on a household record and its ZIP; neither has a second record.
+CHK-0062,clean,joint,C104373,Both people on a household record and its ZIP; neither has a second record.
+CHK-0063,clean,joint,C104615,Both people on a household record and its ZIP; neither has a second record.
+CHK-0064,clean,joint,C107198,Both people on a household record and its ZIP; neither has a second record.
+CHK-0065,slip_right,individual,C105321,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0066,slip_right,individual,C106030,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0067,slip_right,individual,C104624,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0068,slip_right,individual,C105056,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0069,slip_right,individual,C105274,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0070,slip_right,individual,C104375,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0071,slip_right,individual,C105275,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0072,slip_right,individual,C104397,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0073,slip_right,individual,C105256,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0074,slip_right,individual,C105075,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0075,slip_right,individual,C105536,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0076,slip_right,individual,C105155,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0077,slip_right,individual,C107681,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0078,slip_right,individual,C105328,"The donor's name and ZIP, with their own slip ID and barcode."
+CHK-0079,slip_right,joint,C105563,"A household's two names and ZIP, with its own slip ID and barcode."
+CHK-0080,slip_right,joint,C106561,"A household's two names and ZIP, with its own slip ID and barcode."
+CHK-0081,slip_right,joint,C107710,"A household's two names and ZIP, with its own slip ID and barcode."
+CHK-0082,slip_right,joint,C105898,"A household's two names and ZIP, with its own slip ID and barcode."
+CHK-0083,slip_right,joint,C105203,"A household's two names and ZIP, with its own slip ID and barcode."
+CHK-0084,slip_right,joint,C106606,"A household's two names and ZIP, with its own slip ID and barcode."
+CHK-0085,typo,one letter substituted,C106898,The donor's first name and ZIP; surname ZEXMENIA printed as ZEXNENIA.
+CHK-0086,typo,one letter dropped,C105504,The donor's first name and ZIP; surname SOTOL printed as SOTL.
+CHK-0087,typo,one letter substituted,C106230,The donor's first name and ZIP; surname HUISACHE printed as HUISACNE.
+CHK-0088,typo,one letter dropped,C105060,The donor's first name and ZIP; surname MAYHAW printed as MAYHW.
+CHK-0089,typo,one letter substituted,C105485,The donor's first name and ZIP; surname HORSEMINT printed as HORSEMINF.
+CHK-0090,typo,one letter dropped,C106504,The donor's first name and ZIP; surname AGARITA printed as AGAITA.
+CHK-0091,typo,one letter substituted,C106774,The donor's first name and ZIP; surname GOLDENROD printed as GOLDENPOD.
+CHK-0092,typo,one letter dropped,C105931,The donor's first name and ZIP; surname HUISACHE printed as HUSACHE.
+CHK-0093,typo,one letter substituted,C104311,The donor's first name and ZIP; surname YAUPON printed as YAUPAN.
+CHK-0094,typo,one letter dropped,C105083,The donor's first name and ZIP; surname TEXASSTAR printed as TEXSSTAR.
+CHK-0095,typo,one letter substituted,C105414,The donor's first name and ZIP; surname YUCCA printed as YUECA.
+CHK-0096,typo,one letter dropped,C106428,The donor's first name and ZIP; surname BLUESTEM printed as BLESTEM.
+CHK-0097,typo,one letter substituted,C104827,The donor's first name and ZIP; surname ROADRUNNER printed as ROODRUNNER.
+CHK-0098,typo,one letter dropped,C105122,The donor's first name and ZIP; surname BLUESTEM printed as BLUESTM.
+CHK-0099,typo,one letter substituted,C105860,The donor's first name and ZIP; surname CALICHE printed as CALLCHE.
+CHK-0100,typo,one letter dropped,C106165,The donor's first name and ZIP; surname BASKETFLOWER printed as BASKETFLOWE.
+CHK-0101,typo,one letter substituted,C105993,The donor's first name and ZIP; surname YUCCA printed as YUCEA.
+CHK-0102,typo,one letter dropped,C105758,The donor's first name and ZIP; surname CALICHE printed as CLICHE.
+CHK-0103,typo,one letter substituted,C106422,The donor's first name and ZIP; surname BASKETFLOWER printed as BASKETFLOVER.
+CHK-0104,typo,one letter dropped,C107212,The donor's first name and ZIP; surname PECANWOOD printed as PECANWOO.
+CHK-0105,typo,one letter substituted,C104457,The donor's first name and ZIP; surname ARMADILLO printed as ARNADILLO.
+CHK-0106,typo,one letter dropped,C105386,The donor's first name and ZIP; surname YAUPON printed as YAPON.
+CHK-0107,typo,one letter substituted,C105090,The donor's first name and ZIP; surname PAINTBRUSH printed as PAINTBPUSH.
+CHK-0108,typo,one letter dropped,C104357,The donor's first name and ZIP; surname BAYOULINE printed as BAYOUINE.
+CHK-0109,moved,says so on the slip,C106999,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0110,moved,no note,C105841,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0111,moved,says so on the slip,C105630,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0112,moved,no note,C105668,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0113,moved,says so on the slip,C106137,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0114,moved,no note,C104294,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0115,moved,says so on the slip,C104879,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0116,moved,no note,C105488,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0117,moved,says so on the slip,C105737,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0118,moved,no note,C105214,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0119,moved,says so on the slip,C105202,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0120,moved,no note,C105026,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0121,moved,says so on the slip,C106201,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0122,moved,no note,C106765,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0123,moved,says so on the slip,C105164,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0124,moved,no note,C107024,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0125,moved,says so on the slip,C107029,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0126,moved,no note,C106433,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0127,moved,says so on the slip,C105373,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0128,moved,no note,C106753,The donor's exact name (unique in the file) with a different ZIP.
+CHK-0129,wrong_slip_family,,C105710,"The donor's own name and ZIP, mailed with the reply slip of C104220, another record with the same surname."
+CHK-0130,wrong_slip_family,,C105973,"The donor's own name and ZIP, mailed with the reply slip of C107152, another record with the same surname."
+CHK-0131,wrong_slip_family,,C105745,"The donor's own name and ZIP, mailed with the reply slip of C106798, another record with the same surname."
+CHK-0132,wrong_slip_family,,C106905,"The donor's own name and ZIP, mailed with the reply slip of C105338, another record with the same surname."
+CHK-0133,wrong_slip_family,,C106730,"The donor's own name and ZIP, mailed with the reply slip of C106568, another record with the same surname."
+CHK-0134,wrong_slip_family,,C104483,"The donor's own name and ZIP, mailed with the reply slip of C105638, another record with the same surname."
+CHK-0135,wrong_slip_family,,C105469,"The donor's own name and ZIP, mailed with the reply slip of C105480, another record with the same surname."
+CHK-0136,wrong_slip_family,,C106647,"The donor's own name and ZIP, mailed with the reply slip of C105843, another record with the same surname."
+CHK-0137,wrong_slip_family,,C106479,"The donor's own name and ZIP, mailed with the reply slip of C105749, another record with the same surname."
+CHK-0138,wrong_slip_family,,C104326,"The donor's own name and ZIP, mailed with the reply slip of C106306, another record with the same surname."
+CHK-0139,wrong_slip_family,,C104214,"The donor's own name and ZIP, mailed with the reply slip of C104282, another record with the same surname."
+CHK-0140,wrong_slip_family,,C106170,"The donor's own name and ZIP, mailed with the reply slip of C107130, another record with the same surname."
+CHK-0141,wrong_slip_family,,C107123,"The donor's own name and ZIP, mailed with the reply slip of C104214, another record with the same surname."
+CHK-0142,wrong_slip_family,,C105573,"The donor's own name and ZIP, mailed with the reply slip of C104570, another record with the same surname."
+CHK-0143,wrong_slip_family,,C104558,"The donor's own name and ZIP, mailed with the reply slip of C104315, another record with the same surname."
+CHK-0144,wrong_slip_family,,C106492,"The donor's own name and ZIP, mailed with the reply slip of C104373, another record with the same surname."
+CHK-0145,wrong_slip_family,,C106835,"The donor's own name and ZIP, mailed with the reply slip of C107024, another record with the same surname."
+CHK-0146,wrong_slip_family,,C107585,"The donor's own name and ZIP, mailed with the reply slip of C104745, another record with the same surname."
+CHK-0147,wrong_slip_family,,C105836,"The donor's own name and ZIP, mailed with the reply slip of C104793, another record with the same surname."
+CHK-0148,wrong_slip_family,,C105381,"The donor's own name and ZIP, mailed with the reply slip of C105065, another record with the same surname."
+CHK-0149,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0150,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0151,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0152,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0153,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0154,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0155,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0156,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0157,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0158,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0159,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0160,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0161,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0162,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0163,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0164,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0165,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0166,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0167,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0168,relative_new,,NEW,"A surname on file and the ZIP of a donor with that surname, but a first name nobody with that surname has."
+CHK-0169,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0170,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0171,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0172,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0173,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0174,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0175,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0176,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0177,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0178,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0179,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0180,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0181,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0182,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0183,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0184,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0185,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0186,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0187,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0188,truly_new,,NEW,A surname that is not in the donor file.
+CHK-0189,format,"SURNAME, FIRST",C107647,"Surname first, with a comma."
+CHK-0190,format,"SURNAME, FIRST",C104812,"Surname first, with a comma."
+CHK-0191,format,"SURNAME, FIRST",C106298,"Surname first, with a comma."
+CHK-0192,format,FIRST SURNAME JR,C105450,A suffix after the surname.
+CHK-0193,format,FIRST SURNAME JR,C104550,A suffix after the surname.
+CHK-0194,format,FIRST SURNAME JR,C106969,A suffix after the surname.
+CHK-0195,format,MR & MRS FIRST SURNAME,C107610,A couple printed under one first name; truth is their household record.
+CHK-0196,format,MR & MRS FIRST SURNAME,C104680,A couple printed under one first name; truth is their household record.
+CHK-0197,format,MR & MRS FIRST SURNAME,C104790,A couple printed under one first name; truth is their household record.
+CHK-0198,format,DR FIRST SURNAME,C104275,A title before the name.
+CHK-0199,format,DR FIRST SURNAME,C104247,A title before the name.
+CHK-0200,format,DR FIRST SURNAME,C105719,A title before the name.
+CHK-0201,format,FIRST OR SECOND SURNAME,C106577,A joint account printed with OR; truth is the household record.
+CHK-0202,format,FIRST OR SECOND SURNAME,C105598,A joint account printed with OR; truth is the household record.
+CHK-0203,format,FIRST OR SECOND SURNAME,C106812,A joint account printed with OR; truth is the household record.
+CHK-0204,format,FIRST MIDDLE SURNAME,C104462,A full middle name the donor file does not have.
+CHK-0205,format,FIRST MIDDLE SURNAME,C106714,A full middle name the donor file does not have.
+CHK-0206,format,FIRST MIDDLE SURNAME,C104792,A full middle name the donor file does not have.
+CHK-0207,format,lower or Title case,C105961,Not printed in capitals.
+CHK-0208,format,lower or Title case,C105780,Not printed in capitals.
+CHK-0209,format,lower or Title case,C104647,Not printed in capitals.
+CHK-0210,format,lower or Title case,C107685,Not printed in capitals.
+CHK-0211,format,one person from a two-person household,C106620,One member of a household record signs alone; that person has no record of their own.
+CHK-0212,format,one person from a two-person household,C106607,One member of a household record signs alone; that person has no record of their own.
+CHK-0213,format,one person from a two-person household,C106686,One member of a household record signs alone; that person has no record of their own.
+CHK-0214,accents,José García,C108101,Invented donor 'José García' added to the stress donor file; the bank prints 'JOSE GARCIA'.
+CHK-0215,accents,Seán O'Brien,C108102,Invented donor 'Seán O'Brien' added to the stress donor file; the bank prints 'SEAN OBRIEN'.
+CHK-0216,accents,Ana Smith-Jones,C108103,Invented donor 'Ana Smith-Jones' added to the stress donor file; the bank prints 'ANA SMITH JONES'.
+CHK-0217,accents,Maria De La Cruz,C108104,Invented donor 'Maria De La Cruz' added to the stress donor file; the bank prints 'MARIA DE LA CRUZ'.
+CHK-0218,accents,Renée Muñoz,C108105,Invented donor 'Renée Muñoz' added to the stress donor file; the bank prints 'RENEE MUNOZ'.
+CHK-0219,accents,Zoë Núñez,C108106,Invented donor 'Zoë Núñez' added to the stress donor file; the bank prints 'ZOE NUNEZ'.
+CHK-0220,accents,Chloé D'Angelo,C108107,Invented donor 'Chloé D'Angelo' added to the stress donor file; the bank prints 'CHLOE DANGELO'.
+CHK-0221,accents,André St. Pierre,C108108,Invented donor 'André St. Pierre' added to the stress donor file; the bank prints 'ANDRE ST PIERRE'.
+CHK-0222,accents,Ángel Peña,C108109,Invented donor 'Ángel Peña' added to the stress donor file; the bank prints 'ANGEL PENA'.
+CHK-0223,accents,Noël O'Connor,C108110,Invented donor 'Noël O'Connor' added to the stress donor file; the bank prints 'NOEL O'CONNOR'.
+CHK-0224,accents,Inés Gómez-Ruiz,C108111,Invented donor 'Inés Gómez-Ruiz' added to the stress donor file; the bank prints 'INES GOMEZ-RUIZ'.
+CHK-0225,accents,Lucía Van Der Berg,C108112,Invented donor 'Lucía Van Der Berg' added to the stress donor file; the bank prints 'LUCIA VAN DER BERG'.
+CHK-0226,accents,Raúl McAllister,C108113,Invented donor 'Raúl McAllister' added to the stress donor file; the bank prints 'RAUL MC ALLISTER'.
+CHK-0227,accents,Thúy Nguyễn,C108114,Invented donor 'Thúy Nguyễn' added to the stress donor file; the bank prints 'THUY NGUYEN'.
+CHK-0228,accents,François Dubois,C108115,Invented donor 'François Dubois' added to the stress donor file; the bank prints 'FRANCOIS DUBOIS'.
+CHK-0229,accents,Jürgen Müller,C108116,Invented donor 'Jürgen Müller' added to the stress donor file; the bank prints 'JURGEN MULLER'.
+CHK-0230,accents,Beatriz Hernández-López,C108117,Invented donor 'Beatriz Hernández-López' added to the stress donor file; the bank prints 'BEATRIZ HERNANDEZ LOPEZ'.
+CHK-0231,accents,Mary-Kate O'Neil,C108118,Invented donor 'Mary-Kate O'Neil' added to the stress donor file; the bank prints 'MARY KATE ONEIL'.
+CHK-0232,accents,José Ramírez & María Ramírez,C108119,Invented donor 'José Ramírez & María Ramírez' added to the stress donor file; the bank prints 'JOSE RAMIREZ & MARIA RAMIREZ'.
+CHK-0233,accents,Hélène Côté & Luc Côté,C108120,Invented donor 'Hélène Côté & Luc Côté' added to the stress donor file; the bank prints 'HELENE COTE & LUC COTE'.
+CHK-0234,same_name,the original donor's ZIP,C104947,"Two records share this name (C104947, C108001); the check has C104947's ZIP."
+CHK-0235,same_name,the namesake's ZIP,C108001,"Two records share this name (C104947, C108001); the check has C108001's ZIP."
+CHK-0236,same_name,the original donor's ZIP,C104688,"Two records share this name (C104688, C108002); the check has C104688's ZIP."
+CHK-0237,same_name,the namesake's ZIP,C108002,"Two records share this name (C104688, C108002); the check has C108002's ZIP."
+CHK-0238,same_name,the original donor's ZIP,C104250,"Two records share this name (C104250, C108003); the check has C104250's ZIP."
+CHK-0239,same_name,the namesake's ZIP,C108003,"Two records share this name (C104250, C108003); the check has C108003's ZIP."
+CHK-0240,same_name,the original donor's ZIP,C105666,"Two records share this name (C105666, C108004); the check has C105666's ZIP."
+CHK-0241,same_name,the namesake's ZIP,C108004,"Two records share this name (C105666, C108004); the check has C108004's ZIP."
+CHK-0242,same_name,the original donor's ZIP,C104847,"Two records share this name (C104847, C108005); the check has C104847's ZIP."
+CHK-0243,same_name,the namesake's ZIP,C108005,"Two records share this name (C104847, C108005); the check has C108005's ZIP."
+CHK-0244,same_name,the original donor's ZIP,C104987,"Two records share this name (C104987, C108006); the check has C104987's ZIP."
+CHK-0245,same_name,the namesake's ZIP,C108006,"Two records share this name (C104987, C108006); the check has C108006's ZIP."
+CHK-0246,same_name,the original donor's ZIP,C105249,"Two records share this name (C105249, C108007); the check has C105249's ZIP."
+CHK-0247,same_name,the namesake's ZIP,C108007,"Two records share this name (C105249, C108007); the check has C108007's ZIP."
+CHK-0248,same_name,the original donor's ZIP,C106108,"Two records share this name (C106108, C108008); the check has C106108's ZIP."
+CHK-0249,same_name,the namesake's ZIP,C108008,"Two records share this name (C106108, C108008); the check has C108008's ZIP."
+CHK-0250,same_name,the original donor's ZIP,C105784,"Two records share this name (C105784, C108009); the check has C105784's ZIP."
+CHK-0251,same_name,the namesake's ZIP,C108009,"Two records share this name (C105784, C108009); the check has C108009's ZIP."
+CHK-0252,same_name,the original donor's ZIP,C104738,"Two records share this name (C104738, C108010); the check has C104738's ZIP."
+CHK-0253,same_name,the namesake's ZIP,C108010,"Two records share this name (C104738, C108010); the check has C108010's ZIP."

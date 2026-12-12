@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airlock: mailed checks matched to donors, without a name reaching Claude</title>
+<meta name="claude:search" content="Airlock walkthrough for the Montgomery County Food Bank. The screens follow one mailed check: why the tool exists, the scanner's fields, the local donor lookup, what is sent to Claude field by field, the guard that checks each payload, Claude's reply, the two-key decision, the results on 120 sample checks, harder made-up cases, and what the test does not show.">
+<style>
+:root{--paper:#f7f5ee;--ink:#161513;--mute:#615d53;--rule:#c3bdac;--faint:#ebe7da;--red:#b3261e;--blue:#1b3f94;--card:#fffefa;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+--serif:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--hand:"Bradley Hand","Segoe Print","Comic Sans MS",cursive}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#dcd8ca;color:var(--ink);font:18px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;background:var(--paper)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.mono,code{font-family:var(--mono);font-size:.92em}
+.red{color:var(--red)}.blue{color:var(--blue)}.mute{color:var(--mute)}
+p{margin:0 0 12px}
+h2{margin:0 0 8px;font:700 19px/1.25 var(--sans)}
+table{border-collapse:collapse;width:100%}
+th{font-weight:600;text-align:left;border-bottom:1px solid var(--ink);padding:4px 12px 4px 0;font-size:15px;vertical-align:bottom}
+td{padding:4px 12px 4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.nil{color:#8e897b}
+
+/* frame */
+.top{position:absolute;left:40px;right:40px;top:0;height:50px;display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--ink);padding-top:14px}
+.brand b{font:700 25px/1 var(--serif)}
+.brand span{margin-left:14px;color:var(--mute);font-size:16px}
+.chips{display:flex;gap:20px;font-size:15.5px;align-items:baseline}
+.chips button{color:var(--mute);padding-bottom:1px;border-bottom:2px solid transparent}
+.chips button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.chips a{color:var(--mute)}
+.head{position:absolute;left:40px;right:40px;top:60px;height:96px}
+.head .n{font-size:16px;color:var(--mute)}
+.head h1{margin:3px 0 5px;font:700 36px/1.1 var(--serif)}
+.head p{margin:0;font-size:19.5px;color:#2d2b26}
+#body{position:absolute;left:40px;right:40px;top:164px;bottom:56px}
+.step{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .25s}
+.step.on{opacity:1;visibility:visible}
+.foot{position:absolute;left:40px;right:40px;bottom:0;height:48px;border-top:1px solid var(--ink);display:flex;align-items:center;gap:14px;font-size:15.5px}
+.foot ol{list-style:none;margin:0;padding:0;display:flex;gap:19px;flex:1}
+.foot ol button{color:var(--mute);padding:3px 0;border-bottom:2px solid transparent}
+.foot ol button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.foot .sq{width:30px;height:30px;border:1px solid var(--ink);font-size:17px;line-height:1}
+.foot .txt{border:1px solid var(--ink);padding:3px 12px;height:30px}
+.foot .hint{color:var(--mute);font-size:14px}
+.cols{display:grid;gap:44px;height:100%}
+.cap{font-size:15.5px;color:var(--mute);margin-top:8px}
+
+/* why */
+#s1 .cols{grid-template-columns:790px 1fr}
+#s1 p{font-size:19.5px}
+blockquote{margin:0 0 16px;padding:2px 0 2px 18px;border-left:3px solid var(--ink);font:400 23px/1.35 var(--serif)}
+blockquote div{margin-bottom:4px}
+blockquote .pre{font:400 17px/1.3 var(--sans);color:var(--mute)}
+blockquote cite{display:block;font:400 15.5px/1.3 var(--sans);font-style:normal;color:var(--mute);margin-top:8px}
+.facts td{font-size:19px;padding:8px 12px 8px 0}
+.facts td:first-child{font:700 23px/1.25 var(--serif);white-space:nowrap;width:196px}
+.split th{font-size:18px;padding-bottom:6px}
+.split td{width:50%;font-size:18.5px;padding:6px 14px 6px 0}
+.split .st{color:var(--red)}.split .go{color:var(--blue)}
+
+/* the drawn check */
+.check{border:1.5px solid var(--ink);background:var(--card);padding:18px 22px 14px;width:680px}
+.ctop{display:flex;justify-content:space-between;gap:12px}
+.pname{font-weight:700;font-size:20px}
+.addr,.cdate{font-size:15.5px;color:var(--mute)}
+.cno{text-align:right;font-size:16.5px;white-space:nowrap}
+.cpay{display:flex;align-items:baseline;gap:10px;margin-top:18px;border-bottom:1px solid var(--ink);padding-bottom:5px}
+.lbl{font-size:13.5px;color:var(--mute)}
+.payee{font-weight:600;flex:1;font-size:19px}
+.box{border:1.5px solid var(--ink);padding:1px 10px;font:600 20px/1.3 var(--mono)}
+.cwords{margin-top:14px;border-bottom:1px solid var(--ink);font:400 25px/1.25 var(--hand)}
+.cbot{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:16px}
+.memo{font-size:15px;border-bottom:1px solid var(--ink);flex:1;min-height:30px}
+.memo em{font:400 23px/1 var(--hand)}
+.sig{width:130px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.4;border-bottom:1px solid var(--ink)}
+.slip{margin-top:12px;width:680px;border:1.5px solid var(--ink);border-top-style:dashed;background:var(--card);padding:10px 22px;font-size:16.5px}
+.slip .l1{display:flex;gap:22px;flex-wrap:wrap}
+.slip .hand{font:400 24px/1.2 var(--hand);margin-top:4px}
+.slip.none{color:var(--mute)}
+
+/* the check's fields */
+#s2 .cols{grid-template-columns:680px 1fr}
+.kv td{font-family:var(--mono);font-size:16.5px;padding:4.5px 12px 4.5px 0}
+.kv td:first-child{color:var(--mute);width:290px}
+#s2 .kv .idf td:nth-child(2){color:var(--red)}
+#s2 .kv td:last-child{font-family:var(--sans);font-size:15px;color:var(--red);text-align:right;padding-right:0;white-space:nowrap}
+
+/* lookup */
+#s3 .cols{grid-template-columns:500px 1fr;gap:40px}
+#s3 ol{margin:0 0 12px;padding-left:22px}#s3 li{margin-bottom:6px}
+#s3 .kv td:first-child{width:150px}
+#s3 .kv td.sans{font-family:var(--sans);font-size:17px}
+.don th{white-space:nowrap}
+.don th.grp{border-bottom:0;padding-bottom:0;color:var(--mute);font-weight:400}
+.don td{font-size:17px;padding:7px 12px 7px 0}
+.don td.id,.don td.z{font-family:var(--mono);font-size:16px}
+.don tr.off td{color:#8e897b}
+.don tr.chosen td{background:var(--faint)}
+.don tr.chosen td:first-child{box-shadow:inset 4px 0 0 var(--ink);padding-left:10px}
+.ans{border:1.5px solid var(--ink);padding:10px 16px;margin-top:18px;background:var(--card)}
+.ans b{font:700 25px/1.2 var(--serif);display:block;margin:2px 0}
+.ans span{font-size:15.5px;color:var(--mute)}
+.ans p{margin:0;font-size:17.5px}
+
+/* the manifest */
+.man{table-layout:fixed}
+.man td{font-size:15.5px;line-height:1.36;padding:1px 14px 1px 0}
+.man td.c{font-family:var(--mono);font-size:14px;color:var(--mute)}
+.man td.v{font-family:var(--mono);font-size:15px}
+.man td.v div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.man td.p{font-family:var(--mono);font-size:14px;color:var(--blue);padding-right:0}
+.man td.p i{font-style:normal;color:#5a6da3}
+.man td.p .pf{display:inline-block;margin-right:12px;white-space:nowrap}
+.man td.p .no,.man td.p .held{color:var(--red);font-family:var(--sans);font-size:15.5px}
+.man tr.grp td{font:700 15.5px/1.3 var(--sans);color:var(--ink);background:var(--faint);padding:3px 8px;border-bottom:1px solid var(--ink)}
+#s4.tight .man td{line-height:1.26}
+.man .strike{background:linear-gradient(var(--red),var(--red)) no-repeat 0 54%/0 1.5px;transition:background-size .45s ease,color .3s}
+.man tr.in .strike{background-size:100% 1.5px;color:var(--red)}
+.man td.h,.man td.p{opacity:0;transition:opacity .35s}
+.man tr.in td.h,.man tr.in td.p{opacity:1}
+.man tr.stays td.h{color:var(--red)}
+
+/* the guard */
+#s5 .cols{grid-template-columns:700px 1fr;gap:40px}
+.kinds{table-layout:fixed;width:100%}
+.kinds th:first-child{width:150px}.kinds th:last-child{width:118px}
+.kinds td{font-size:16.5px;padding:5px 12px 5px 0}
+.kinds th:last-child{text-align:right;white-space:nowrap;padding-right:0}
+.kinds td:first-child{font-weight:600;white-space:nowrap}
+.kinds td:last-child{text-align:right;font-family:var(--mono);padding-right:0}
+.kinds tr.zero td{color:#8e897b}
+.kinds tr.else td{border-bottom:1px solid var(--ink)}
+.verdict{margin-top:12px;border:1.5px solid var(--ink);padding:9px 14px;font-size:17.5px;background:var(--card)}
+.verdict.bad{border-color:var(--red);color:var(--red)}
+.rt td{font-size:16px;padding:5px 12px 6px 0}
+.rt td.n{font-family:var(--mono);text-align:right;white-space:nowrap;width:78px;padding-right:0}
+.rt th.n{text-align:right;padding-right:0}
+.rt .ex{font-family:var(--mono);font-size:13.5px;line-height:1.42;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:560px}
+.rt .ex b{font-weight:400;display:inline-block;width:54px;color:#8e897b}
+.rt .ex .lk{color:var(--red)}.rt .ex .ok{color:var(--blue)}
+pre{margin:0;font:400 15px/1.45 var(--mono);white-space:pre-wrap}
+.art{border:1px solid var(--ink);background:var(--card);padding:12px 16px}
+
+/* request and reply */
+#s6 .cols{grid-template-columns:870px 1fr;gap:36px}
+.json{font:400 15px/1.5 var(--mono)}
+.json .jl{display:flex}
+.json .jk{white-space:pre;color:var(--mute)}
+.json .jv{flex:1;min-width:0;word-break:break-word}
+.json .s{color:var(--blue)}.json .nl{color:#8e897b}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.reply .json{font-size:16px}
+.note{margin-top:12px;font-size:17.5px}
+.note.warn{border:1.5px solid var(--red);padding:9px 14px;background:var(--card)}
+
+#s8.tight p{font-size:16px;line-height:1.36;margin-bottom:7px}
+#s8.tight .sm td{padding-top:3px;padding-bottom:3px}
+#s8.tight h2{margin-top:10px!important}
+
+/* decision */
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.keys .ans{margin-top:0}
+.pol td{font-size:17.5px;padding:6px 14px 6px 0}
+.pol td.t{font-family:var(--mono);font-size:15.5px;width:110px}
+.pol td.n{font-family:var(--mono);font-size:16px;text-align:right;width:120px;padding-right:0;white-space:nowrap}
+.pol tr.me td{background:var(--faint);font-weight:600}
+.pol tr.me td:first-child{box-shadow:inset 4px 0 0 var(--ink);padding-left:10px}
+.sheet td,.sheet th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:430px}
+.sheet td{font-family:var(--mono);font-size:15px;padding:6px 12px 6px 0}
+.sheet tr.dim td{color:#8e897b}
+.sheet tr.me td{background:var(--faint);color:var(--ink)}
+.sheet tr.me td:first-child{box-shadow:inset 4px 0 0 var(--ink);padding-left:10px}
+
+/* results */
+#s8 .cols{grid-template-columns:800px 1fr;gap:40px}
+.res th,.res td{font-size:17.5px;padding:6px 14px 6px 0}
+.res td.n,.res th.n{text-align:right;font-family:var(--mono);width:170px}
+.res th.n{font-family:var(--sans)}
+.res tr.wr td{font-weight:700}
+.bar{display:flex;border:1px solid var(--ink);margin:14px 0 5px;height:28px;font:600 14.5px/26px var(--mono)}
+.bar span{text-align:center;overflow:hidden;border-left:1px solid var(--ink)}
+.bar span:first-child{border-left:0}
+.t-AUTO{background:var(--ink);color:#fff}.t-CONFIRM{background:#77736a;color:#fff}.t-PERSON{background:#c9c4b4}.t-NEW{background:var(--card)}
+.leg{display:flex;gap:20px;font-size:15px;flex-wrap:wrap}
+.leg i{display:inline-block;width:13px;height:13px;border:1px solid var(--ink);margin-right:6px;vertical-align:-1px}
+#s8 p{font-size:17px;margin-bottom:9px}
+.sm td,.sm th{font-size:15px;padding:3.5px 10px 3.5px 0}
+.sm th.g{text-align:center;border-bottom:1px solid var(--rule);padding-right:0}
+#sx .sm col.num{width:60px}
+#sx .sm th{font-size:14px}
+#sx .sm td:first-child{font-size:14.5px}
+.sm td.n,.sm th.n{text-align:right;font-family:var(--mono);white-space:nowrap;padding-right:0;padding-left:10px}
+.sm th.n{font-family:var(--sans);white-space:normal}
+.sm tr.tot td{font-weight:700;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+
+/* harder cases */
+#sx .cols{grid-template-columns:880px 1fr;gap:40px}
+#sx p{font-size:16px;margin-bottom:7px}
+.eg{border-top:1px solid var(--rule);padding:7px 0 6px;font-size:15px;line-height:1.38}
+.eg .w{font:400 19px/1.25 var(--hand)}
+.eg .f{font-family:var(--mono);font-size:13.5px;color:var(--blue)}
+.eg .f b{font-weight:400;color:#8e897b}
+
+/* limits */
+#s9 .cols{grid-template-columns:1fr 1fr;gap:34px 60px;grid-template-rows:auto auto;height:auto}
+#s9 ul{margin:0;padding-left:22px}#s9 li{margin-bottom:10px;font-size:20px;line-height:1.38}
+#s9 h2{font-size:22px;border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:12px}
+
+/* posters: one claim and one picture each */
+.head.poster h1{font-size:41px;letter-spacing:-.3px}
+.head.poster p{font-size:21px}
+.pcap{font-size:16px;color:var(--mute);margin:0}
+.hot{outline:2.5px solid var(--red);outline-offset:3px;background:rgba(179,38,30,.08)}
+#p1 .cols{grid-template-columns:700px 1fr;gap:64px}
+#p1 blockquote{margin-bottom:6px}
+.stat{display:grid;grid-template-columns:270px 1fr;gap:26px;align-items:center;padding:19px 0;border-bottom:1px solid var(--rule)}
+.stat>b{font:700 70px/1 var(--serif);white-space:nowrap;letter-spacing:-1px}
+.stat>b small{font:700 28px/1 var(--serif);letter-spacing:0}
+.stat>span{font-size:21.5px;line-height:1.32}
+.stat .mute{font-size:17px}
+
+.lanes{display:grid;grid-template-columns:1fr 176px 1fr}
+.lanes .lh{font:700 19px/1.2 var(--sans);padding:0 0 9px;border-bottom:1.5px solid var(--ink)}
+.lanes .lh.m{text-align:center;font:600 13px/1.9 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.lanes .lh.r{padding-left:28px}
+.lane{display:contents}
+.lane>div{border-bottom:1px solid var(--rule);min-height:61px;display:flex;align-items:center;padding:6px 0}
+.lane small{display:block;font-size:14px;color:var(--mute);line-height:1.25}
+.lane .l b{display:inline-block;max-width:640px;font:500 19.5px/1.3 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.lane .l b.st{background:linear-gradient(var(--red),var(--red)) no-repeat 0 54%/0 2px;transition:background-size .5s ease,color .3s}
+.lane.in .l b.st{background-size:100% 2px;color:var(--red)}
+.lane .m{justify-content:center;background:repeating-linear-gradient(135deg,#e3decd 0 5px,transparent 5px 11px);border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-bottom-color:transparent}
+.lane .m span{background:var(--paper);border:1.5px solid var(--ink);border-radius:20px;padding:2px 13px;font-size:14.5px;white-space:nowrap}
+.lane .m span.stop{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.lane .r{padding-left:28px;font:400 17.5px/1.4 var(--mono);color:var(--blue)}
+.lane .r>span{opacity:0;transition:opacity .4s}
+.lane.in .r>span{opacity:1}
+.lane .r .pf{display:inline-block;margin-right:20px;white-space:nowrap}
+.lane .r .pf i{font-style:normal;color:#5a6da3}
+.lane .r .no{color:var(--red);font-family:var(--sans)}
+.hw{font:400 23px/1.1 var(--hand);font-weight:400}
+.lane .l b.hwb{font:400 23px/1.2 var(--hand)}
+.sum{margin-top:13px;border:1.5px solid var(--ink);background:var(--card);padding:9px 16px;font-size:18.5px}
+.sum.bad{border-color:var(--red);color:var(--red)}
+
+.builds{display:grid;grid-template-columns:repeat(3,377px) 1fr;column-gap:58px}
+.builds.two{grid-template-columns:repeat(2,377px) 1fr}
+.gn{font:700 78px/1 var(--serif);letter-spacing:-1px}
+.gn small{font:400 19px/1 var(--sans);letter-spacing:0;margin-left:10px;color:var(--ink)}
+.gt{font-size:16.5px;line-height:1.3;margin:6px 0 10px}
+.g377{display:grid;grid-template-columns:repeat(29,11px);gap:2px}
+.g377 i{width:11px;height:11px;background:#e0dbca}
+.g377 i.lk{background:var(--red)}
+.g377 i.hb{background:#857f70}
+.side{font-size:16.5px;line-height:1.35;padding-top:8px}
+.side .k{display:flex;gap:9px;align-items:baseline;margin-bottom:7px}
+.side .k i{flex:none;width:12px;height:12px;background:#e0dbca;transform:translateY(1px)}
+.side .k i.lk{background:var(--red)}.side .k i.hb{background:#857f70}
+.side p{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
+.atks{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:24px}
+.atk{border-top:2px solid var(--ink);padding-top:8px;min-width:0}
+.atk>b{font-size:16px;display:block;margin-bottom:5px}
+.atk .ex{font:400 14px/1.55 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atk .ex i{font-style:normal;display:inline-block;width:58px;color:#8e897b}
+.atk .lk{color:var(--red)}.atk .ok{color:var(--blue)}
+.atk.open{border-top-color:var(--red)}
+.atk.open>b{color:var(--red)}
+
+#p4 .cols{grid-template-columns:1090px 1fr;gap:40px}
+.mx{display:grid;grid-template-columns:372px 1fr;column-gap:18px;row-gap:8px;align-items:center}
+.mx .lab{font-size:16.5px;line-height:1.2;min-width:0}
+.mx .lab small{display:block;font:400 12.5px/1.35 var(--mono);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;gap:3px;align-items:center}
+.dots i,.leg2 i{width:15px;height:15px;flex:none;display:inline-block}
+.dots span{margin-left:12px;font-size:14.5px;color:var(--mute);white-space:nowrap}
+i.dA{background:var(--ink)}i.dC{background:var(--blue)}i.dP{background:#b5ad95}i.dQ{box-shadow:inset 0 0 0 1.5px #857f70}
+i.dN{box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:50%}i.dX{background:var(--red)}
+.leg2{display:flex;gap:20px;flex-wrap:wrap;font-size:14.5px;margin-top:14px;padding-top:10px;border-top:1px solid var(--ink)}
+.leg2 i{margin-right:6px;vertical-align:-2px}
+.bigzero{display:flex;align-items:center;gap:20px;margin-bottom:18px}
+.bigzero b{font:700 150px/.82 var(--serif);letter-spacing:-4px}
+.bigzero span{font-size:23px;line-height:1.25}
+.vs>div{border-top:2px solid var(--ink);padding:9px 0 14px;font-size:17.5px;line-height:1.36}
+.vs small{display:block;font:700 15px/1.3 var(--sans);margin-bottom:3px}
+.vs>div:first-child{color:var(--mute)}.vs>div:first-child small{color:var(--mute)}
+
+#p5 .cols{grid-template-columns:400px 1fr 410px;gap:50px}
+.bars{display:flex;gap:36px;align-items:flex-end;height:430px;border-bottom:1.5px solid var(--ink)}
+.bars>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.bars b{font:700 66px/1 var(--serif);margin-bottom:8px;letter-spacing:-1px}
+.bars b small{font:400 18px/1 var(--sans);letter-spacing:0;color:var(--mute);margin-left:6px}
+.bars i{display:block;background:#b5ad95}
+.bars .c i{background:var(--blue)}
+.barl{display:flex;gap:36px;margin-top:9px}
+.barl span{flex:1;font-size:16px;line-height:1.3}
+#p5 .eg{padding:11px 0 10px;font-size:15.5px}
+#p5 .eg .w{font-size:24px}
+#p5 .eg .f{font-size:14.5px;margin:2px 0}
+.fact{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule)}
+.fact b{font:700 52px/1 var(--serif);letter-spacing:-1px}
+.fact span{font-size:17.5px;line-height:1.3}
+
+.bigbar{display:flex;border:1.5px solid var(--ink);height:74px;font:700 34px/71px var(--serif)}
+.bigbar span{text-align:center;overflow:hidden;border-left:1.5px solid var(--ink)}
+.bigbar span:first-child{border-left:0}
+.leg3{display:flex;gap:34px;font-size:18.5px;margin:10px 0 26px;flex-wrap:wrap}
+.leg3 i{display:inline-block;width:14px;height:14px;border:1px solid var(--ink);margin-right:8px;vertical-align:-1px}
+.leg3 b{font-family:var(--mono)}
+#p6 .sheet td,#p6 .sheet th{max-width:none}
+#p6 .sheet td{font-size:16px;padding:9px 14px 9px 0}
+#p6 .sheet td.q{font-family:var(--sans);font-size:17px;white-space:normal;line-height:1.3;width:660px}
+#p6 .sheet td:first-child{font-family:var(--sans);font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:26px}
+.three>div{border-top:2px solid var(--ink);padding-top:10px;font-size:18px;line-height:1.35}
+.three b{display:block;font:700 40px/1.05 var(--serif);margin-bottom:5px;letter-spacing:-.5px}
+
+#p7 .cols{grid-template-columns:repeat(3,1fr);gap:48px;height:auto}
+#p7 h2{font-size:21px;border-bottom:2px solid var(--ink);padding-bottom:7px;margin-bottom:12px}
+#p7 ul{margin:0;padding-left:20px}
+#p7 li{margin-bottom:11px;font-size:18.5px;line-height:1.36}
+#p7 ol{margin:0;padding-left:24px}
+#p7 ol li{font-size:18.5px}
+
+.banner{position:absolute;left:0;right:0;bottom:10px;background:var(--ink);color:#fff;padding:17px 26px;font:400 27px/1.25 var(--serif)}
+.banner b{font-weight:700}
+.atks{row-gap:20px}
+.atk .hbk{font-family:var(--sans);color:var(--ink)}
+.mx{padding-top:8px}
+.key{font-size:17px;line-height:1.4;margin:0;border-left:3px solid var(--ink);padding-left:12px}
+.safe{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:22px;align-items:baseline;margin-top:20px;font-size:15.5px;line-height:1.3}
+.safe b{font-size:17px;white-space:nowrap}
+.safe span{border-left:2px solid var(--ink);padding-left:10px}
+#p7 .ph{margin-top:44px;font-size:21px}
+.path{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;border-top:2px solid var(--ink)}
+.path>div{padding-right:34px}
+.path b{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;font:700 23px/1 var(--serif);margin:-24px 0 14px}
+.path span{font-size:21px;line-height:1.3}
+.foot ol{gap:17px;align-items:center}
+.foot ol button.ev{font-size:13.5px}
+.foot .sep{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border-left:1px solid var(--rule);padding-left:16px;margin-left:2px}
+
+.static *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div class="top">
+  <div class="brand"><b>Airlock</b><span>Montgomery County Food Bank, mailed checks. Sample data.</span></div>
+  <div class="chips" id="chips"></div>
+ </div>
+ <div class="head"><div class="n" id="hn"></div><h1 id="ht"></h1><p id="hl"></p></div>
+ <div id="body">
+  <section class="step" id="p1"></section><section class="step" id="p2"></section><section class="step" id="p3"></section><section class="step" id="p4"></section>
+  <section class="step" id="p5"></section><section class="step" id="p6"></section><section class="step" id="p7"></section>
+  <section class="step" id="s2"></section><section class="step" id="s3"></section>
+  <section class="step" id="s4"></section><section class="step" id="s5"></section><section class="step" id="s6"></section>
+  <section class="step" id="s7"></section><section class="step" id="s8"></section><section class="step" id="sx"></section>
+ </div>
+ <div class="foot">
+  <button class="sq" id="prev" aria-label="Back">←</button>
+  <ol id="nav"></ol>
+  <button class="txt" id="play">Play</button>
+  <button class="sq" id="next" aria-label="Next">→</button>
+ </div>
+</div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = x => x == null ? '' : '$' + Number(x).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
+const byId = Object.fromEntries(D.checks.map(c => [c.id, c]));
+const S = D.score, X = D.cross, W = D.why, G = D.guard, T = S.tiers || {}, Z = D.stress && D.stress.match ? D.stress : null;
+const nil = '<span class="nil">(empty)</span>';
+const val = v => v === '' || v == null ? nil : esc(v);
+
+const cands = c => (c.ev && c.ev.candidates) || [];
+const offList = c => !!(c.reply && c.reply.decision === 'MATCH' && !cands(c).some(k => k.donor_id === c.reply.donor_id));
+const ANS = {MATCH: id => `Match: ${id}`, REVIEW: id => id ? `Not sure. Closest: ${id}` : 'Not sure', NEW: () => 'No record fits'};
+
+/* ---------- posters: one claim and one picture each ---------- */
+function problemHTML() {
+  const c = byId[(D.featured.find(f => byId[f.id] && byId[f.id].row.reply_slip_handwritten) || D.featured[0] || {}).id] || D.checks[0];
+  const rule = W.quote[W.quote.length - 1] || '', cutAt = rule.indexOf('. ');
+  const ruleHTML = cutAt > 0 ? `${esc(rule.slice(0, cutAt + 1))} <span class="blue">${esc(rule.slice(cutAt + 2))}${/[.!?]$/.test(rule) ? '' : '.'}</span>` : esc(rule);
+  return `<div class="cols"><div>${checkHTML(c, true)}
+     <p class="pcap" style="margin-top:14px">Boxed in red: what the rule keeps out of AI. It is also what you need to find the donor.</p></div>
+   <div>
+    <blockquote><div class="pre">MCFB’s data rule. Stays out of AI tools:</div><div>${ruleHTML}</div></blockquote>
+    <div class="stat"><b>${esc(D.assume.per_day)}<small> a day</small></b><span>mailed checks in December, each matched to a donor record by hand.<br><span class="mute">“I get like 75 donors a day and it’s hard to actually work with.” MCFB’s CEO</span></span></div>
+    <div class="stat"><b>${W.no_id}<small> of ${W.checks}</small></b><span>sample checks carry no donor ID. The printed name is the only way to the record.</span></div>
+    <div class="stat"><b>${W.per_surname}</b><span>donors share each surname on file, so someone has to compare first names and ZIPs.</span></div>
+   </div></div>
+   <div class="banner">Airlock does that comparison on the food bank’s own computer. <b>Claude is sent the result, never the name.</b></div>`;
+}
+
+function airlockHTML(c) {
+  const r = c.row, e = c.ev, top = cands(c)[0], loc = top && c.loc.find(l => l.id === top.donor_id), t = c.tally, n = cands(c).length;
+  const pf = (k, v) => `<span class="pf"><i>${esc(k)}:</i> ${esc(v)}</span>`;
+  const yn = v => v ? 'yes' : 'no';
+  const held = '<span class="no">nothing: this payload was held back</span>';
+  const lane = (label, left, stays, verb, right, cls) => `<div class="lane"><div class="l"><span><small>${label}</small><b class="${stays ? 'st' : ''} ${cls || ''}">${left}</b></span></div><div class="m"><span class="${verb === 'stays here' ? 'stop' : ''}">${verb}</span></div><div class="r"><span>${e ? right : held}</span></div></div>`;
+  const rows = [];
+  rows.push(lane('Name printed on the check', esc(r.payer_name_printed), 1, 'compared here',
+    top ? pf('surname', MW[top.surname_match]) + pf('first name', MW[top.first_name_match]) + pf('people on check', e.people_on_check)
+        : e ? pf('payer', plain(e.payer_kind)) + '<span class="pf">no record on file fits</span>' : ''));
+  rows.push(lane('ZIP on the check', esc(r.payer_zip), 1, 'compared here',
+    e ? (top ? pf('same ZIP as the record', yn(top.zip_match)) : '') + pf('in MCFB’s service area', yn(e.payer_zip_in_service_area)) : ''));
+  rows.push(lane('Check number', esc(r.check_number), 1, 'stays here', '<span class="no">not sent</span>'));
+  if (loc) rows.push(lane('Donor record found by the lookup', `${esc(loc.name)}, ${esc(loc.zip)}`, 1, 'ID only',
+    pf('donor ID', top.donor_id) + (n > 1 ? `<span class="pf"><i>and ${plural(n - 1, 'other candidate ID')}</i></span>` : '')));
+  if (loc) rows.push(lane('That donor’s gift history', loc.gifts ? `${plural(loc.gifts, 'gift row')}, latest ${esc(loc.last)}` : 'no gift rows', 1, 'counted',
+    pf('gifts', top.gifts_since_2024) + (top.usual_gift != null ? pf('usual gift', top.usual_gift) : '') + pf('this amount', plain(top.amount_vs_history))));
+  rows.push(lane('Amount', `${money(c.paper.num)}, “${esc(c.paper.words)}”`, 0, 'as numbers',
+    e ? pf('amount', e.amount_numeric) + pf('words and numbers', e.amounts_disagree ? 'disagree' : 'agree') : ''));
+  const note = r.reply_slip_handwritten || r.memo_line;
+  if (note) rows.push(lane('Handwritten note', esc(note), 0, 'word list', e ? `<span class="pf">“${esc(e.slip_note_redacted || e.memo_redacted || '')}”</span>` : '', 'hwb'));
+  const hk = D.leak && (D.leak.categories || []).find(k => k.key === 'tribute_names');
+  if (hk && e) rows.push(lane('A note that names someone, from our attack set', esc(hk.example_in), 0, 'word list', `<span class="pf">“${esc(hk.example_v2)}”</span>`, 'hwb'));
+  const sum = !e ? `<div class="sum bad">The guard held this payload back${c.hits.length ? ` (${esc(c.hits.join(', '))})` : ''}. Nothing was sent, and a person matches this check.</div>`
+    : `<div class="sum"><b>${t ? t.values : ''} values crossed for ${esc(c.id)}.</b> Each is a number, a yes or no, a fixed label, an ID or code from MCFB’s own files, a date, or a listed word. Separate code re-checks every value; one failure and nothing is sent.</div>`;
+  return `<div class="lanes"><div class="lh red">Stays on the food bank’s computer</div><div class="lh m">airlock</div><div class="lh r blue">What Claude receives</div>${rows.join('')}</div>${sum}`;
+}
+let laneTimers = [];
+function revealLanes() {
+  laneTimers.forEach(clearTimeout); laneTimers = [];
+  const rows = [...document.querySelectorAll('#p2 .lane')];
+  const still = document.documentElement.classList.contains('static') || matchMedia('(prefers-reduced-motion:reduce)').matches;
+  rows.forEach(r => r.classList.toggle('in', still));
+  if (!still) rows.forEach((r, i) => laneTimers.push(setTimeout(() => r.classList.add('in'), 350 + i * 420)));
+}
+
+function attackHTML() {
+  const L = D.leak, mid = D.leak_mid && D.leak_mid.cases === L.cases ? D.leak_mid : null;
+  const grid = v => `<div class="g377">${'<i class="lk"></i>'.repeat(v.cases_leaked)}${'<i class="hb"></i>'.repeat(v.blocked)}${'<i></i>'.repeat(Math.max(0, L.cases - v.cases_leaked - v.blocked))}</div>`;
+  const block = (title, sub, v) => `<div><div class="gn ${v.cases_leaked ? 'red' : ''}">${esc(v.cases_leaked)}<small>of ${esc(L.cases)} got through</small></div><div class="gt"><b>${title}</b> ${sub}</div>${grid(v)}</div>`;
+  const builds = [block('First build.', 'It blocked the names it knew from the files.', L.v1),
+    mid ? block('Second build.', 'Eight kinds of value and a word list.', mid) : '',
+    block('Now.', 'Plus rules for the places a name or address goes.', L.v2)].join('');
+  const cat = k => (L.categories || []).find(x => x.key === k);
+  const now = v => v === 'held back' ? '<span class="hbk">held back: a person handles this check</span>' : `<span class="ok">${esc(v)}</span>`;
+  const eg = (k, title) => { const x = cat(k); return x ? `<div class="atk"><b>${title}</b><div class="ex"><i>in</i>${esc(x.example_in)}</div><div class="ex"><i>first</i><span class="${x.v1_leaked ? 'lk' : ''}">${esc(x.example_v1)}</span></div><div class="ex"><i>now</i>${now(x.example_v2)}</div></div>` : ''; };
+  const open = (L.v2_leaks || [])[0];
+  const still = open ? `<div class="atk open"><b>The one that still gets through</b><div class="ex"><i>in</i>${esc(open.input)}</div><div class="ex"><i>now</i><span class="lk">${esc(open.payload_excerpt)}</span></div><div class="ex" style="font-family:var(--sans);white-space:normal;line-height:1.3">Two everyday words, a person in no file. A test names this case and fails on any other.</div></div>` : '';
+  const sc = (L.scale || []).find(x => x.v1_blocked_of_120);
+  return `<div class="builds ${mid ? '' : 'two'}">${builds}
+     <div class="side"><div class="k"><i class="lk"></i><span>a planted name, address or number reached the payload</span></div>
+      <div class="k"><i class="hb"></i><span>held back: a person handles that check</span></div>
+      <div class="k"><i></i><span>stopped, the rest still sent</span></div>
+      ${sc ? `<p>It failed the other way too. One donor named <b>${esc(sc.donor_name.split(' ').pop())}</b> made the first build hold back <b>${sc.v1_blocked_of_120} of 120</b> sample checks. Now ${sc.v2_blocked_of_120}.</p>` : ''}</div></div>
+    <div class="atks">${eg('common_word_names', 'A name that is also a word')}${eg('street_address', 'A street address in a note')}${eg('spelled_numbers', 'A ZIP spelled out')}${still || eg('tribute_names', 'Someone else’s name in a note')}
+      ${eg('unicode_tricks', 'Hidden characters inside a name')}${eg('scan_id_text', 'A name in the scanner’s ID column')}${eg('amount_numbers', 'A check number typed in the amount box')}${eg('donor_id_text', 'A donor ID that is really a name')}</div>`;
+}
+
+const CLS = {clean: 'Clean name, no ID on the slip', slip_right: 'Slip ID and barcode both right', format: 'Odd formats on the payer line',
+  accents: 'Accents, apostrophes, hyphens', same_name: 'Two donors with the same full name', initial: 'Only a first initial on the check',
+  typo: 'One letter wrong in the surname', moved: 'Right name, new ZIP: the donor moved', wrong_slip_family: 'A relative’s reply slip in the envelope',
+  wrong_slip_other: 'Slip ID misread by one digit', relative_new: 'New donor, same surname and ZIP as one on file', truly_new: 'A name nowhere in the donor file'};
+const CLS_ORDER = ['clean', 'slip_right', 'format', 'accents', 'same_name', 'initial', 'typo', 'moved', 'wrong_slip_family', 'wrong_slip_other', 'relative_new', 'truly_new'];
+function harderHTML() {
+  const M = Z.match, V = D.stress_view, K = (M.totals || {}).two_key || {}, R = (M.totals || {}).rules || {}, FP = M.first_parser && M.first_parser.totals;
+  const keys = [...CLS_ORDER.filter(k => V.dots[k]), ...Object.keys(V.dots).filter(k => !CLS_ORDER.includes(k))];
+  const count = (str, ch) => str.split(ch).length - 1;
+  const said = str => [['A', 'ready'], ['C', 'confirm'], ['PQ', 'to a person'], ['N', 'search first']]
+    .map(([chs, w]) => [[...chs].reduce((a, ch) => a + count(str, ch), 0), w]).filter(([k]) => k).map(([k, w]) => `${k} ${w}`)
+    .concat(count(str, 'X') ? [`<b class="red">${count(str, 'X')} wrong</b>`] : []).join(', ');
+  const rows = keys.map(k => `<div class="lab">${esc(CLS[k] || (M.classes.find(x => x.key === k) || {}).label || plain(k))}<small>${esc((V.examples[k] || []).join('   ·   '))}</small></div>
+     <div class="dots">${[...V.dots[k]].map(ch => `<i class="d${ch}"></i>`).join('')}<span>${said(V.dots[k])}</span></div>`).join('');
+  const wrong = Object.values(V.dots).reduce((a, str) => a + count(str, 'X'), 0);
+  const Nn = Z.notes;
+  return `<div class="cols"><div><div class="mx">${rows}</div>
+     <div class="leg2"><span><i class="dA"></i>ready to key, right donor</span><span><i class="dC"></i>one-glance confirm</span><span><i class="dP"></i>to a person, right record suggested</span><span><i class="dQ"></i>to a person</span><span><i class="dN"></i>new donor, search first</span><span><i class="dX"></i>wrong</span></div>
+     <div class="safe"><b>When it is not sure, it stops.</b><span>Thin evidence goes to a person with the question written.</span><span>A value it cannot prove safe stops the payload.</span><span>A donor ID Claude was not given is thrown out.</span></div></div>
+    <div><div class="bigzero"><b class="${wrong ? 'red' : ''}">${wrong}</b><span>wrong donors<br>in ${esc(M.n)} harder checks</span></div>
+     <div class="vs"><div><small>The sample every team was given</small>${S.checks} checks, every name printed cleanly. ${W.notes} notes in ${W.note_kinds} wordings. The answer key comes with it.</div>
+      <div><small>What we wrote to break our own tool</small>${esc(M.n)} checks in ${keys.length} kinds of trouble${Nn ? `, ${esc(Nn.n)} notes the way people write` : ''}${D.leak ? `, ${esc(D.leak.cases)} attacks` : ''}. Each right answer is known from how the case was built.</div></div>
+     <p class="key"><b>We never read the answer key’s rows</b>, only its totals through one command.${FP && FP.new_wrong > (R.new_wrong || 0) ? ` This set found a real bug: the first name parser called <b>${FP.new_wrong} existing donors new</b>. Now ${R.new_wrong || 0}.` : ''}</p></div></div>`;
+}
+
+function claudeHTML() {
+  const M = Z.match, Nn = Z.notes, n = Nn.n, r = Nn.rules.exact, c = Nn.claude.exact, H = 340;
+  const R = (M.totals || {}).rules || {}, K = (M.totals || {}).two_key || {};
+  const fa = b => Object.values((b || {}).per_action || {}).reduce((a, x) => a + (x.fp || 0), 0);
+  const P = Nn.read_on_paper;
+  const seen = {}, picked = [];
+  for (const e of (Nn.examples || [])) {
+    if (e.blocked || !e.truth || !e.truth.length || (e.rules || []).length || !e.claude || seen[e.truth[0]]) continue;
+    seen[e.truth[0]] = 1; picked.push(e);
+    if (picked.length === 3) break;
+  }
+  const egs = picked.map(e => `<div class="eg"><div class="w">${esc(e.note)}</div><div class="f"><b>Claude saw </b>${esc(e.sent_to_claude ?? '')}</div>
+    <div>Keyword rules found ${esc(actWords(e.rules))}. Claude found <b>${esc(actWords(e.claude))}</b>.</div></div>`).join('');
+  const rm = (X.rules_match || 0) + (R.match_right || 0) + (R.match_wrong || 0), rw = (S.rules_key_match_wrong || 0) + (R.match_wrong || 0);
+  const cost = (X.rules_match_to_person || 0) + Math.max(0, (R.match_right || 0) + (R.match_wrong || 0) - (K.auto_right || 0) - (K.auto_wrong || 0));
+  return `<div class="cols"><div>
+     <div class="bars"><div><b>${r}<small>of ${n}</small></b><i style="height:${Math.round(H * r / n)}px"></i></div><div class="c"><b>${c}<small>of ${n}</small></b><i style="height:${Math.round(H * c / n)}px"></i></div></div>
+     <div class="barl"><span><b>Keyword rules</b>, reading the whole note. ${plural(fa(Nn.rules), 'false alarm')}.</span><span><b>Claude</b>, reading only the listed words. ${plural(fa(Nn.claude), 'false alarm')}.</span></div>
+     <p class="pcap" style="margin-top:12px">Notes where every request was found, of ${n} written the way donors write.</p></div>
+    <div><h2>Three of the ${n}</h2>${egs}
+     ${P ? `<p class="pcap" style="margin-top:12px;font-size:16.5px">Claude missed ${esc(P.claude_wrong)}, each time because the word it needed was withheld. ${esc(P.claude_wrong_marked)} of those ${esc(P.claude_wrong)} are marked “read it on paper”.</p>` : ''}</div>
+    <div><h2>On matching, the honest count</h2>
+     <div class="fact"><b>${rm}</b><span>checks the local rules matched without Claude, across both sets.</span></div>
+     <div class="fact"><b>${rw}</b><span>of those were wrong, so Claude had no error to catch.</span></div>
+     <div class="fact"><b>${cost}</b><span>right matches Claude would not confirm. They wait for a person.</span></div>
+     <p style="font-size:17px;margin-top:14px">We kept the second signature. The rules fail on a format they have not seen, Claude on a bad reading. A gift on the wrong donor’s record costs more than ${cost} extra looks.</p></div></div>`;
+}
+
+function mondayHTML() {
+  const seg = [['AUTO', 'ready to key', 'Ready to key'], ['CONFIRM', 'one glance, then key', 'Confirm'], ['PERSON', 'a person decides, question written', 'Needs you'], ['NEW', 'search Raiser’s Edge first', 'Search first']].filter(([t]) => T[t]);
+  const bar = seg.map(([t]) => `<span class="t-${t}" style="flex:${T[t]}">${T[t]}</span>`).join('');
+  const leg = seg.map(([t, w]) => `<span><i class="t-${t}"></i><b>${T[t]}</b> ${w}</span>`).join('');
+  const rows = seg.map(([t, , status]) => { const x = D.checks.find(k => k.t === t && (t === 'AUTO' || k.q)); return x ? `<tr><td>${status}</td><td>${esc(x.row.check_number)}</td><td>${esc(x.k || '')}</td><td>${money(x.amt)}</td><td>${esc(x.fund)}</td><td class="q">${esc([x.q, x.note].filter(Boolean).join(' ')) || 'Nothing. Key it.'}</td></tr>` : ''; }).join('');
+  const own = {}; let all = 0;
+  for (const f of D.follow_ups) { own[f.owner || 'Other'] = (own[f.owner || 'Other'] || 0) + f.n; all += f.n; }
+  const owners = Object.entries(own).sort((a, b) => b[1] - a[1]).map(([o, k]) => `${esc(o)} ${k}`).join(', ');
+  const auto = (S.auto_correct || 0) + (S.auto_wrong || 0);
+  return `<div class="bigbar">${bar}</div><div class="leg3">${leg}</div>
+   <h2>keying_sheet.xlsx: one row of each kind</h2>
+   <table class="sheet"><thead><tr><th>Status</th><th>Check #</th><th>Donor ID</th><th>Amount to record</th><th>Fund</th><th>What to check</th></tr></thead><tbody>${rows}</tbody></table>
+   <div class="three">
+    <div><b>${S.auto_wrong ?? 0} wrong in ${auto}</b>ready-to-key matches, scored against the Impact Lab answer key. Appeal and amount right on ${S.appeal_correct} of ${S.checks}.</div>
+    <div><b>${all} follow-ups</b>read from the slips and sorted by who handles them: ${owners}.</div>
+    <div><b>${D.cost ? money(D.cost.total) : ''}</b>${D.cost ? `for ${D.cost.calls} checks at list price, ${(D.cost.per_check * 100).toFixed(1)}¢ each. ` : ''}A person keys every gift. Nothing writes to Raiser’s Edge.</div>
+   </div>`;
+}
+
+function honestHTML() {
+  const auto = (S.auto_correct || 0) + (S.auto_wrong || 0) + (Z ? ((Z.match.totals || {}).two_key || {}).auto_right || 0 : 0), L = D.leak;
+  return `<div class="cols">
+   <div><h2>Runs today</h2><ul>
+    <li>The whole run on ${S.checks} sample checks, with live calls to ${esc(D.model || 'Claude')}.</li>
+    <li>It replays from a fresh clone with no key, answer for answer.</li>
+    ${L ? `<li>The ${esc(L.cases)} attacks${Z ? ` and the ${esc(Z.match.n)} harder checks` : ''} run as tests.</li>` : ''}
+   </ul></div>
+   <div><h2>Invented or not built</h2><ul>
+    <li>Every check, donor and note is invented. No real MCFB file has been through it.</li>
+    <li>It does not read check images. It starts from the scanner’s text export.</li>
+    <li>Nothing is written into Raiser’s Edge. The desktop add-on has no installer.</li>
+   </ul></div>
+   <div><h2>Known holes</h2><ul>
+    ${L && L.v2 && L.v2.cases_leaked ? `<li>${esc(L.v2.cases_leaked)} of ${esc(L.cases)} attacks still gets through.</li>` : ''}
+    <li>0 wrong in ${auto} ready-to-key matches bounds the error rate near ${(300 / Math.max(auto, 1)).toFixed(1)}%, not at zero.</li>
+    <li>The word list is English. A Spanish note goes to a person.</li>
+   </ul></div></div>
+   <h2 class="ph">Next month at MCFB</h2>
+   <div class="path">
+    <div><b>1</b><span>MCFB approves the list of what Claude may receive.</span></div>
+    <div><b>2</b><span>Day one runs with rules only. Nothing leaves the machine.</span></div>
+    <div><b>3</b><span>Twenty checks keyed by hand next to the sheet, before anyone trusts it.</span></div>
+    <div><b>4</b><span>Then the CEO’s morning list, built from the same run.</span></div>
+   </div>
+   <div class="banner">For the coordinator who opens the mail: ${(S.auto_correct || 0) + (S.auto_wrong || 0)} of ${S.checks} checks ready to key, a written question on the rest, <b>and no donor’s name sent to Claude.</b></div>`;
+}
+
+/* ---------- the check ---------- */
+function checkHTML(c, mark) {
+  const r = c.row, p = c.paper, hot = mark ? 'hot' : '', place = `${p.town ? esc(p.town) + ', ' : ''}TX <span class="${hot}">${esc(r.payer_zip)}</span>`;
+  const slip = p.slip
+    ? `<div class="slip"><div class="l1"><span>Reply slip</span><span>appeal <b>${esc(r.reply_slip_appeal_code || 'none')}</b></span><span>${r.reply_slip_id_printed ? 'donor ID <b>' + esc(r.reply_slip_id_printed) + '</b>' : 'no ID printed'}</span><span>${r.reply_slip_barcode ? 'barcode <span class="mono">' + esc(r.reply_slip_barcode) + '</span>' : 'no barcode'}</span></div>${r.reply_slip_handwritten ? `<div class="hand">${esc(r.reply_slip_handwritten)}</div>` : ''}</div>`
+    : '<div class="slip none">No reply slip in the envelope</div>';
+  return `<div class="check">
+    <div class="ctop"><div><div class="pname"><span class="${hot}">${esc(r.payer_name_printed)}</span></div><div class="addr" style="margin-top:5px">${place}</div></div><div class="cno">No. <span class="${hot}">${esc(r.check_number)}</span><div class="cdate">${esc(r.check_date)}</div></div></div>
+    <div class="cpay"><span class="lbl">Pay to the order of</span><span class="payee">Montgomery County Food Bank</span><span class="box">${money(p.num)}</span></div>
+    <div class="cwords">${esc(p.words)} <span class="lbl">dollars</span></div>
+    <div class="cbot"><div class="memo"><span class="lbl">Memo</span> <em>${esc(r.memo_line)}</em></div>
+    <svg class="sig" viewBox="0 0 120 30" aria-hidden="true"><path d="M4 22c8-14 14-18 16-12s-6 12-2 10 10-16 14-14-2 14 2 12 8-10 12-9 0 8 4 7 10-8 16-8 6 6 12 4 12-6 18-6"/></svg></div>
+  </div>${slip}`;
+}
+const IDENT = {payer_name_printed: 1, payer_zip: 1, check_number: 1};
+function scanHTML(c) {
+  const rows = Object.entries(c.row).map(([k, v]) => `<tr class="${IDENT[k] ? 'idf' : ''}"><td>${esc(k)}</td><td>${val(v)}</td><td>${IDENT[k] ? 'identifies the donor' : ''}</td></tr>`).join('');
+  return `<div class="cols"><div>${checkHTML(c)}<p class="cap" style="margin-top:14px;max-width:680px">The drawing is for you. Airlock gets only the text fields on the right, from the scanner’s export file. The address line on the drawing is the town for the ZIP; the export has no street address.</p></div>
+   <div><h2>p4b_check_scans.csv, the row for ${esc(c.id)}</h2><table class="kv">${rows}</table>
+   <p class="cap">${Object.keys(c.row).filter(k => IDENT[k]).length} of the ${Object.keys(c.row).length} fields identify the donor. Free text in the memo and the handwritten note can too, so both go through a word filter (see ${stepNo('s4')}).</p></div></div>`;
+}
+
+/* ---------- local lookup ---------- */
+const MW = {exact: 'exact', close: 'close', none: 'differs', initial: 'initial fits', conflict: 'differs', not_on_check: 'not on check'};
+const FB = {slip_id: 'slip ID', barcode: 'barcode', surname: 'surname', surname_close: 'close surname'};
+function lookupHTML(c) {
+  const r = c.row, P = c.parsed;
+  const read = P.kind === 'trust_or_org' ? `a trust or organization, surname ${esc(P.surnames.join(', ') || 'unknown')}`
+    : P.people.map(p => `first ${esc(p[0] || '?')}${p[1] ? ', middle ' + esc(p[1]) : ''}, last ${esc(p[2] || '?')}`).join('; and ');
+  const slipId = [r.reply_slip_id_printed && `printed ${r.reply_slip_id_printed}`, r.reply_slip_barcode && `barcode ${r.reply_slip_barcode}`].filter(Boolean).join(', ') || 'none';
+  const pickId = c.rules[1];
+  const rows = c.loc.map(l => {
+    const k = cands(c).find(x => x.donor_id === l.id) || {};
+    return `<tr class="${l.id === pickId ? 'chosen' : ''}"><td class="id">${esc(l.id)}</td><td>${esc(l.name)}</td><td class="z">${esc(l.zip)}</td><td>${esc(l.type)}</td><td>${esc((k.found_by || []).map(f => FB[f] || f).join(', '))}</td><td>${esc(MW[k.surname_match] || '')}</td><td>${esc(MW[k.first_name_match] || '')}</td><td>${k.zip_match ? 'same' : 'differs'}</td></tr>`;
+  }).join('');
+  const near = c.near.map(l => `<tr class="off"><td class="id">${esc(l.id)}</td><td>${esc(l.name)}</td><td class="z">${esc(l.zip)}</td><td>${esc(l.type)}</td><td colspan="4">not kept: first name and ZIP both differ</td></tr>`).join('');
+  const more = c.more ? `<tr class="off"><td colspan="8">and ${plural(c.more, 'more record')} with this surname, not kept for the same reason</td></tr>` : '';
+  const none = !c.loc.length ? `<tr><td colspan="8">${c.ev ? 'No record on file fits the name on this check.' : 'Candidates are not shown: this payload was held back.'}</td></tr>` : '';
+  return `<div class="cols"><div>
+    <h2>From the check</h2>
+    <table class="kv" style="margin-bottom:18px"><tr><td>payer name</td><td>${val(r.payer_name_printed)}</td></tr>
+     <tr><td>read as</td><td class="sans">${read}</td></tr>
+     <tr><td>ZIP</td><td>${val(r.payer_zip)}${c.paper.town ? ' <span style="font-family:var(--sans)">(' + esc(c.paper.town) + ')</span>' : ''}</td></tr>
+     <tr><td>ID on the slip</td><td>${esc(slipId)}</td></tr></table>
+    <h2>How records are picked</h2>
+    <ol><li>Any record whose ID is printed or barcoded on the reply slip.</li><li>Every record with the same surname, or a surname one typo away.</li><li>Each is compared with the check on first name and ZIP. A record found by surname that differs on both is dropped.</li></ol>
+    <p class="cap">This is ordinary string comparison in <span class="mono">match.py</span>. Nothing has left the computer yet.</p>
+   </div><div>
+    <h2>Donor file exported from Raiser’s Edge: p2_constituents.csv, ${esc(W.donors)} records</h2>
+    <table class="don"><thead><tr><th class="grp" colspan="5"></th><th class="grp" colspan="3">Compared with the check</th></tr>
+     <tr><th>Donor ID</th><th>Name on record</th><th>ZIP</th><th>Record type</th><th>Found by</th><th>Surname</th><th>First name</th><th>ZIP</th></tr></thead><tbody>${rows}${none}${near}${more}</tbody></table>
+    <div class="ans"><span>Rules answer for ${esc(c.id)}</span><b>${esc(ANS[c.rules[0]](c.rules[1]))}</b><p>${esc(c.rules[2])}</p></div>
+   </div></div>`;
+}
+
+/* ---------- the manifest ---------- */
+const jv = v => v == null ? 'null' : typeof v === 'string' ? `"${v}"` : Array.isArray(v) ? '[' + v.map(x => `"${x}"`).join(', ') + ']' : String(v);
+function manRow(cols, values, how, text, obj, fields, held) {
+  const present = obj ? fields.filter(f => f in obj) : [];
+  const stays = how === 'stays' || !present.length;
+  const struck = stays || how === 'derived';
+  const out = held ? '<span class="held">nothing sent: the guard held this payload</span>'
+    : stays ? '<span class="no">not sent</span>'
+    : present.map(f => `<span class="pf"><i>${esc(f)}:</i> ${esc(jv(obj[f]))}</span>`).join('');
+  const shown = values.map(v => v === '' || v == null ? '(empty)' : v).join(' · ');
+  return `<tr class="${stays ? 'stays' : how}"><td class="c">${esc(cols.join(', '))}</td><td class="v" title="${esc(values.join(' · '))}"><div><span class="${struck && values.some(v => v) ? 'strike' : ''}">${esc(shown)}</span></div></td><td class="h">${esc(stays && how !== 'stays' ? 'stays on this computer; Claude does not need it' : text)}</td><td class="p">${out}</td></tr>`;
+}
+function manifestHTML(c) {
+  const e = c.ev, r = c.row, held = !e, M = D.manifest;
+  const txt = m => (G.v2 || !m[3]) ? m[2] : m[3];
+  let h = `<table class="man"><colgroup><col style="width:300px"><col style="width:322px"><col style="width:356px"><col></colgroup>
+    <thead><tr><th>Column in the food bank’s file</th><th>Value on this computer</th><th>What happens to it</th><th>In the payload sent to Claude</th></tr></thead><tbody>
+    <tr class="grp in"><td colspan="4">Check scan export, the row for ${esc(c.id)}</td></tr>`;
+  h += M.check.map(m => manRow(m[0], m[0].map(k => r[k]), m[1], txt(m), e, m[4], held)).join('');
+  const top = cands(c)[0], loc = top && c.loc.find(l => l.id === top.donor_id);
+  if (top && loc) {
+    const n = cands(c).length;
+    h += `<tr class="grp in"><td colspan="4">Donor file and gift history for ${esc(top.donor_id)}${n > 1 ? `, the first of ${n} candidate records (each is treated the same way)` : ', the one candidate record'}</td></tr>`;
+    const lv = {constituent_id: loc.id, display_name: loc.name, zip: loc.zip, constituent_type: loc.type, monthly_status: loc.monthly, do_not_solicit: loc.dns, ...loc.other,
+      'p2_gifts.csv': loc.gifts ? `${plural(loc.gifts, 'gift row')}, latest ${loc.last}` : 'no gift rows'};
+    h += M.donor.map(m => manRow(m[0], m[0].map(k => lv[k]), m[1], txt(m), top, m[4], false)).join('');
+  } else if (!held) {
+    h += `<tr class="grp in"><td colspan="4">Donor file: no candidate record for this check, so nothing from the donor file is sent</td></tr>`;
+  }
+  return h + `</tbody></table>`;
+}
+let rowTimers = [];
+function revealRows() {
+  rowTimers.forEach(clearTimeout); rowTimers = [];
+  const rows = [...document.querySelectorAll('#s4 .man tbody tr:not(.grp)')];
+  const still = document.documentElement.classList.contains('static') || matchMedia('(prefers-reduced-motion:reduce)').matches;
+  rows.forEach(r => r.classList.toggle('in', still));
+  if (!still) rows.forEach((r, i) => rowTimers.push(setTimeout(() => r.classList.add('in'), 300 + i * 130)));
+}
+
+/* ---------- the guard ---------- */
+const KIND = [
+  ['number', 'Number', 'is a number; no check number or ZIP'],
+  ['flag', 'Yes or no', 'is true or false'],
+  ['label', 'Label', 'is one of the labels written in the code, such as "exact" or "joint"'],
+  ['id', 'Donor ID', 'is in the donor file, usual shape'],
+  ['code', 'Appeal code', 'is in the appeal list, holds no name'],
+  ['date', 'Date', 'is a calendar date'],
+  ['ref', 'Scan reference', 'is a short counter, no check number'],
+];
+function guardHTML(c) {
+  const t = c.tally, L = D.leak;
+  const wl = G.words ? `a published list of ${G.words} words` : 'a published word list';
+  let left = G.v2
+    ? `<p>The payload is built by one piece of code and read by another before it is sent. The reader takes every value and applies the rule for its kind.</p>`
+    : `<p><b>This run used the first version of the guard.</b> It scanned each payload for ${esc(G.name_words ?? '')} name words, every ZIP on file and the check number. The rules below are the current version; rerun to see them applied.</p>`;
+  if (t) {
+    const rows = KIND.map(([k, name, rule]) => `<tr class="${t[k] ? '' : 'zero'}"><td>${name}</td><td>${rule}</td><td>${t[k]}</td></tr>`).join('');
+    const note = `<tr class="${t.notes ? '' : 'zero'}"><td>Note text</td><td>every word is on ${wl} and not where a name goes; others become [WORD] or [NAME], digits [NUMBER]</td><td>${t.notes ? `${t.kept} kept, ${t.replaced} replaced` : '0'}</td></tr>`;
+    left += `<table class="kinds"><thead><tr><th>Kind of value</th><th>It passes only if it</th><th>In ${esc(c.id)}</th></tr></thead><tbody>${rows}${note}
+      <tr class="else ${t.other ? '' : 'zero'}"><td>Anything else</td><td>the payload is not sent</td><td>${t.other}</td></tr></tbody></table>`;
+    left += c.hits.length
+      ? `<div class="verdict bad">Held back (${esc(c.hits.join(', '))}). Nothing was sent, and a person matches this check.</div>`
+      : `<div class="verdict">${t.values} values in this payload${t.empty ? `, plus ${t.empty} left empty` : ''}. ${c.sent ? 'All passed, so it was sent.' : 'All passed.'} The copy is in <span class="mono">privacy_receipt.json</span>${c.sha ? `, sha256 <span class="mono">${esc(c.sha)}</span>` : ''}.</div>`;
+  } else {
+    left += `<div class="verdict bad">This payload was held back${c.hits.length ? ` (${esc(c.hits.join(', '))})` : ''}. Nothing was sent, and a person matches this check.</div>`;
+  }
+  left += `<p class="cap">Whole run: ${D.payloads} of ${S.checks} payloads sent, ${D.held} held back for a person. A field added to the payload without a kind makes the guard hold back every check, so nobody can add one quietly.</p>`;
+
+  let right;
+  if (L && L.categories) {
+    const v1 = L.v1 || {}, v2 = L.v2 || {}, still = v2.cases_leaked || 0;
+    const leaksNow = {};
+    for (const x of (L.v2_leaks || [])) if (!leaksNow[x.category]) leaksNow[x.category] = x;
+    const open = L.categories.filter(k => k.v2_leaked).sort((a, b) => b.v2_leaked - a.v2_leaked);
+    const shut = L.categories.filter(k => !k.v2_leaked).sort((a, b) => (b.v1_leaked || 0) - (a.v1_leaked || 0));
+    const shown = [...open.slice(0, still ? 2 : 0), ...shut].slice(0, 5);
+    const rows = shown.map(k => {
+      const lk = k.v2_leaked && leaksNow[k.key];
+      const ex = lk
+        ? `<div class="ex"><b>in</b>${esc(lk.input)}</div><div class="ex"><b>now</b><span class="lk">${esc(lk.payload_excerpt)}</span></div>`
+        : `<div class="ex"><b>in</b>${esc(k.example_in)}</div><div class="ex"><b>first</b><span class="${k.v1_leaked ? 'lk' : ''}">${esc(k.example_v1 ?? '')}</span></div><div class="ex"><b>now</b><span class="ok">${esc(k.example_v2 ?? '')}</span></div>`;
+      return `<tr><td>${esc(k.label)}${ex}</td><td class="n">${k.cases}</td><td class="n ${k.v1_leaked ? 'red' : ''}">${k.v1_leaked}</td><td class="n ${k.v2_leaked ? 'red' : ''}">${k.v2_leaked}</td></tr>`;
+    }).join('');
+    const rest = L.categories.length - shown.length;
+    const more = rest > 0 ? `${rest} more kinds of input${open.length > 2 ? `, ${open.length - 2} of them still leaking,` : ''} are in <span class="mono">out/leak_eval.json</span>. ` : '';
+    const scale = (L.scale || []).filter(s => s.v1_blocked_of_120).slice(0, 1).map(s => `With one donor named ${esc(s.donor_name)} added to the file, the first version held back ${s.v1_blocked_of_120} of 120 sample checks; the current one holds back ${s.v2_blocked_of_120}.`).join(' ');
+    right = `<h2>We wrote ${esc(L.cases)} hostile inputs to get a name, address or number through</h2>
+      <p style="font-size:17px;margin-bottom:8px">They carry ${esc(L.planted)} planted secrets. <span class="red">The first version of the airlock let ${esc(v1.cases_leaked)} of the ${esc(L.cases)} leak.</span> The current version ${still ? `<span class="red">still lets ${esc(still)} leak</span>` : 'lets none leak'} and holds ${esc(v2.blocked)} back for a person.${still ? ' The rows with a red number under “now” show what still gets through.' : ''}</p>
+      <table class="rt"><thead><tr><th>Kind of input, with one example</th><th class="n">Tried</th><th class="n">Leaked, first</th><th class="n">Leaked, now</th></tr></thead><tbody>${rows}</tbody></table>
+      ${more || scale ? `<p class="cap">${more}${scale}</p>` : ''}`;
+  } else {
+    const head = c.ev ? JSON.stringify({scan_ref: c.id, sent: c.sent, sha256: c.sha, leak_hits: c.hits}, null, 1).replace(/\n}$/, `,\n "payload": { ${Object.keys(c.ev).length} fields, shown under ${stepNo('s6')} }\n}`) : '';
+    right = `<h2>The receipt</h2><p style="font-size:17.5px">Every payload of the run is written to <span class="mono">privacy_receipt.json</span> in full, so anyone at the food bank can read exactly what was sent. This is the entry for ${esc(c.id)}:</p>
+      ${head ? `<div class="art"><pre>${esc(head)}</pre></div>` : ''}
+      <p class="cap"><span class="mono">uv run airlock show ${esc(c.id)}</span> rebuilds the same payload from the input files and prints it next to what stayed behind.</p>`;
+  }
+  return `<div class="cols"><div>${left}</div><div>${right}</div></div>`;
+}
+
+/* ---------- request and reply ---------- */
+function jsonLines(obj, skip) {
+  const keys = Object.keys(obj).filter(k => k !== skip);
+  return keys.map((k, i) => {
+    const v = obj[k], cls = v == null ? 'nl' : typeof v === 'string' || Array.isArray(v) ? 's' : '';
+    const text = Array.isArray(v) && v.length && typeof v[0] === 'object' ? JSON.stringify(v) : jv(v);
+    return `<div class="jl"><span class="jk">  "${esc(k)}": </span><span class="jv ${cls}">${esc(text)}${i < keys.length - 1 || skip ? ',' : ''}</span></div>`;
+  }).join('');
+}
+function exchangeHTML(c) {
+  const e = c.ev, r = c.reply, k = cands(c);
+  const req = e ? `<div class="two"><div class="json"><div>{</div>${jsonLines(e, 'candidates')}<div class="jl"><span class="jk">  "candidates": </span><span class="jv">[ ${plural(k.length, 'record')}${k.length ? ', at right' : ''} ]</span></div><div>}</div></div>
+      <div class="json">${k.length ? `<div>"candidates": [</div><div> {</div>${jsonLines(k[0])}<div> }${k.length > 1 ? ',' : ''}</div>${k.length > 1 ? `<div class="nl"> ${plural(k.length - 1, 'more record')}, same fields: ${esc(k.slice(1).map(x => x.donor_id).join(', '))}</div>` : ''}<div>]</div>` : '<div class="nl">no candidate records</div>'}</div></div>`
+    : `<p>No request was made. The guard held this payload back.</p>`;
+  const tok = c.tok ? ` This call: ${c.tok[0].toLocaleString('en-US')} tokens in, ${c.tok[1].toLocaleString('en-US')} out.` : '';
+  let rep = r ? `<div class="art reply"><div class="json"><div>{</div>${jsonLines(r)}<div>}</div></div></div>` : `<p>No reply was used for this check.</p>`;
+  if (r && offList(c)) {
+    rep += `<div class="note warn">Claude answered <span class="mono">${esc(r.donor_id)}</span>. That ID is not in the request (${esc(k.map(x => x.donor_id).join(', ') || 'no candidates')}). Airlock threw the reply out and sent the check to a person.</div>`;
+  } else if (r) {
+    rep += `<p class="note">Airlock checks the reply before using it: a donor ID must be one of the IDs in the request.${X.off_list.length ? ` On this run that rule threw out ${plural(X.off_list.length, 'reply', 'replies')} of ${S.checks} (${esc(X.off_list.join(', '))}).` : ` On this run no reply broke that rule.`}</p>
+      <p class="note">The reply holds a donor ID, labels and sentences written from the payload. A name could appear in it only if one had been in the payload.</p>`;
+  }
+  return `<div class="cols"><div><h2>Request: the whole payload for ${esc(c.id)}</h2><div class="art">${req}</div>
+    <p class="cap">Copied from <span class="mono">privacy_receipt.json</span>. Nothing else about this check is sent. The only other text in the request is the fixed instructions, the same for every check.${tok}</p></div>
+   <div><h2>Reply from ${esc(D.model || 'Claude')}</h2>${rep}</div></div>`;
+}
+
+/* ---------- decision ---------- */
+function followUps(c, max) {
+  const a = c.acts.map(x => x.replace(/\.+$/, ''));
+  if (!a.length) return '';
+  if (!max) return `${plural(a.length, 'follow-up')} written for this check, in <span class="mono">donor_relations_actions.csv</span>. `;
+  const rest = a.length - max;
+  return `Follow-ups written for this check: ${esc(a.slice(0, max).join('; '))}${rest > 0 ? `; and ${rest} more in <span class="mono">donor_relations_actions.csv</span>` : ''}. `;
+}
+function decideHTML(c, maxActs = 3) {
+  const r = c.reply, b = D.checks.filter(x => x.b === c.b), i = b.indexOf(c);
+  const around = [b[i - 1], c, b[i + 1], b[i + 2]].filter(Boolean).slice(0, 3);
+  const pol = [
+    ['AUTO', 'The rules and Claude name the same donor', 'Ready to key. Nobody rechecks the match.'],
+    ['CONFIRM', 'Only Claude names a donor, or the two agree but the amounts on the check disagree', 'One thing for a person to confirm.'],
+    ['PERSON', 'They name different donors, Claude is unsure, its reply was thrown out, or the payload was held back', 'A person decides. The question is written out.'],
+    ['NEW', 'Both say no record on file fits', 'Search Raiser’s Edge first. Create a record only if nothing fits.'],
+  ].map(([t, when, then]) => `<tr class="${c.t === t ? 'me' : ''}"><td class="t">${t}</td><td>${when}</td><td>${then}</td><td class="n">${T[t] || 0} of ${S.checks}</td></tr>`).join('');
+  const sheet = around.map(x => `<tr class="${x === c ? 'me' : 'dim'}"><td>${esc(x.t)}</td><td>${x.t === 'AUTO' ? 'Ready to key' : 'Needs you'}</td><td>${esc(x.id)}</td><td>${esc(x.row.check_number)}</td><td>${esc(x.k || '')}</td><td>${money(x.amt)}</td><td>${esc(x.ap)}</td><td>${esc(x.fund)}</td><td>${esc([x.q, x.note].filter(Boolean).join(' '))}</td></tr>`).join('');
+  const claudeBox = r
+    ? `<div class="ans"><span>Claude, from the payload</span><b>${esc(ANS[r.decision](r.donor_id))}</b><p>${esc(offList(c) ? 'That ID was not in the request, so the reply was thrown out.' : r.reason)}</p></div>`
+    : `<div class="ans"><span>Claude</span><b>No reply used</b><p>${c.ev ? 'Claude was not available for this check.' : 'The payload was held back, so nothing was sent.'}</p></div>`;
+  return `<div class="keys"><div class="ans"><span>Rules, on this computer</span><b>${esc(ANS[c.rules[0]](c.rules[1]))}</b><p>${esc(c.rules[2])}</p></div>${claudeBox}</div>
+   <table class="pol" style="margin-top:16px"><thead><tr><th>Tier</th><th>When</th><th>Then</th><th style="text-align:right;padding-right:0">On the sample</th></tr></thead><tbody>${pol}</tbody></table>
+   <h2 style="margin-top:20px">keying_sheet.xlsx, tab “Batch ${esc(c.b)}”</h2>
+   <table class="sheet"><thead><tr><th>Tier</th><th>Status</th><th>Scan</th><th>Check #</th><th>Donor ID</th><th>Amount to record</th><th>Appeal</th><th>Fund</th><th>What to check</th></tr></thead><tbody>${sheet}</tbody></table>
+   <p class="cap" style="margin-top:12px;font-size:16.5px">${followUps(c, maxActs)}The sheet stays on this computer, so it can show the check number. A person reads it next to the paper check and types the gift into Raiser’s Edge. Neither Airlock nor Claude writes to Raiser’s Edge.</p>`;
+}
+
+/* ---------- results ---------- */
+function resultsHTML() {
+  const n = S.checks, rm = X.rules_match, cm = X.claude_match, auto = (S.auto_correct || 0) + (S.auto_wrong || 0);
+  const rw = S.rules_key_match_wrong, cw = S.claude_key_match_wrong, aw = S.auto_wrong;
+  const ps = [];
+  if (rw === 0 && rm) ps.push(`On this sample the rules alone were never wrong (${S.rules_key_match_correct} of ${rm}). So the second key did not catch a rules error here: there was none to catch.`);
+  else ps.push(`The rules alone named the wrong donor on ${rw} of ${rm} matches.`);
+  ps.push(`${cw ? `Claude alone was wrong on ${cw} of ${cm}${X.off_list.length ? ` (it answered with an ID that was not in its request)` : ''}. Requiring both to agree stopped ${cw === 1 ? 'that' : 'those'}.` : `Claude alone was wrong on 0 of ${cm}.`} Two separate answers that agree are the reason ${auto} checks are marked ready to key with nobody rechecking the match.`);
+  if (X.rules_match_to_person || X.both_same_confirm) ps.push(`What that costs: ${X.rules_match_to_person ? `${plural(X.rules_match_to_person, 'check')} the rules matched went to a person because Claude would not confirm ${X.rules_match_to_person === 1 ? 'it' : 'them'}` : ''}${X.rules_match_to_person && X.both_same_confirm ? ', and ' : ''}${X.both_same_confirm ? `${X.both_same_confirm} where both agreed ${X.both_same_confirm === 1 ? 'is' : 'are'} held for one confirmation because the amounts on the check disagree` : ''}.`);
+  if (aw === 0 && auto) ps.push(`${aw} wrong in ${auto} is not proof of a zero error rate. With a sample this size the true rate could be as high as about ${(300 / auto).toFixed(0)}% (rule of three: 3 ÷ ${auto}).`);
+  if (S.new_wrong != null && T.NEW) ps.push(`${plural(T.NEW, 'check')} ${T.NEW === 1 ? 'was' : 'were'} called probably new. ${S.new_wrong ? `${S.new_wrong} of those ${S.new_wrong === 1 ? 'is from a donor' : 'are from donors'} already on file. Both the rules and Claude said new, so the miss is in the local name search` : 'None of those is from a donor already on file'}. The sheet says search Raiser’s Edge first for every one of them.`);
+  const RP = D.repeat;
+  const rep = RP ? `<p>Run a second time on the same payloads: Claude gave the same decision and donor on ${esc(RP.claude_same_answer)} of ${esc(RP.checks)} checks, and the tier came out the same on ${esc(RP.same_tier)}. ${esc(RP.auto_in_both)} were ready to key in both runs${RP.auto_in_one_only ? `, ${esc(RP.auto_in_one_only)} in one run only` : ''}${RP.auto_to_different_donors ? `, ${esc(RP.auto_to_different_donors)} of them to different donors` : ''}.</p>` : '';
+  const cost = D.cost ? `<p>Cost at list price: ${money(D.cost.total)} for ${D.cost.calls} calls, about ${(D.cost.per_check * 100).toFixed(1)}¢ a check. At ${D.cost.per_day} checks a day for ${D.cost.days} mail days that is about $${Math.round(D.cost.season)}.</p>` : '';
+  const bar = ['AUTO', 'CONFIRM', 'PERSON', 'NEW'].filter(t => T[t]).map(t => `<span class="t-${t}" style="flex:${T[t]}">${T[t]}</span>`).join('');
+  const left = `<h2>Scored once against the Impact Lab answer key</h2>
+    <table class="res"><thead><tr><th></th><th class="n">Rules alone</th><th class="n">Claude alone</th><th class="n">Both must agree</th></tr></thead><tbody>
+     <tr><td>Named a donor</td><td class="n">${rm} of ${n}</td><td class="n">${cm} of ${n}</td><td class="n">${auto} of ${n}</td></tr>
+     <tr class="wr"><td>Named the wrong donor</td><td class="n">${rw}</td><td class="n">${cw}</td><td class="n">${aw}</td></tr>
+     <tr><td>Left for a person</td><td class="n">${n - rm}</td><td class="n">${n - cm}</td><td class="n">${n - auto}</td></tr></tbody></table>
+    <div class="bar">${bar}</div>
+    <div class="leg"><span><i class="t-AUTO"></i>ready to key</span><span><i class="t-CONFIRM"></i>confirm first</span><span><i class="t-PERSON"></i>a person decides</span><span><i class="t-NEW"></i>search first (probably new)</span></div>
+    <div style="margin-top:14px">${ps.map(p => `<p>${p}</p>`).join('')}${rep}${cost}</div>`;
+  const fu = D.follow_ups.map(f => `<tr><td>${esc(f.label)}</td><td>${esc(f.owner)}</td><td class="n">${f.n}</td></tr>`).join('');
+  const tot = D.totals.map(t => `<tr><td>${esc(t.b)}</td><td class="n">${t.checks}</td><td class="n">${money(t.total)}</td><td class="n">${money(t.backpack)}</td><td class="n">${t.conflicts}</td></tr>`).join('');
+  const right = `<h2>Also checked against the key</h2><p style="font-size:17.5px">Appeal code right on ${S.appeal_correct} of ${n}. Amount to record right on ${S.amount_correct} of ${n}, including the ${W.conflicts} where words and numbers disagree.</p>
+    <h2 style="margin-top:16px">Follow-ups the run wrote, by who handles them</h2><table class="sm" style="font-size:16px"><thead><tr><th>Follow-up</th><th>Goes to</th><th class="n">Checks</th></tr></thead><tbody>${fu}</tbody></table>
+    <h2 style="margin-top:16px">Deposit totals for Accounting</h2><table class="sm"><thead><tr><th>Batch</th><th class="n">Checks</th><th class="n">Total to record</th><th class="n">Backpack, restricted</th><th class="n">Amount conflicts</th></tr></thead><tbody>${tot}</tbody></table>
+    <p class="cap">The follow-ups come from the notes and from giving history. The ${W.notes} notes on the sample use only ${W.note_kinds} different wordings, so they do not test note reading.${Z ? ` ${stepNo('sx')} uses notes written the way people write.` : ''}</p>`;
+  return `<div class="cols"><div>${left}</div><div>${right}</div></div>`;
+}
+
+/* ---------- harder cases (only when the stress result exists) ---------- */
+const ACT = {monthly_giving_interest: 'Asks about monthly giving', email_only_preference: 'Stop the mail, email is fine', address_change: 'New address',
+  tribute_acknowledgment: 'In memory or in honor of someone', fund_designation: 'Names a program for the gift',
+  mail_opt_out: 'Asks for less mail or none', read_the_note: 'Part of the note withheld from Claude'};
+const plain = k => String(k).replace(/_/g, ' ');
+const SHORT = {monthly_giving_interest: 'monthly giving', email_only_preference: 'email instead of mail', address_change: 'an address change',
+  tribute_acknowledgment: 'a tribute card', fund_designation: 'a named program', mail_opt_out: 'less mail', read_the_note: 'a person to read the note'};
+const actWords = a => (a && a.length) ? a.map(x => SHORT[x] || plain(x)).join(', ') : 'nothing';
+function stressHTML() {
+  const M = Z.match, cr = !!Z.claude_ran, R = (M.totals || {}).rules || {}, K = (M.totals || {}).two_key || {}, FP = M.first_parser && M.first_parser.totals;
+  const num = (v, bad) => `<td class="n ${bad && v ? 'red' : ''}">${v ?? ''}</td>`;
+  const row = (label, n, r, t, truthNew, cls) => `<tr class="${cls || ''}"><td>${esc(label)}</td>${num(n)}${num(r.match_right)}${num(r.match_wrong, 1)}${num(r.review)}${num(r.new, !truthNew)}${cr ? `${num(t.auto_right)}${num(t.auto_wrong, 1)}${num(t.confirm_right)}` : ''}</tr>`;
+  const rows = M.classes.map(k => row(k.label, k.n, k.rules || {}, k.two_key || {}, k.truth === 'new')).join('');
+  const total = `<tr class="tot"><td>All ${esc(M.n)}</td>${num(M.n)}${num(R.match_right)}${num(R.match_wrong, 1)}${num(R.review)}<td class="n">${R.new ?? ''}</td>${cr ? `${num(K.auto_right)}${num(K.auto_wrong, 1)}${num(K.confirm_right)}` : ''}</tr>`;
+  const ps = [];
+  const matched = (R.match_right || 0) + (R.match_wrong || 0);
+  ps.push(`The rules named a donor on ${matched} of ${M.n}, and ${R.match_wrong ? `${R.match_wrong} of those were wrong` : 'none of those was wrong'}. They sent ${R.review} to a person. On ${R.review_hint_right} of those, their closest guess was the right donor.`);
+  if (R.new_wrong != null) ps.push(`${R.new_wrong ? `They called ${plural(R.new_wrong, 'donor')} new who ${R.new_wrong === 1 ? 'was' : 'were'} on file (the red numbers).` : 'They called no on-file donor new.'}${FP && FP.new_wrong > R.new_wrong ? ` With the first version of the name parser that happened ${FP.new_wrong} times. Folding accents and reading more name formats fixed ${FP.new_wrong - R.new_wrong === FP.new_wrong ? 'all of them' : `${FP.new_wrong - R.new_wrong} of them`}.` : ''}`);
+  if (cr) ps.push(`With both keys: ${(K.auto_right || 0) + (K.auto_wrong || 0)} ready to key, ${K.auto_wrong || 0} of them wrong. On ${K.confirm_right || 0} checks the rules had left for review, Claude named the right donor${K.confirm_wrong ? `, and on ${K.confirm_wrong} the wrong one` : ''}. Those reach a person as a one-question confirm.`);
+  else ps.push(`Claude has not been run on these checks yet, so only the rules columns are shown.`);
+
+  const Nn = Z.notes;
+  let notes = '';
+  if (Nn) {
+    const pa = (Nn.rules || {}).per_action || {}, ca = cr && Nn.claude ? (Nn.claude.per_action || {}) : null;
+    const arows = Object.keys(pa).map(a => `<tr><td>${esc(ACT[a] || plain(a))}</td>${num(pa[a].tp + pa[a].fn)}${num(pa[a].tp)}${ca && ca[a] ? num(ca[a].tp) : ''}</tr>`).join('');
+    const seen = {}, picked = [];
+    for (const e of (Nn.examples || [])) {
+      if (e.blocked || !e.truth || !e.truth.length || (e.rules || []).length || seen[e.truth[0]]) continue;
+      seen[e.truth[0]] = 1; picked.push(e);
+      if (picked.length === 3) break;
+    }
+    const egs = picked.map(e => `<div class="eg"><div class="w">${esc(e.note)}</div>
+      <div class="f"><b>sent </b>${esc(e.sent_to_claude ?? '')}</div>
+      <div>Asks for ${esc(actWords(e.truth))}. Keyword rules found ${esc(actWords(e.rules))}.${cr && e.claude ? ` Claude found ${esc(actWords(e.claude))}.` : ''}</div></div>`).join('');
+    notes = `<h2>${esc(Nn.n)} notes written the way people write</h2>
+      <p>Keyword rules on the raw note got the whole note right on ${esc(Nn.rules.exact)} of ${esc(Nn.n)}. ${cr && Nn.claude ? `Claude, reading only what the word filter lets through, got ${esc(Nn.claude.exact)} of ${esc(Nn.n)}.` : 'Claude has not been run on them yet.'}${Nn.blocked ? ` ${esc(Nn.blocked)} were held back by the guard.` : ''}</p>
+      <table class="sm"><thead><tr><th>Request in the note</th><th class="n">Notes with it</th><th class="n">Rules found</th>${ca ? '<th class="n">Claude found</th>' : ''}</tr></thead><tbody>${arows}</tbody></table>
+      ${Nn.read_on_paper && cr ? `<p style="margin-top:8px">Claude got ${esc(Nn.read_on_paper.claude_wrong)} of the ${esc(Nn.n)} notes wrong, each time because a word it needed had been withheld. Airlock marks a note “read it on paper” when words were withheld and no request was found in the rest, or when most of the note was withheld. That mark is on ${esc(Nn.read_on_paper.claude_wrong_marked)} of those ${esc(Nn.read_on_paper.claude_wrong)}, and on ${esc(Nn.read_on_paper.marked)} of the ${esc(Nn.n)} notes in all.</p>` : ''}
+      <div style="margin-top:10px">${egs}</div>`;
+  }
+  const ncols = cr ? 8 : 5;
+  return `<div class="cols"><div><h2>${esc(M.n)} checks built from donor records, each changed in one way</h2>
+     <table class="sm"><colgroup><col>${'<col class="num">'.repeat(ncols)}</colgroup><thead>
+      <tr><th rowspan="2">What was changed</th><th rowspan="2" class="n">Checks</th><th colspan="4" class="g">Rules alone</th>${cr ? '<th colspan="3" class="g">Both keys</th>' : ''}</tr>
+      <tr><th class="n">right donor</th><th class="n">wrong donor</th><th class="n">to a person</th><th class="n">called new</th>${cr ? '<th class="n">ready, right</th><th class="n">ready, wrong</th><th class="n">confirm, right</th>' : ''}</tr></thead><tbody>${rows}${total}</tbody></table>
+     <div style="margin-top:12px">${ps.map(p => `<p>${p}</p>`).join('')}</div></div>
+    <div>${notes}</div></div>`;
+}
+
+/* ---------- stepping ---------- */
+const hasStress = !!(Z && D.stress_view && Z.notes && Z.claude_ran);
+const leakNow = D.leak && D.leak.v2 ? D.leak.v2.cases_leaked : null;
+const META = {
+  p1: ['Problem', 'The donor’s name is printed on the check. The rule keeps names out of AI.', 'So the food bank cannot use Claude on this step, and every mailed check is matched by hand.'],
+  p2: ['Airlock', 'The names are compared here. Claude gets the result of the comparison.', 'One real row of the sample, left to right. Struck through in red never leaves.'],
+  p3: ['Attacked', D.leak ? `We wrote ${esc(D.leak.cases)} attacks on our own privacy claim.` : '', D.leak ? `Each square is one hostile input: a name hidden in a note, an ID column, an amount box. ${esc(D.leak.planted)} planted secrets in all.` : ''],
+  p4: ['Harder mail', 'The sample is tidy. Real mail is not, so we wrote mail that breaks.', Z ? `Each square is one check, changed the way real mail goes wrong. A tool fitted to the ${esc(S.checks)} sample rows can score 100% and fail on the first real envelope.` : ''],
+  p5: ['Why Claude', 'Claude earns its place reading handwriting, not matching names.', 'We measured both and report both.'],
+  p6: ['Monday', 'Monday morning, the coordinator opens one sheet.', `${esc(S.checks)} sample checks, sorted by what a person still has to do.`],
+  p7: ['Limits', 'What runs, what is invented, and what comes next.', 'Read this before trusting the numbers on the other screens.'],
+  s2: ['The check', 'One check, as the scanner exports it', 'Airlock reads the text fields in the scanner’s export file. It does not open the check image.'],
+  s3: ['Lookup', 'Looked up on the food bank’s computer', 'This step uses no AI. The name and ZIP on the check are compared with the donor file.'],
+  s4: ['Every field', 'What is sent to Claude, field by field', 'Left: what the food bank’s files hold for this check. Right: what is in the payload, copied from <span class="mono">privacy_receipt.json</span>. <span class="red">Struck through in red</span> stays on this computer.'],
+  s5: ['Guard', 'The check before anything is sent', 'If any value in a payload fails its rule, nothing is sent and a person handles that check.'],
+  s6: ['Reply', 'What Claude receives and what it sends back', 'The whole exchange for this check, as the run saved it.'],
+  s7: ['Decision', 'Two answers, then a person', 'The rules and Claude answer separately. A check is ready to key only when both name the same donor.'],
+  s8: ['Results', `Results on the ${esc(S.checks)} sample checks`, 'Every number on this screen is read from this run’s own files.'],
+  sx: ['Stress table', 'Harder mail than the sample, in numbers', Z ? `${esc(Z.match.n)} checks${Z.notes ? ` and ${esc(Z.notes.n)} notes` : ''} we wrote to be harder than the sample. The right answer is known for each because we built it. None of it is in the answer key.` : ''],
+};
+const stepNo = id => `“${META[id][0]}”`;
+const POSTERS = ['p1', 'p2', ...(D.leak && D.leak.categories ? ['p3'] : []), ...(hasStress ? ['p4', 'p5'] : []), 'p6', 'p7'];
+const ORDER = [...POSTERS, 's2', 's3', 's4', 's5', 's6', 's7', 's8', ...(Z ? ['sx'] : [])];
+const N = ORDER.length, NP = POSTERS.length, PER_CHECK = {p1: 1, p2: 1, s2: 1, s3: 1, s4: 1, s5: 1, s6: 1, s7: 1};
+let cur = byId[(D.featured.find(f => byId[f.id] && byId[f.id].row.reply_slip_handwritten) || D.featured[0] || {}).id] || D.checks[0], s = 1, timer = null, playing = false;
+const HOLD = 11000;
+
+function load(id) {
+  cur = byId[id] || cur;
+  $('p2').innerHTML = airlockHTML(cur);
+  $('s2').innerHTML = scanHTML(cur);
+  $('s3').innerHTML = lookupHTML(cur);
+  $('s4').innerHTML = manifestHTML(cur);
+  $('s5').innerHTML = guardHTML(cur);
+  $('s6').innerHTML = exchangeHTML(cur);
+  for (const m of [3, 2, 1, 0]) { $('s7').innerHTML = decideHTML(cur, m); if (!overflows('s7')) break; }
+  $('s4').classList.remove('tight');
+  if (overflows('s4')) $('s4').classList.add('tight');
+  document.querySelectorAll('#chips [data-id]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === cur.id)));
+  if (ORDER[s - 1] === 's4') revealRows();
+  if (ORDER[s - 1] === 'p2') revealLanes();
+  fitReply();
+  head();
+}
+function overflows(id) {
+  const room = $('body').getBoundingClientRect().bottom + 0.5;
+  return [...$(id).querySelectorAll('table, p, .art')].some(el => el.getBoundingClientRect().bottom > room);
+}
+function fitReply() {
+  const box = $('s6').querySelector('.reply .json');
+  if (!box) return;
+  const room = $('body').getBoundingClientRect().bottom;
+  for (const px of [16, 15, 14, 13.5, 13, 12.5]) {
+    box.style.fontSize = px + 'px';
+    const last = $('s6').querySelector('.cols > div:last-child').lastElementChild;
+    if (last.getBoundingClientRect().bottom <= room) break;
+  }
+}
+function head() {
+  const id = ORDER[s - 1];
+  const poster = s <= NP;
+  document.querySelector('.head').classList.toggle('poster', poster);
+  $('hn').textContent = poster ? `${s} of ${NP}${PER_CHECK[id] ? `, check ${cur.id}` : ''}` : `Evidence${PER_CHECK[id] ? `, following check ${cur.id}` : ''}`;
+  $('ht').innerHTML = META[id][1];
+  $('hl').innerHTML = META[id][2];
+}
+function go(n, keep) {
+  s = Math.max(1, Math.min(N, n));
+  const id = ORDER[s - 1];
+  document.querySelectorAll('.step').forEach(el => el.classList.toggle('on', el.id === id));
+  [...$('nav').querySelectorAll('button')].forEach((b, i) => b.classList.toggle('on', i + 1 === s));
+  head();
+  $('chips').style.visibility = PER_CHECK[id] ? '' : 'hidden';
+  if (id === 's4') revealRows();
+  if (id === 'p2') revealLanes();
+  clearTimeout(timer);
+  if (!keep) playing = false;
+  if (s >= NP) playing = false;
+  if (playing) timer = setTimeout(() => go(s + 1, true), HOLD);
+  $('play').textContent = playing ? 'Pause' : 'Play';
+}
+window.go = go; window.load = load;
+
+$('p1').innerHTML = problemHTML();
+if (POSTERS.includes('p3')) $('p3').innerHTML = attackHTML();
+if (hasStress) { $('p4').innerHTML = harderHTML(); $('p5').innerHTML = claudeHTML(); }
+$('p6').innerHTML = mondayHTML();
+$('p7').innerHTML = honestHTML();
+$('s8').innerHTML = resultsHTML();
+if (overflows('s8')) $('s8').classList.add('tight');
+if (Z) $('sx').innerHTML = stressHTML();
+$('nav').innerHTML = ORDER.map((id, i) => `${i === NP ? '<li class="sep">evidence</li>' : ''}<li><button data-n="${i + 1}" class="${i >= NP ? 'ev' : ''}">${i < NP ? (i + 1) + ' ' : ''}${esc(META[id][0])}</button></li>`).join('');
+$('chips').innerHTML = D.featured.filter(f => byId[f.id]).map(f => `<button data-id="${esc(f.id)}" aria-pressed="false">${esc(f.label || f.id)}</button>`).join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) { load(b.dataset.id); if (!PER_CHECK[ORDER[s - 1]]) go(ORDER.indexOf('p2') + 1); } });
+$('nav').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) go(+b.dataset.n); });
+$('prev').onclick = () => go(s - 1);
+$('next').onclick = () => go(s + 1);
+$('play').onclick = () => { playing = !playing; go(s >= NP && playing ? 1 : s, true); };
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') go(s + 1);
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(s - 1);
+  else if (e.key === ' ') { e.preventDefault(); $('play').onclick(); }
+});
+
+const stage = $('stage');
+function fit() {
+  const k = Math.min(innerWidth / 1600, innerHeight / 900);
+  stage.style.transform = `translate(${-800 * k}px,${-450 * k}px) scale(${k})`;
+}
+addEventListener('resize', fit); fit();
+
+const q = new URLSearchParams(location.search);
+if (q.has('static')) document.documentElement.classList.add('static');
+const h = decodeURIComponent(location.hash.slice(1));
+load(byId[h] ? h : cur.id);
+playing = q.has('play');
+go(+q.get('s') || 1, true);
+}
+</script>
+</body>
+</html>

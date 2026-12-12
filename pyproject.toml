@@ -1,0 +1,28 @@
+[project]
+name = "airlock"
+version = "0.1.0"
+description = "Airlock: match mailed checks to donor IDs with Claude, without any donor name reaching Claude (MCFB Impact Lab, Problem 4 Track B)"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.20.0",
+    "mcp<2",
+    "openpyxl>=3.1.5",
+    "pydantic>=2.14.4",
+    "rapidfuzz>=3.14.7",
+]
+
+[project.scripts]
+airlock = "airlock.cli:main"
+airlock-mcp = "airlock.mcp_server:main"
+
+[build-system]
+requires = ["uv_build>=0.9.25,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C104778",
+  "confidence": "low",
+  "reason": "The only candidate, C104778, shares the exact surname and ZIP, but its first name conflicts with the check and there is no slip ID or barcode, so the writer may be another member of this household or a different person.",
+  "review_question": "Is the person who wrote this check the same person as, or a member of the same household as, donor C104778 (first name differs), or should a new record be created? Also note that C104778 is flagged do-not-solicit while the slip asks how to sign up for monthly giving.",
+  "amount_to_record": 35.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": [
+   {
+    "type": "monthly_giving_interest",
+    "detail": "The slip note asks how to sign up for monthly giving. Check the do-not-solicit flag on C104778 before following up if this gift is matched to that record."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 549,
+  "output_tokens": 455,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

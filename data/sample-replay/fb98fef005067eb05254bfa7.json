@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": null,
+  "confidence": "low",
+  "reason": "The check is from a trust or organization, and the reply slip carries no donor ID or barcode; the five candidates (C104201, C104247, C104524, C104908, C105207) match on surname only, none matches the ZIP, and none stands out.",
+  "review_question": "Which donor record, if any, does this trust or organization belong to? It may be a trust tied to one of the surname matches C104201, C104247, C104524, C104908 or C105207, none of which matches the ZIP. If none fits after you search, create a new organization or trust record.",
+  "amount_to_record": 85.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": [
+   {
+    "type": "email_only_preference",
+    "detail": "The slip note asks for no more mail and says email is fine. Take the email address from the paper slip and set the record to email only."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1545,
+  "output_tokens": 550,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

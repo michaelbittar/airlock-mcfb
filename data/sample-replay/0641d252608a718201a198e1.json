@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105405",
+  "confidence": "high",
+  "reason": "C105405 is the only candidate, and its surname, first name and ZIP all match the check exactly; this gift is higher than any past gift, but that does not undercut the name and ZIP match.",
+  "review_question": null,
+  "amount_to_record": 95.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": [
+   {
+    "type": "tribute_acknowledgment",
+    "detail": "The memo says 'in memory' but names no one; staff should check the paper check and slip for the honoree's name before sending a tribute acknowledgment."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 537,
+  "output_tokens": 315,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

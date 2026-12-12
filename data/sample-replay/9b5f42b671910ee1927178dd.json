@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C106277",
+  "confidence": "high",
+  "reason": "C106277 is the only candidate with an exact surname, an exact first name and a ZIP match; the other two same-surname records in that ZIP have a different first name.",
+  "review_question": null,
+  "amount_to_record": 110.0,
+  "amount_note": "Numeric and written amounts agree. The gift is lower than this donor's usual $455.",
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": [
+   {
+    "type": "address_change",
+    "detail": "The slip note says the new address is on the back. Read it from the paper slip and update C106277."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1027,
+  "output_tokens": 339,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

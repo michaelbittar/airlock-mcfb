@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105204",
+  "confidence": "high",
+  "reason": "C105204 is the only candidate and has an exact surname, an exact first name and a ZIP match; the amount fits a donor with two past holiday mail gifts.",
+  "review_question": null,
+  "amount_to_record": 225.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Slip note asks that the gift be used for the Backpack program."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 537,
+  "output_tokens": 185,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

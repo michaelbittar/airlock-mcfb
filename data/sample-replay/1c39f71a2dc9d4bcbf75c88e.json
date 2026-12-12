@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C104445",
+  "confidence": "high",
+  "reason": "Only candidate C104445 is a two-person household record whose surname, both first names and ZIP match the joint check, and the $75 gift fits its usual giving.",
+  "review_question": null,
+  "amount_to_record": 75.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": [
+   {
+    "type": "tribute_acknowledgment",
+    "detail": "Memo says 'in memory'; no honoree name survived redaction, so check the paper check and slip for whom the gift honors and any acknowledgment recipient."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 531,
+  "output_tokens": 304,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

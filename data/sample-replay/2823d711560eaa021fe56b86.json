@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C106395",
+  "confidence": "medium",
+  "reason": "C106395 has an exact surname, a fitting initial and a matching ZIP, but the check shows only an initial and there is no slip or barcode ID; C104285 shares the surname and ZIP but its first name conflicts, and $35 is well below C106395's usual $520 gift.",
+  "review_question": "Does the first name behind the initial on the check belong to C106395, or is this a different person in the same household as C104285, whose surname and ZIP also match?",
+  "amount_to_record": 35.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": [
+   {
+    "type": "email_only_preference",
+    "detail": "Slip note asks for no more mail and says email is fine; switch to email-only communications. Read the email address from the paper slip."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 798,
+  "output_tokens": 497,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

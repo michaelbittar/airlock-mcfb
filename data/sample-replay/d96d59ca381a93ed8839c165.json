@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C106356",
+  "confidence": "high",
+  "reason": "Slip ID gives C106356, and the surname, first name and ZIP on the check all match that record; the other two same-surname candidates have conflicting first names.",
+  "review_question": null,
+  "amount_to_record": 50.0,
+  "amount_note": "$50 is well below this donor's usual gift of $870, but the written and numeric amounts agree.",
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Memo line says \"backpack program\"; restrict the gift to the Backpack program."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1045,
+  "output_tokens": 306,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

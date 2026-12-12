@@ -1,0 +1,30 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C106657",
+  "confidence": "high",
+  "reason": "C106657 is the only candidate and matches the check on exact surname, exact first name and ZIP; there is no slip ID or barcode, and the $85 gift is lower than this donor's single prior gift of $880.",
+  "review_question": null,
+  "amount_to_record": 85.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Memo line says \"backpack program\"; record the gift as restricted to the Backpack program."
+   },
+   {
+    "type": "email_only_preference",
+    "detail": "Slip note says \"Please no more mail, email is fine\"; set the donor to email-only communications."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 549,
+  "output_tokens": 369,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

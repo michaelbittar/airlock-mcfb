@@ -1,0 +1,30 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C104238",
+  "confidence": "high",
+  "reason": "Barcode gives C104238, and the surname, both first names on the joint check and the ZIP all match this household record; the only candidate.",
+  "review_question": null,
+  "amount_to_record": 35.0,
+  "amount_note": "Lower than this household's usual gift of 285; written and numeric amounts agree.",
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "tribute_acknowledgment",
+    "detail": "Memo says 'in memory'; the honoree's name is not visible here, so read it from the paper check or slip."
+   },
+   {
+    "type": "fund_designation",
+    "detail": "Slip note asks to use the gift for the Backpack program."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 561,
+  "output_tokens": 394,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

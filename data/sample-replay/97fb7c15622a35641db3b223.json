@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C104756",
+  "confidence": "low",
+  "reason": "The check shows only an initial, and no candidate has two agreeing signals: C104756 has the exact surname and a fitting initial but a different ZIP, while household C105793 has the surname and ZIP but a conflicting first name. There is no reply slip to break the tie.",
+  "review_question": "Is this check from C104756 (surname and initial fit, but ZIP differs; possibly moved, so check for an address change), from household C105793 (same surname and ZIP, different first name), or from a new donor?",
+  "amount_to_record": 65.0,
+  "amount_note": "The written amount ($65.00) differs from the numeric amount ($75.00). Record the written legal amount of $65.00 and confirm against the check image.",
+  "appeal_code": "UNSOL",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 776,
+  "output_tokens": 538,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

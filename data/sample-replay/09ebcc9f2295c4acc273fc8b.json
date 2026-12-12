@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C104771",
+  "confidence": "high",
+  "reason": "Slip ID gives C104771, and its surname, first name and ZIP all match the check with no competing candidate; the $55 gift is lower than this donor's usual but that does not conflict.",
+  "review_question": null,
+  "amount_to_record": 55.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 545,
+  "output_tokens": 150,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

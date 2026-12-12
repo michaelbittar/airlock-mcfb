@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C105518",
+  "confidence": "medium",
+  "reason": "The slip ID points to C105518, and its surname, first name and ZIP agree with the check. However, C104206 also has an exact surname, an exact first name and a matching ZIP. The $375 gift is typical for C104206 but more than double C105518's largest gift of $145, so these may be duplicate or related household records.",
+  "review_question": "Is the check writer the donor on C105518, as the reply slip shows, or on C104206, which has the same name and ZIP and usually gives about $245? Are these two duplicate household records?",
+  "amount_to_record": 375.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1292,
+  "output_tokens": 792,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

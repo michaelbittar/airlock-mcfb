@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105798",
+  "confidence": "high",
+  "reason": "C105798 is the only candidate, and it has an exact surname, an exact first name and a ZIP match with the check; there is no slip or barcode ID to confirm it.",
+  "review_question": null,
+  "amount_to_record": 45.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": [
+   {
+    "type": "address_change",
+    "detail": "The slip note says 'New address on back'; read the new address from the back of the paper reply slip and update C105798."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 538,
+  "output_tokens": 384,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

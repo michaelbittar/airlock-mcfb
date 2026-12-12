@@ -1,0 +1,30 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C107618",
+  "confidence": "low",
+  "reason": "The only candidate, C107618, has an exact surname and ZIP match but a different first name, there is no slip or barcode ID, and $125 is higher than this donor has ever given, so it may be another member of the same household.",
+  "review_question": "Is the check writer a member of the same household as C107618 (same surname and ZIP, different first name), and should the gift go on that record, on a household record, or on a new record?",
+  "amount_to_record": 125.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": [
+   {
+    "type": "tribute_acknowledgment",
+    "detail": "Memo says 'in memory'. The honoree's name is not visible; check the paper check and slip for who is being remembered and whether anyone should be notified."
+   },
+   {
+    "type": "monthly_giving_interest",
+    "detail": "Slip note asks about monthly giving and how to sign up; send monthly giving sign-up information."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 549,
+  "output_tokens": 330,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

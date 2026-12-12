@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C104435",
+  "confidence": "high",
+  "reason": "Household record C104435 matches the exact surname, an exact first name, both people on the joint check and the ZIP, while C106877 shares only the surname and ZIP with a conflicting first name; the $25 gift is lower than this household's usual but fits its holiday check-giving pattern.",
+  "review_question": null,
+  "amount_to_record": 25.0,
+  "amount_note": null,
+  "appeal_code": "UNSOL",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 780,
+  "output_tokens": 179,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

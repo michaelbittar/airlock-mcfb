@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C106943",
+  "confidence": "high",
+  "reason": "The barcode gives C106943, and that household record matches the check exactly: surname, first name, both people on the joint check, and ZIP; the other surname candidate C105387 has a conflicting first name.",
+  "review_question": null,
+  "amount_to_record": 355.0,
+  "amount_note": "The written and numeric amounts agree at 355.00. This is about ten times the household's only prior gift of 35.00, so the coordinator may want to glance at the check image.",
+  "appeal_code": "26HOL-DM",
+  "fund": "Needs staff decision",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 804,
+  "output_tokens": 426,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

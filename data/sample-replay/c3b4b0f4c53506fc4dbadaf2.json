@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C104320",
+  "confidence": "low",
+  "reason": "The only candidate, C104320, has an exact surname and ZIP match but a conflicting first name, and the reply slip carries no donor ID, so this may be another member of an existing giving household or a different person; the record is also flagged do-not-solicit.",
+  "review_question": "Is the check writer part of the same household as C104320 (same surname and ZIP, different first name), so the gift belongs on that record or a linked household record, or is this a different person who needs a new record?",
+  "amount_to_record": 30.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Needs staff decision",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Memo reads 'for the kids' but names no fund; staff should decide whether it means the Backpack program or general operating."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 539,
+  "output_tokens": 530,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

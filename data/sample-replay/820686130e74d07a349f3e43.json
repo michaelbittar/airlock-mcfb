@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C106243",
+  "confidence": "medium",
+  "reason": "C106243 matches the check's surname and first name exactly, but the ZIP does not match and there is no reply slip or barcode to confirm it; the record is an active monthly household donor with no past check gifts, and $50 is higher than any gift on file.",
+  "review_question": "Is the person on this check the same person as on household record C106243, given that the ZIP differs? If so, did they move and need an address update, or should a new record be created?",
+  "amount_to_record": 50.0,
+  "amount_note": null,
+  "appeal_code": "UNSOL",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 528,
+  "output_tokens": 379,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

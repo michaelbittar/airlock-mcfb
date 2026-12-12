@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C104879",
+  "confidence": "high",
+  "reason": "The barcode gives C104879, and the surname, first name and ZIP on the check all match that record; no other candidate was found.",
+  "review_question": null,
+  "amount_to_record": 275.0,
+  "amount_note": "Written and numeric amounts agree at $275, which is higher than this donor's largest past gift of $95.",
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Slip note says to use the gift for the Backpack program; record it as restricted to Backpack."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 559,
+  "output_tokens": 214,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

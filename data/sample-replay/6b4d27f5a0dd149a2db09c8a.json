@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C104357",
+  "confidence": "high",
+  "reason": "The slip ID gives C104357, and that record matches the check on exact surname, exact first name and ZIP, with no competing candidate. The $145 gift is higher than this donor's largest past gift of $80, which is worth a glance but does not conflict.",
+  "review_question": null,
+  "amount_to_record": 145.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 548,
+  "output_tokens": 170,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

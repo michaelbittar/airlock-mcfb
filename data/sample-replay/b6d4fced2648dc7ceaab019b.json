@@ -1,0 +1,30 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105061",
+  "confidence": "high",
+  "reason": "Slip ID and barcode both give C105061, and the surname, first name and ZIP on the check agree with that household record; the other surname candidate C107679 has a conflicting first name.",
+  "review_question": null,
+  "amount_to_record": 75.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Memo says 'backpack program'; restrict the gift to the Backpack program."
+   },
+   {
+    "type": "monthly_giving_interest",
+    "detail": "Slip note asks about monthly giving and how to sign up."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 821,
+  "output_tokens": 236,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

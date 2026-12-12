@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C106692",
+  "confidence": "low",
+  "reason": "The only candidate, C106692, has an exact surname and ZIP match but a different first name from the check, and the slip and barcode carry no donor ID, so the writer may be another member of this household.",
+  "review_question": "Is the check writer a member of the same household as C106692 (same surname and ZIP, different first name)? If so, should the gift go on C106692 or on a new linked record; if not, create a new donor record.",
+  "amount_to_record": 80.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 538,
+  "output_tokens": 213,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

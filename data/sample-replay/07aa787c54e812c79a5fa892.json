@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C106115",
+  "confidence": "low",
+  "reason": "Two records, C106115 (household) and C106489 (individual), share the exact surname and the ZIP, but the first name on the check conflicts with both, and there is no reply slip or barcode to tie the check to either record.",
+  "review_question": "The first name on the check matches neither C106115 nor C106489. Is the check writer a member of household C106115, a member of C106489's household, or a different person who needs a new record?",
+  "amount_to_record": 35.0,
+  "amount_note": null,
+  "appeal_code": "UNSOL",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 776,
+  "output_tokens": 445,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

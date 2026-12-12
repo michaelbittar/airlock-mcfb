@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C107573",
+  "confidence": "medium",
+  "reason": "C107573 is the only candidate and matches the check on exact surname and exact first name, but the ZIP on the check does not match the record and there is no slip or barcode ID to confirm it.",
+  "review_question": "Is the person who wrote this check the same donor as C107573 (perhaps at a new address not yet on file), or a different person with the same name who needs a new record?",
+  "amount_to_record": 95.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Memo and slip note both restrict the gift to the Backpack program."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 541,
+  "output_tokens": 416,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

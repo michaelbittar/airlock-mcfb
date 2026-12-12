@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C106730",
+  "confidence": "low",
+  "reason": "The slip ID and barcode both give C104404, but that record's surname does not match the trust named on the check. C106730 is the only candidate with an exact surname and a matching ZIP, though no first name can confirm it because the payer is a trust.",
+  "review_question": "Is this trust check from C106730 (exact surname and ZIP, last gave 848 days ago), or does the trust belong to C104404 (whose reply slip and barcode were enclosed but whose surname differs)? Or should the trust get its own record?",
+  "amount_to_record": 60.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1560,
+  "output_tokens": 576,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

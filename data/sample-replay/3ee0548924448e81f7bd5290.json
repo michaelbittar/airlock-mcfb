@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C107180",
+  "confidence": "high",
+  "reason": "Slip ID C107180 is on file, and that record's surname, first name and ZIP all match the check; it is the only candidate.",
+  "review_question": null,
+  "amount_to_record": 50.0,
+  "amount_note": "$50 is higher than this donor's largest past gift ($5); the written and numeric amounts agree.",
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 548,
+  "output_tokens": 162,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

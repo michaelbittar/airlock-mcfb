@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C105661",
+  "confidence": "medium",
+  "reason": "C105661 is the only candidate, with an exact surname and a matching ZIP, but the check shows only a first initial and the household record has given just once, $25, 743 days ago, so this $60 gift would be its largest ever.",
+  "review_question": "Does the initial and name on the check belong to one of the two people on household record C105661 at the same address, or is this a different donor who needs a new record?",
+  "amount_to_record": 60.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 538,
+  "output_tokens": 522,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

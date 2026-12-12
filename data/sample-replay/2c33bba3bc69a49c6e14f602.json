@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C107122",
+  "confidence": "high",
+  "reason": "C107122 is the only candidate, and its exact surname, exact first name and ZIP all agree with the check; no slip ID or barcode was present to confirm or conflict.",
+  "review_question": null,
+  "amount_to_record": 65.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Slip note asks to use the gift for the Backpack program."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 540,
+  "output_tokens": 187,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

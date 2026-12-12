@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105916",
+  "confidence": "high",
+  "reason": "The reply-slip ID gives C105916, and its surname, first name and ZIP all match the check; this $265 gift is higher than any past gift, which does not conflict with the match.",
+  "review_question": null,
+  "amount_to_record": 265.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Memo line says \"backpack program\"; restrict the gift to the Backpack program."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 549,
+  "output_tokens": 198,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C106809",
+  "confidence": "high",
+  "reason": "C106809 is the only candidate with an exact surname, exact first name and ZIP match; the other four records share the surname and ZIP but their first names conflict with the check.",
+  "review_question": null,
+  "amount_to_record": 50.0,
+  "amount_note": null,
+  "appeal_code": "UNSOL",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1518,
+  "output_tokens": 302,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

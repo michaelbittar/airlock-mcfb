@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105272",
+  "confidence": "high",
+  "reason": "The slip ID gives C105272, and its surname, first name, both people on the joint check and ZIP all agree; C106814 matches only one person and not the ZIP, so it fits less well.",
+  "review_question": null,
+  "amount_to_record": 75.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Needs staff decision",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 787,
+  "output_tokens": 537,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 2731
+ }
+}

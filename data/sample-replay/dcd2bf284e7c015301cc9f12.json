@@ -1,0 +1,30 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C105888",
+  "confidence": "high",
+  "reason": "Slip ID gives C105888, and the surname, first name and ZIP on the check all match that record, the only candidate.",
+  "review_question": null,
+  "amount_to_record": 140.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": [
+   {
+    "type": "tribute_acknowledgment",
+    "detail": "Memo reads 'in memory'. No honoree name came through, so check the paper check and slip for who the gift honors."
+   },
+   {
+    "type": "address_change",
+    "detail": "Slip note says 'New address on back'. Read the new address from the back of the paper slip and update the record."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 547,
+  "output_tokens": 329,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

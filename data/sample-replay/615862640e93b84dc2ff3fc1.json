@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C105117",
+  "confidence": "low",
+  "reason": "Slip ID C105117 has an exact first name and matching ZIP but its surname does not match the check, while C106092 matches both surname and first name but not the ZIP; three other same-surname, same-ZIP records have conflicting first names.",
+  "review_question": "Is the check writer the slip donor C105117 under a changed surname, or C106092 (exact name match, different ZIP, already an active monthly donor) at a new address, or someone else using C105117's slip?",
+  "amount_to_record": 105.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Needs staff decision",
+  "actions": [
+   {
+    "type": "monthly_giving_interest",
+    "detail": "Slip note asks how to sign up for monthly giving; check first whether the donor is C106092, which already has an active monthly gift."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1541,
+  "output_tokens": 880,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

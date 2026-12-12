@@ -1,0 +1,30 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C104543",
+  "confidence": "high",
+  "reason": "Reply-slip ID gives C104543, and the record's surname matches exactly with a fitting initial and matching ZIP; it is the only candidate.",
+  "review_question": null,
+  "amount_to_record": 55.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Memo restricts the gift to the backpack program."
+   },
+   {
+    "type": "monthly_giving_interest",
+    "detail": "Slip note asks how to sign up for monthly giving."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 562,
+  "output_tokens": 216,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

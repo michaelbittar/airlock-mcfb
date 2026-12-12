@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C107632",
+  "confidence": "high",
+  "reason": "Slip ID and barcode both give C107632, and its surname, first name and ZIP all match the check; C106820 shares the names but not the ZIP and has no slip tie.",
+  "review_question": null,
+  "amount_to_record": 110.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1294,
+  "output_tokens": 248,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

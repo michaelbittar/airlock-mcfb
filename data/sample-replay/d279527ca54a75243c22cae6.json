@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "decision": "REVIEW",
+  "donor_id": "C105485",
+  "confidence": "medium",
+  "reason": "The check shows only an initial and has no reply slip. Two records share the exact surname and fit the initial. C105485 also matches the ZIP, but it has made no check gifts since 2024 and has not given in 758 days. C104759 does not match the ZIP, but it gives by check every holiday season and last gave 9 days ago.",
+  "review_question": "The check shows only a first initial. Is it from C105485, which matches the surname, initial and ZIP but has not given in about two years, or from C104759, which matches the surname and initial and gives by check each holiday season but has a different ZIP on file (possibly an address change)?",
+  "amount_to_record": 120.0,
+  "amount_note": null,
+  "appeal_code": "UNSOL",
+  "fund": "General operating",
+  "actions": []
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 768,
+  "output_tokens": 279,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

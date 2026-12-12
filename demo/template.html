@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airlock: Claude matches mailed checks to donors without seeing a name</title>
+<!-- One page that plays like a video. Built by scripts/build_demo.py from a run on the invented sample data.
+     Keys: space pause, arrows step, R restart. URL: ?s=3 start on scene 3, ?static no motion, ?hold start paused, ?speed=1.3 slower. -->
+<style>
+:root{--paper:#f7f5ee;--ink:#161513;--mute:#6b675d;--rule:#d4cebd;--faint:#e9e5d8;--card:#fffefa;--red:#b3261e;--blue:#1b3f94;--tan:#cdbf9c;--grey:#8f897a;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+--serif:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--hand:"Bradley Hand","Segoe Print","Comic Sans MS",cursive}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#141311;color:var(--ink);font:20px/1.35 var(--sans);font-variant-numeric:tabular-nums}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;background:var(--paper);overflow:hidden;transform-origin:50% 50%}
+.mono{font-family:var(--mono)}.red{color:var(--red)}.blue{color:var(--blue)}.mute{color:var(--mute)}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease}
+.scene.on{opacity:1;visibility:visible}
+.kick{position:absolute;left:64px;top:36px;font:600 14px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--mute)}
+h1{position:absolute;left:64px;right:64px;top:62px;margin:0;font:700 52px/1.1 var(--serif);letter-spacing:-.012em}
+h1.hero{font-size:66px;line-height:1.06}
+.sub{position:absolute;left:64px;right:64px;top:128px;font-size:23px;color:#34312a}
+.cap{font:700 13px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.a{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.a.in{opacity:1;transform:none}
+.tk{opacity:0;transition:opacity .2s}.tk.in{opacity:1}
+.static .a,.static .tk{opacity:1;transform:none}
+.static *,.static *::after{transition:none!important}
+
+/* frame */
+.foot{position:absolute;left:64px;right:64px;bottom:44px;display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.foot b{color:var(--ink);font-family:var(--serif);font-size:16px;margin-right:6px}
+#prog{position:absolute;left:64px;right:64px;bottom:28px;height:4px;display:flex;gap:6px}
+#prog i{position:relative;overflow:hidden;background:#dcd6c5;border-radius:2px}
+#prog b{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+#map{position:absolute;right:64px;top:26px;display:flex;align-items:center;gap:5px;font:500 13px/1 var(--sans);color:var(--mute);opacity:0;transition:opacity .3s}
+#map.show{opacity:1}
+#map span{padding:6px 10px;border:1px solid var(--rule);border-radius:14px;background:var(--card)}
+#map span.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#map i{width:12px;height:1.5px;background:var(--rule)}
+#map em{width:10px;height:24px;margin:0 3px;background:repeating-linear-gradient(135deg,var(--grey) 0 1.5px,transparent 1.5px 5px)}
+#ctl{position:absolute;right:64px;bottom:58px;font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--rule);padding:5px 10px;opacity:0;transition:opacity .3s}
+.mouse #ctl,.paused #ctl{opacity:1}
+#pz{position:absolute;left:50%;top:14px;transform:translateX(-50%);font:700 13px/1 var(--sans);letter-spacing:.12em;background:var(--ink);color:var(--paper);padding:6px 12px;display:none}
+.paused #pz{display:block}
+
+/* 1 hook */
+.ck{position:absolute;left:64px;top:262px}
+.check{position:relative;width:660px;height:286px;background:var(--card);border:1.5px solid var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.08);font-size:16px}
+.check .nm{position:absolute;left:26px;top:22px;font:700 23px/1 var(--sans);letter-spacing:.03em}
+.check .town{position:absolute;left:26px;top:56px;color:var(--mute)}
+.check .no{position:absolute;right:26px;top:22px;text-align:right}
+.check .no .dt{color:var(--mute);margin-top:7px}
+.check .pay{position:absolute;left:26px;right:26px;top:110px;border-bottom:1px solid var(--ink);padding-bottom:7px}
+.check .pay b{font-size:19px;margin-left:8px}
+.check .lbl{font-size:13px;color:var(--mute)}
+.check .amt{position:absolute;right:0;top:-10px;border:1.5px solid var(--ink);padding:3px 10px;font:700 21px var(--mono);background:var(--card)}
+.check .words{position:absolute;left:26px;right:26px;top:154px;border-bottom:1px solid var(--ink);font:400 26px/1.3 var(--hand)}
+.check .memo{position:absolute;left:26px;width:320px;top:226px;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.check .sig{position:absolute;right:26px;top:206px;width:170px;border-bottom:1px solid var(--ink)}
+.slip{margin-top:14px;width:660px;background:var(--card);border:1.5px dashed var(--ink);padding:12px 24px;font-size:16px}
+.slip span{margin-right:22px}
+.slip .hand{font:400 27px/1.25 var(--hand);margin-top:6px}
+.x{position:relative;display:inline-block;outline:2px solid var(--red);outline-offset:3px}
+.x::after{content:"";position:absolute;inset:-4px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s ease}
+.x.in::after{transform:scaleX(1)}
+.ckcap{margin-top:14px;font-size:18px;color:var(--mute)}
+.facts{position:absolute;left:800px;right:64px;top:262px}
+.fact{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:baseline;padding:20px 0;border-top:1.5px solid var(--ink)}
+.fact b{font:700 62px/1 var(--serif)}
+.fact b small{font-size:26px}
+.fact span{font-size:22px}
+
+/* 2 architecture */
+.zone{position:absolute;top:206px;height:520px;border:1.5px dashed}
+.zone.l{left:64px;width:940px;border-color:rgba(179,38,30,.5);background:rgba(179,38,30,.045)}
+.zone.r{left:1056px;width:480px;border-color:rgba(27,63,148,.5);background:rgba(27,63,148,.05)}
+.zone .zl{position:absolute;left:18px;top:14px;font:700 13px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase}
+.zone.l .zl{color:var(--red)}.zone.r .zl{color:var(--blue)}
+.wall{position:absolute;left:1014px;width:32px;top:206px;height:520px;background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 9px);opacity:.5}
+svg.lines,svg.dotl{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+svg.dotl{z-index:3}
+.node{position:absolute;z-index:2;background:var(--card);border:1.5px solid var(--ink);padding:12px 14px;font-size:15.5px;line-height:1.32;opacity:.4;transition:opacity .35s,box-shadow .3s,transform .3s}
+.node.done{opacity:1}
+.node.hot{box-shadow:0 0 0 5px rgba(22,21,19,.16);transform:translateY(-3px)}
+.node b{display:block;font:700 18px/1.2 var(--sans);margin-bottom:6px}
+.node.cl{border-color:var(--blue);border-width:2px}.node.cl b{color:var(--blue);font-size:21px}
+.node .ncode{display:block;font:14.5px/1.5 var(--mono);color:var(--blue)}
+.wl{position:absolute;z-index:2;font:600 13.5px/1.25 var(--sans);color:var(--blue);background:var(--paper);padding:2px 6px}
+.legend{position:absolute;left:64px;right:64px;top:748px;display:flex;gap:36px;font-size:18px;align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+
+/* 3 one row */
+.flow{position:absolute;left:64px;right:64px;top:196px}
+.flow .hd,.fl{display:grid;grid-template-columns:610px 200px 1fr}
+.flow .hd{padding-bottom:9px;border-bottom:1.5px solid var(--ink)}
+.flow .hd .cap:nth-child(2){text-align:center;color:var(--ink)}
+.flow .hd .cap:nth-child(3){color:var(--blue);padding-left:20px}
+.fl{align-items:center;min-height:64px;border-bottom:1px solid var(--rule)}
+.fl .f{font:13.5px/1.2 var(--mono);color:var(--mute);margin-bottom:3px}
+.fl .v{font:600 21px/1.25 var(--mono)}
+.fl .v.r{color:var(--red)}
+.fl .v.h{font:400 26px/1.2 var(--hand);color:var(--ink)}
+.fl .how{text-align:center;align-self:stretch;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,rgba(22,21,19,.09) 0 2px,transparent 2px 9px)}
+.pill{display:inline-block;border:1.5px solid var(--ink);border-radius:16px;padding:3px 12px;font-size:15px;background:var(--card);white-space:nowrap}
+.pill.stay{background:var(--red);border-color:var(--red);color:#fff}
+.fl .out{font:17px/1.5 var(--mono);color:var(--blue);padding-left:20px}
+.fl .out .no{font-family:var(--sans);color:var(--red);font-size:18px}
+.kv{display:inline-block;margin-right:16px;white-space:nowrap}
+.kv .k{color:#6476a6}
+.tot{position:absolute;left:64px;right:64px;top:762px;font-size:21px}
+
+/* 4 notes */
+.notes{position:absolute;left:64px;right:64px;top:214px}
+.nt{display:grid;grid-template-columns:600px 1fr;gap:44px;padding:20px 0 22px;border-top:1.5px solid var(--ink)}
+.nt .paper{font:400 31px/1.28 var(--hand);background:var(--card);border:1.5px dashed var(--ink);padding:14px 20px}
+.nt .cap{margin-bottom:10px}
+.toks{font:21px/1.75 var(--mono);color:var(--blue)}
+.toks .ph{color:var(--red);border:1.5px solid var(--red);border-radius:4px;padding:0 4px;font-size:16px}
+.found{margin-top:12px;font-size:20px;display:flex;gap:26px;flex-wrap:wrap}
+.found b{background:var(--blue);color:#fff;padding:3px 11px;border-radius:14px;font-weight:600;margin-left:6px}
+.found .kw{color:var(--mute)}
+.found .kw em{font-style:normal;color:var(--ink);font-weight:600}
+.rule2{position:absolute;left:64px;right:64px;top:668px;font-size:22px;padding-top:16px;border-top:1.5px solid var(--ink)}
+
+/* 5 pydantic */
+.call{position:absolute;left:64px;right:64px;top:190px;font:17px/1 var(--mono);background:var(--ink);color:#efe9da;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.call .c2{color:#9fb6ff}
+.code{position:absolute;top:252px;width:712px;background:var(--card);border:1.5px solid var(--ink);font:15.5px/1.62 var(--mono);padding:14px 18px 0}
+.code.l{left:64px}.code.r{left:824px;border-color:var(--blue)}
+.code .ttl{margin-bottom:8px}
+.code .ttl b{color:var(--ink)}
+.code .ln{display:grid;grid-template-columns:332px 1fr 62px;gap:8px;white-space:nowrap}
+.code.r .ln{grid-template-columns:432px 1fr}
+.code .ln > span{overflow:hidden;text-overflow:ellipsis}
+.code .kw{color:#8a3b12}
+.code .ty{color:var(--mute)}
+.code .val{color:var(--blue)}
+.code .kd{font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(27,63,148,.45);border-radius:3px;padding:3px 0;text-align:center;align-self:center}
+.code .ind{padding-left:22px}
+.code .more{color:var(--mute)}
+.code .ft{margin:12px -18px 0;padding:11px 18px;border-top:1.5px solid var(--ink);font:17px/1.35 var(--sans);background:#f1eee4}
+.code.r .ft{border-top-color:var(--blue)}
+
+/* 6 two keys */
+.keys{position:absolute;left:64px;top:206px;display:flex;align-items:center;gap:18px}
+.key{border:1.5px solid var(--ink);background:var(--card);padding:12px 18px;min-width:280px}
+.key.cl{border-color:var(--blue)}
+.key .id{font:700 30px/1.15 var(--mono);margin-top:6px}
+.key.cl .id{color:var(--blue)}
+.key .cf{font-size:16px;color:var(--mute)}
+.eq{font:700 40px var(--serif);color:var(--mute)}
+.ready{background:var(--ink);color:var(--paper);padding:20px 24px;font:700 24px/1 var(--sans)}
+.pol{position:absolute;left:64px;width:860px;top:388px}
+.pr{display:grid;grid-template-columns:1fr 210px 84px;align-items:center;padding:13px 0;border-top:1px solid var(--rule);font-size:20px}
+.pr:first-child{border-top:1.5px solid var(--ink)}
+.pr .t{font-weight:700}
+.pr .t i{display:inline-block;width:16px;height:16px;margin-right:9px;vertical-align:-2px}
+.pr .n{font:700 34px/1 var(--serif);text-align:right}
+.pr.bad{color:var(--red)}
+.conf{position:absolute;left:990px;right:64px;top:388px}
+.conf .cap{margin-bottom:14px;padding-bottom:10px;border-bottom:1.5px solid var(--ink);color:var(--ink)}
+.cb{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px;margin:14px 0}
+.cb .l{font-size:17px;line-height:1.15}
+.cb .bar{display:flex;height:34px;gap:2px}
+.cb .bar i{display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--sans);font-style:normal;color:#fff;min-width:0;overflow:hidden}
+.c-high{background:var(--ink)}.c-medium{background:var(--grey)}.c-low{background:var(--tan);color:var(--ink)!important}
+.conf .lg{display:flex;gap:16px;font-size:15px;color:var(--mute);margin-top:6px}
+.conf .lg i{display:inline-block;width:12px;height:12px;margin-right:6px}
+.conf .note{margin-top:18px;font-size:19px}
+
+/* 7 the sheet */
+.xl{position:absolute;left:64px;right:64px;top:198px;background:#fff;border:1px solid #b9b4a4;box-shadow:0 16px 40px rgba(0,0,0,.12)}
+.xl .tb{background:#217346;color:#fff;font:600 15px/1 var(--sans);padding:10px 14px;display:flex;justify-content:space-between}
+.xl table{border-collapse:collapse;width:100%;font:14.5px/1.28 var(--sans);table-layout:fixed}
+.xl th{background:#f3f2ee;color:#555;font-weight:600;border:1px solid #dcd9cf;padding:6px 8px;text-align:left}
+.xl td{border:1px solid #e3e0d6;padding:7px 8px;vertical-align:top}
+.xl .rn{background:#f3f2ee;color:#888;text-align:center;font-size:13px}
+.xl .m{font-family:var(--mono);font-size:14px}
+.st{display:inline-block;padding:3px 9px;border-radius:12px;font-weight:700;font-size:13.5px;white-space:nowrap}
+.st.AUTO{background:var(--ink);color:#fff}.st.CONFIRM{background:var(--blue);color:#fff}.st.PERSON{background:var(--tan)}.st.NEW{border:1.5px solid var(--ink)}
+.xl .tabs{display:flex;background:#f3f2ee;border-top:1px solid #dcd9cf;font-size:13.5px}
+.xl .tabs span{padding:7px 16px;border-right:1px solid #dcd9cf;color:#555}
+.xl .tabs span.on{background:#fff;color:#217346;font-weight:700;box-shadow:inset 0 -2px #217346}
+.tbar{position:absolute;left:64px;right:64px;top:612px;display:flex;height:58px;border:1.5px solid var(--ink)}
+.tbar div{display:flex;align-items:center;justify-content:center;font:700 28px/1 var(--serif);overflow:hidden;transform-origin:0 50%}
+.tlab{position:absolute;left:64px;right:64px;top:684px;display:flex;gap:30px;font-size:18px}
+.tlab i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-1px}
+
+/* 8 tests */
+.tiles{position:absolute;left:64px;right:64px;top:196px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.tile{border-top:3px solid var(--ink);padding-top:12px}
+.tile .big{font:700 60px/1 var(--serif)}
+.tile .big small{font-size:26px}
+.tile .tc{font-size:18.5px;margin:8px 0 14px;min-height:50px}
+.sq{display:grid;gap:3px}
+.sq i{display:block;aspect-ratio:1;background:var(--faint);transition:background .5s}
+.sq .A{background:var(--ink)}.sq .C{background:var(--blue)}.sq .P{background:var(--tan)}.sq .Q{background:transparent;box-shadow:inset 0 0 0 1.5px var(--tan)}
+.sq .N{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}.sq .X{background:var(--red)}
+.sq .r1{background:var(--red)}.sq .h1{background:var(--grey)}
+.flp.in .sq i{background:var(--faint)}
+.flp.in .sq .r2{background:var(--red)}.flp.in .sq .h2{background:var(--grey)}
+.flp .now,.flp.in .was{display:none}.flp.in .now{display:inline}
+.tiles2{position:absolute;left:64px;right:64px;top:598px;display:grid;grid-template-columns:2fr 1fr;gap:40px}
+.nbar{display:grid;grid-template-columns:270px 1fr 60px;align-items:center;gap:12px;margin:9px 0;font-size:17px}
+.nbar span.b{height:30px;display:block;transform-origin:0 50%}
+.nbar b{font:700 24px/1 var(--serif)}
+.keyline{position:absolute;left:64px;right:64px;top:790px;font-size:18px;color:var(--mute)}
+.keyline code{font-family:var(--mono);color:var(--ink)}
+
+.sqkey{font-size:17px;color:var(--mute)}
+.sqkey i{display:inline-block;width:14px;height:14px;margin:0 6px 0 14px;vertical-align:-2px}
+.sqkey i:first-child{margin-left:8px}
+.sqkey .A{background:var(--ink)}.sqkey .C{background:var(--blue)}.sqkey .P{background:var(--tan)}.sqkey .Q{box-shadow:inset 0 0 0 1.5px var(--tan)}.sqkey .N{box-shadow:inset 0 0 0 1.5px var(--ink)}.sqkey .X{background:var(--red)}.sqkey .H{background:var(--grey)}
+
+/* 9 traps */
+.traps{position:absolute;left:64px;right:64px;top:192px}
+.tr{display:grid;grid-template-columns:500px 1fr 300px;gap:28px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
+.tr:first-child{border-top:1.5px solid var(--ink)}
+.tr .t b{display:block;font-size:20px;line-height:1.2}
+.tr .t code{font:14.5px/1.4 var(--mono);color:var(--mute)}
+.tr .t code .ph{color:var(--red)}
+.tr .d{font-size:18px;line-height:1.3}
+.tr .p{text-align:right}
+.tr .p b{font:700 31px/1 var(--serif)}
+.tr .p small{display:block;font-size:14px;color:var(--mute);margin-top:3px}
+
+/* 10 end */
+.end h2{position:absolute;left:64px;top:118px;margin:0;font:700 150px/1 var(--serif);letter-spacing:-.02em}
+.end .tag{position:absolute;left:64px;right:64px;top:300px;font:400 38px/1.3 var(--serif)}
+.end .stats{position:absolute;left:64px;right:64px;top:450px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.end .stats div{border-top:3px solid var(--ink);padding-top:12px}
+.end .stats b{display:block;font:700 58px/1.05 var(--serif)}
+.end .stats span{font-size:19px}
+.end .fine{position:absolute;left:64px;right:64px;top:668px;font-size:18px;color:var(--mute);line-height:1.5}
+.end .fine code{font-family:var(--mono);color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="map"><span data-k="in">Exports</span><i></i><span data-k="match">Match</span><i></i><span data-k="air">Airlock</span><i></i><span data-k="guard">Guard</span><em></em><span data-k="claude">Claude</span><i></i><span data-k="keys">Two keys</span><i></i><span data-k="person">Person</span></div>
+  <section class="scene" id="c1" data-dur="8"></section>
+  <section class="scene" id="c2" data-dur="12"></section>
+  <section class="scene" id="c3" data-dur="12" data-map="in match air"></section>
+  <section class="scene" id="c4" data-dur="10" data-map="air"></section>
+  <section class="scene" id="c5" data-dur="12" data-map="guard claude"></section>
+  <section class="scene" id="c6" data-dur="11" data-map="keys"></section>
+  <section class="scene" id="c7" data-dur="10" data-map="person"></section>
+  <section class="scene" id="c8" data-dur="12"></section>
+  <section class="scene" id="c9" data-dur="15"></section>
+  <section class="scene end" id="c10"></section>
+  <div class="foot"><span><b>Airlock</b>Montgomery County Food Bank · Houston Claude Code Impact Lab, Dec 12, 2026</span><span>Every check, donor and note here is invented sample data</span></div>
+  <div id="prog"></div>
+  <div id="ctl">space pause · ← → step · R restart</div>
+  <div id="pz">PAUSED</div>
+</div>
+<script>
+const D = __DATA__;
+const Q = new URLSearchParams(location.search);
+const STATIC = Q.has('static'), SPEED = Math.max(.3, parseFloat(Q.get('speed')) || 1);
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const money = x => x == null ? '' : Number(x).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const jv = v => v === null || v === undefined ? 'null' : typeof v === 'string' ? `"${esc(v)}"`
+  : Array.isArray(v) ? '[' + v.map(x => typeof x === 'string' ? `"${esc(x)}"` : esc(JSON.stringify(x))).join(', ') + ']' : esc(String(v));
+const kv = (k, v) => `<span class="kv"><span class="k">${k}:</span> ${jv(v)}</span>`;
+const short = (s, n) => (s = String(s ?? '')).length > n ? s.slice(0, n - 1) + '…' : s;
+const byId = Object.fromEntries(D.checks.map(c => [c.id, c]));
+const C = byId['SCAN-0002'] || D.checks.find(c => c.t === 'AUTO' && c.row.reply_slip_handwritten) || D.checks[0];
+const T = {AUTO: 0, CONFIRM: 0, PERSON: 0, NEW: 0};
+D.checks.forEach(c => T[c.t] = (T[c.t] || 0) + 1);
+const TL = {AUTO: 'Ready to key', CONFIRM: 'One glance', PERSON: 'A person decides', NEW: 'Search first'};
+const L = D.leak || {}, V1 = L.v1 || {}, V2 = L.v2 || {};
+const M = (D.stress || {}).match || {}, NO = (D.stress || {}).notes || {};
+const ACT = {monthly_giving_interest: 'monthly giving', email_only_preference: 'email only', mail_opt_out: 'no more mail',
+  address_change: 'address change', tribute_acknowledgment: 'tribute card', fund_designation: 'restricted fund'};
+const ph = s => esc(s).replace(/\[(NAME|WORD|NUMBER|EMAIL|PHONE)\]/g, '<span class="ph">[$1]</span>');
+
+/* 1 · the hook */
+function checkHTML(c) {
+  const r = c.row, p = c.paper;
+  return `<div class="check">
+    <div class="nm"><span class="x" data-t="4.6">${esc(r.payer_name_printed)}</span></div>
+    <div class="town">${esc(p.town || '')}, TX <span class="x" data-t="4.9">${esc(r.payer_zip)}</span></div>
+    <div class="no">No. <span class="x" data-t="5.2">${esc(r.check_number)}</span><div class="dt">${esc(r.check_date)}</div></div>
+    <div class="pay"><span class="lbl">Pay to the order of</span><b>Montgomery County Food Bank</b><span class="amt">$${money(p.num)}</span></div>
+    <div class="words">${esc(p.words)} <span class="lbl" style="font-family:var(--sans)">dollars</span></div>
+    <div class="memo"><span class="lbl">Memo</span> <span style="font:400 22px var(--hand)">${esc(r.memo_line || '')}</span></div>
+    <div class="sig"><svg width="170" height="34" viewBox="0 0 170 34"><path d="M8 26 C 18 4, 26 32, 36 16 S 52 6, 60 22 S 78 30, 90 14 S 118 8, 160 20" fill="none" stroke="#222" stroke-width="2"/></svg></div>
+  </div>
+  <div class="slip"><span>Reply slip</span><span>appeal <b>${esc(r.reply_slip_appeal_code || 'none')}</b></span><span>${r.reply_slip_id_printed ? 'donor ID <b>' + esc(r.reply_slip_id_printed) + '</b>' : 'no ID printed'}</span>
+    ${r.reply_slip_handwritten ? `<div class="hand">${esc(r.reply_slip_handwritten)}</div>` : ''}</div>`;
+}
+$('#c1').innerHTML = `<div class="kick">Montgomery County Food Bank · Problem 4 · mailed checks</div>
+  <h1 class="hero">Claude matches mailed checks to donors.<br>It never sees a donor’s name.</h1>
+  <div class="ck a" data-t=".3">${checkHTML(C)}<div class="ckcap a" data-t="5.4">Blacked out: never leaves the food bank’s computer.</div></div>
+  <div class="facts">
+    <div class="fact a" data-t="1"><b>75<small> a day</small></b><span>donors in December (MCFB’s CEO). Each check is matched to a donor by hand.</span></div>
+    <div class="fact a" data-t="2.1"><b>${D.why.no_id}<small> of ${D.why.checks}</small></b><span>sample checks have no donor ID. The printed name is the only way to the record.</span></div>
+    <div class="fact a" data-t="3.2"><b class="red">The rule</b><span>Donor names stay out of AI tools.</span></div>
+  </div>`;
+
+/* 2 · architecture */
+const N = [
+  ['in', 84, 268, 196, 172, '<b>Exports</b>check scans (CSV)<br>donor file, gifts, appeals<br><span class="mute">from Raiser’s Edge</span>'],
+  ['match', 326, 284, 192, 140, '<b>1 · Match</b>find candidate donors<br>score name, ZIP, giving history'],
+  ['air', 562, 284, 192, 140, `<b>2 · Airlock</b>8 kinds of value<br>${D.guard.words || 'about 800'}-word list for notes`],
+  ['guard', 798, 284, 190, 140, '<b>3 · Guard</b>re-checks every value<br>one fails: nothing sent'],
+  ['claude', 1086, 262, 420, 186, `<b>4 · Claude</b><span class="ncode">in:  CheckEvidence<br>out: Decision<br>&nbsp;    MATCH · REVIEW · NEW<br>&nbsp;    + confidence, reason, follow-ups</span>`],
+  ['keys', 798, 524, 190, 130, '<b>5 · Two keys</b>rules and Claude agree?<br>yes: ready to key'],
+  ['sheet', 562, 524, 192, 130, '<b>6 · Spreadsheet</b>keying sheet, questions, follow-ups'],
+  ['person', 326, 524, 192, 130, '<b>7 · A person</b>reads, decides, keys every gift'],
+  ['re', 84, 524, 196, 130, '<b>Raiser’s Edge</b>keyed by hand<br><span class="mute">Airlock writes nothing here</span>'],
+];
+const arrows = [[280, 354, 326, 354], [518, 354, 562, 354], [754, 354, 798, 354], [988, 354, 1086, 354], [1296, 448, 1296, 589, 988, 589],
+  [798, 589, 754, 589], [562, 589, 518, 589], [326, 589, 280, 589]];
+$('#c2').innerHTML = `<div class="kick">How it works</div>
+  <h1>Names stay on the food bank’s computer.</h1>
+  <div class="sub">Claude gets typed evidence: IDs, numbers, labels and plain words. A person approves what comes back.</div>
+  <div class="zone l"><div class="zl">The food bank’s computer · names, ZIPs and check numbers stay here</div></div>
+  <div class="wall"></div>
+  <div class="zone r"><div class="zl">Claude (Anthropic API) · sees no names</div></div>
+  <svg class="lines" viewBox="0 0 1600 900"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f5a4f"/></marker></defs>
+    ${arrows.map(a => `<polyline points="${a.join(' ')}" fill="none" stroke="#5f5a4f" stroke-width="2" marker-end="url(#ah)"/>`).join('')}
+    <path id="dotpath" d="M280 354 L1296 354 L1296 589 L182 589" fill="none" stroke="none"/></svg>
+  ${N.map(([k, x, y, w, h, html]) => `<div class="node${k === 'claude' ? ' cl' : ''}" data-k="${k}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${html}</div>`).join('')}
+  <div class="wl" style="left:1060px;top:560px">decision</div>
+  <svg class="dotl" viewBox="0 0 1600 900"><circle id="halo" r="18" fill="none" stroke-width="2" opacity="0"/><circle id="dot" r="10" opacity="0"/></svg>
+  <div class="legend a" data-t="10"><span><i style="background:var(--red)"></i>red: the check, name and all</span><span><i style="background:var(--blue)"></i>blue: evidence with no name in it</span><span class="mute">One command runs it: <span class="mono">uv run airlock run</span></span></div>`;
+
+/* 3 · one row in */
+{
+  const r = C.row, e = C.ev || {}, k0 = (e.candidates || [])[0] || {}, l0 = (C.loc || [])[0] || {};
+  const lines = [
+    ['payer_name_printed', r.payer_name_printed, 'r', 'compared, then dropped', kv('surname_match', k0.surname_match) + kv('first_name_match', k0.first_name_match)],
+    ['payer_zip', r.payer_zip, 'r', 'compared, then dropped', kv('zip_match', k0.zip_match) + kv('payer_zip_in_service_area', e.payer_zip_in_service_area)],
+    ['check_number', r.check_number, 'r', 'stays', '<span class="no">not sent</span>'],
+    ['amount_numeric · amount_written', `${r.amount_numeric} · ${r.amount_written}`, '', 'as numbers', kv('amount_written', e.amount_written) + kv('amounts_disagree', e.amounts_disagree)],
+    ['reply_slip_id_printed', r.reply_slip_id_printed || '(blank)', '', 'in the donor file?', kv('slip_donor_id', e.slip_donor_id)],
+    ['reply_slip_barcode', r.reply_slip_barcode || '(blank)', '', 'split, each checked', kv('barcode_donor_id', e.barcode_donor_id) + kv('barcode_appeal_code', e.barcode_appeal_code)],
+    ['reply_slip_handwritten', r.reply_slip_handwritten || '(blank)', 'h', 'word list', kv('slip_note_redacted', e.slip_note_redacted)],
+    [`donor file, record ${l0.id || ''}`, `${l0.name || ''} · ${l0.zip || ''} · ${l0.gifts ?? ''} gifts`, 'r', 'counted', kv('donor_id', k0.donor_id) + kv('usual_gift', k0.usual_gift) + kv('amount_vs_history', k0.amount_vs_history)],
+  ];
+  const t0 = .8, step = 1.05;
+  $('#c3').innerHTML = `<div class="kick">Step 1 · one row in</div>
+    <h1>One row of the scanner’s export, field by field.</h1>
+    <div class="flow"><div class="hd"><span class="cap">p4b_check_scans.csv · ${esc(C.id)}</span><span class="cap">Airlock</span><span class="cap">What Claude gets</span></div>
+    ${lines.map(([f, v, cls, how, out], i) => { const t = t0 + i * step; return `<div class="fl">
+      <div class="a" data-t="${t.toFixed(2)}"><div class="f">${esc(f)}</div><div class="v ${cls}">${esc(v)}</div></div>
+      <div class="how"><span class="pill${how === 'stays' ? ' stay' : ''} a" data-t="${(t + .3).toFixed(2)}">${how === 'stays' ? 'stays here' : esc(how)}</span></div>
+      <div class="out a" data-t="${(t + .6).toFixed(2)}">${out}</div></div>`; }).join('')}</div>
+    <div class="tot a" data-t="${(t0 + lines.length * step + .4).toFixed(2)}"><b>${Object.keys(r).length} columns in. ${C.tally ? C.tally.values : ''} typed values out.</b> The name, ZIP and check number never leave.</div>`;
+}
+
+/* 4 · notes */
+{
+  const ex = NO.examples || [];
+  const pick = [ex.find(x => /moved/i.test(x.note) && /addr/i.test(x.note)), ex.find(x => /every month/i.test(x.note))].filter(Boolean);
+  while (pick.length < 2 && ex[pick.length]) pick.push(ex[pick.length]);
+  let t = .6;
+  const blocks = pick.map(x => {
+    const parts = String(x.sent_to_claude || '').split(/(\[(?:NAME|WORD|NUMBER|EMAIL|PHONE)\]|\s+)/).filter(s => s !== '');
+    const start = t + .9;
+    const toks = parts.map(p => /^\s+$/.test(p) ? ' ' : `<span class="tk${/^\[/.test(p) ? ' ph' : ''}" data-t="${(t += .07, t + .9).toFixed(2)}">${esc(p)}</span>`).join('');
+    const found = (x.claude || []).map(a => `<b>${esc(ACT[a] || a)}</b>`).join('') || '<b>nothing to do</b>';
+    const kw = (x.rules || []).map(a => ACT[a] || a).join(', ') || 'nothing';
+    const html = `<div class="nt"><div class="a" data-t="${(start - .8).toFixed(2)}"><div class="cap">The note, on paper</div><div class="paper">${esc(x.note)}</div></div>
+      <div><div class="cap a" data-t="${start.toFixed(2)}">What Claude sees</div><div class="toks">${toks}</div>
+      <div class="found a" data-t="${(t + 1.4).toFixed(2)}"><span>Claude found:${found}</span><span class="kw">Keyword rules on the full note found: <em>${esc(kw)}</em></span></div></div></div>`;
+    t += 1.9;
+    return html;
+  });
+  $('#c4').innerHTML = `<div class="kick">Step 2 · notes</div>
+    <h1>Notes cross one word at a time.</h1>
+    <div class="sub">${D.guard.words || 'About 800'} everyday words may cross. Every other word becomes a placeholder.</div>
+    <div class="notes">${blocks.join('')}</div>
+    <div class="rule2 a" data-t="${(t + .3).toFixed(2)}"><b>A name from the donor file never crosses</b>, even when it is also an everyday word (Will, Hope, Rose).</div>`;
+}
+
+/* 5 · Pydantic in, Pydantic out */
+{
+  const S = D.schema || {}, E = S.CheckEvidence || {fields: []}, CA = S.CandidateEvidence || {fields: []}, DE = S.Decision || {fields: []};
+  const ty = (sch, f, max = 22) => { const t = (sch.fields.find(x => x[0] === f) || [f, ''])[1];
+    if (t.length <= max) return t;
+    const none = / \| None$/.test(t) ? ' | None' : '';
+    return t.startsWith('Literal[') ? t.slice(0, t.indexOf(',')) + ', …]' + none : short(t, 33); };
+  const kind = (m, f) => ({labels: 'label'}[m[f]] || m[f] || '');
+  const e = C.ev || {}, k0 = (e.candidates || [])[0] || {}, rp = C.reply || {};
+  const EVF = ['amount_written', 'amounts_disagree', 'payer_kind', 'people_on_check', 'slip_donor_id', 'slip_appeal_code', 'slip_note_redacted'];
+  const CAF = ['donor_id', 'surname_match', 'first_name_match', 'zip_match', 'usual_gift', 'amount_vs_history'];
+  const DEF = ['decision', 'donor_id', 'confidence', 'reason', 'review_question', 'amount_to_record', 'fund', 'actions'];
+  let t = .9;
+  const ln = (f, typ, val, kd, ind) => `<div class="ln a" data-t="${(t += .22).toFixed(2)}"><span class="${ind ? 'ind' : ''}">${esc(f)}: <span class="ty">${esc(typ)}</span></span><span class="val">${val}</span>${kd === null ? '' : `<span class="kd">${esc(kd)}</span>`}</div>`;
+  const left = EVF.map(f => ln(f, ty(E, f), jv(e[f]), kind(D.manifest.kinds, f))).join('')
+    + `<div class="ln a" data-t="${(t += .22).toFixed(2)}"><span>candidates: <span class="ty">list[CandidateEvidence]</span></span><span class="val">${(e.candidates || []).length} records</span><span></span></div>`
+    + CAF.map(f => ln(f, ty(CA, f), jv(k0[f]), kind(D.manifest.cand_kinds, f), 1)).join('')
+    + `<div class="ln more a" data-t="${(t += .22).toFixed(2)}"><span>+ ${E.fields.length - EVF.length - 1 + CA.fields.length - CAF.length} more, each typed</span><span></span><span></span></div>`;
+  const tl = t;
+  t = tl + .6;
+  const actions = (rp.actions || []).map(a => a.type);
+  const vals = {decision: jv(rp.decision), donor_id: jv(rp.donor_id), confidence: jv(rp.confidence), reason: jv(short(rp.reason, 26)),
+    review_question: jv(rp.review_question ?? null), amount_to_record: jv(rp.amount_to_record), fund: jv(rp.fund), actions: '[' + actions.map(esc).join(', ') + ']'};
+  const right = DEF.map(f => ln(f, ty(DE, f, 34), vals[f], null)).join('')
+    + `<div class="ln more a" data-t="${(t += .22).toFixed(2)}"><span>+ ${DE.fields.length - DEF.length} more: amount_note, appeal_code</span><span></span></div>`;
+  $('#c5').innerHTML = `<div class="kick">Step 3 · Claude</div>
+    <h1>Pydantic in, Pydantic out.</h1>
+    <div class="call a" data-t=".3"><span>client.beta.messages.parse(model=<span class="c2">"${esc(D.model || 'claude-opus-5-5')}"</span>, output_format=<span class="c2">Decision</span>, …)</span><span>structured outputs</span></div>
+    <div class="code l a" data-t=".6"><div class="ttl cap">Sent · <b>class CheckEvidence(BaseModel)</b> · extra="${esc(E.extra || 'forbid')}"</div>${left}
+      <div class="ft a" data-t="${(tl + .3).toFixed(2)}">No field can hold a name, ZIP or check number. The guard re-checked all ${C.tally ? C.tally.values : ''} values: ${(C.hits || []).length} problems.</div></div>
+    <div class="code r a" data-t="${(tl + .4).toFixed(2)}"><div class="ttl cap">Returned · <b>class Decision(BaseModel)</b></div>${right}
+      <div class="ft a" data-t="${(t + .4).toFixed(2)}">An answer that does not fit this shape is not used. A person decides that check.</div></div>`;
+}
+
+/* 6 · two keys */
+{
+  const rp = C.reply || {}, rules = C.rules || [];
+  const conf = {};
+  D.checks.forEach(c => { const k = (c.reply || {}).confidence || 'none'; (conf[c.t] = conf[c.t] || {high: 0, medium: 0, low: 0, none: 0})[k]++; });
+  const max = Math.max(...Object.values(T));
+  const bar = t => { const c = conf[t] || {}; return ['high', 'medium', 'low'].filter(k => c[k]).map(k => `<i class="c-${k}" style="width:${(c[k] / max * 100).toFixed(1)}%">${c[k] >= 3 ? c[k] : ''}</i>`).join(''); };
+  const off = D.earlier_off_list || [];
+  $('#c6').innerHTML = `<div class="kick">Step 4 · two keys</div>
+    <h1>Two keys have to agree.</h1>
+    <div class="sub">The local rules and Claude each pick a donor. Same donor: ready to key. Anything else goes to a person.</div>
+    <div class="keys">
+      <div class="key a" data-t=".6"><div class="cap">Key 1 · rules, on the food bank’s computer</div><div class="id">${esc(rules[1] || '—')}</div><div class="cf">${esc(rules[0] || '')}</div></div>
+      <div class="eq a" data-t="1.2">+</div>
+      <div class="key cl a" data-t="1.6"><div class="cap">Key 2 · Claude</div><div class="id">${esc(rp.donor_id || '—')}</div><div class="cf">${esc(rp.decision || '')} · confidence: ${esc(rp.confidence || '')}</div></div>
+      <div class="eq a" data-t="2.3">=</div>
+      <div class="ready a" data-t="2.7">${esc(TL[C.t])}</div>
+    </div>
+    <div class="pol">
+      ${[['AUTO', 'Both keys name the same donor', 'var(--ink)'], ['CONFIRM', 'Same donor, but words and numbers disagree', 'var(--blue)'],
+         ['PERSON', 'Keys disagree, or the evidence is thin', 'var(--tan)'], ['NEW', 'Both keys: not in the donor file', 'transparent;box-shadow:inset 0 0 0 1.5px var(--ink)']]
+        .map(([k, txt, col], i) => `<div class="pr a" data-t="${(3.3 + i * .6).toFixed(1)}"><span>${txt}</span><span class="t"><i style="background:${col}"></i>${TL[k]}</span><span class="n">${T[k]}</span></div>`).join('')}
+      <div class="pr bad a" data-t="5.9"><span>Claude names a donor it was never given <span style="font-size:16px">(an earlier run today)</span></span><span class="t">Thrown out</span><span class="n">${off.length}</span></div>
+    </div>
+    <div class="conf a" data-t="6.6"><div class="cap">Claude’s confidence, by where each check landed</div>
+      ${['AUTO', 'CONFIRM', 'PERSON', 'NEW'].map(k => `<div class="cb"><span class="l">${TL[k]}<br><span class="mute">${T[k]} checks</span></span><span class="bar">${bar(k)}</span></div>`).join('')}
+      <div class="lg"><span><i class="c-high"></i>high</span><span><i class="c-medium"></i>medium</span><span><i class="c-low"></i>low</span></div>
+      <div class="note">Confidence is shown to the reviewer. Agreement decides.</div></div>`;
+}
+
+/* 7 · a person, the spreadsheet */
+{
+  const of = t => D.checks.filter(c => c.t === t);
+  const rows = [C, of('CONFIRM')[0], of('PERSON').find(c => /trust|organization/i.test(c.q)) || of('PERSON')[0], of('NEW')[0]].filter(Boolean);
+  const total = D.checks.length;
+  const seg = [['AUTO', 'var(--ink)', '#fff'], ['CONFIRM', 'var(--blue)', '#fff'], ['PERSON', 'var(--tan)', 'var(--ink)'], ['NEW', 'var(--card)', 'var(--ink)']];
+  $('#c7').innerHTML = `<div class="kick">Step 5 · a person</div>
+    <h1>Monday morning: one spreadsheet.</h1>
+    <div class="sub">A person reads every row and keys every gift. Airlock writes nothing into Raiser’s Edge.</div>
+    <div class="xl a" data-t=".4"><div class="tb"><span>keying_sheet.xlsx</span><span>donor IDs only · names stay on the paper check</span></div>
+      <table><colgroup><col style="width:36px"><col style="width:132px"><col style="width:104px"><col style="width:78px"><col style="width:96px"><col style="width:92px"><col style="width:168px"><col><col style="width:250px"></colgroup>
+      <tr><th></th><th>Status</th><th>Tier</th><th>Check #</th><th>Donor ID</th><th>Amount</th><th>Fund</th><th>What to check</th><th>Follow-ups</th></tr>
+      ${rows.map((c, i) => `<tr class="a" data-t="${(1 + i * .7).toFixed(1)}"><td class="rn">${i + 2}</td><td><span class="st ${c.t}">${c.t === 'AUTO' ? 'Ready to key' : 'Needs you'}</span></td><td class="m">${c.t}</td>
+        <td class="m">${esc(c.row.check_number)}</td><td class="m">${esc(c.k || '')}</td><td class="m">$${money(c.amt)}</td><td>${esc(c.fund)}</td>
+        <td>${esc(short([c.q, c.note].filter(Boolean).join(' '), 200))}</td><td>${esc(short(c.acts.join('; '), 92))}</td></tr>`).join('')}
+      </table>
+      <div class="tabs"><span>Summary</span><span class="on">Batch B1</span><span>Batch B2</span><span>Batch B3</span><span>Follow-ups</span></div></div>
+    <div class="tbar a" data-t="4.6">${seg.map(([k, bg, fg]) => `<div style="width:${(T[k] / total * 100).toFixed(2)}%;background:${bg};color:${fg}">${T[k]}</div>`).join('')}</div>
+    <div class="tlab a" data-t="5.2">${seg.map(([k, bg]) => `<span><i style="background:${bg};box-shadow:inset 0 0 0 1.5px var(--ink)"></i><b>${T[k]}</b> ${TL[k].toLowerCase()}</span>`).join('')}<span class="mute">of ${total} sample checks</span></div>`;
+}
+
+/* 8 · tests */
+{
+  const order = ['AUTO', 'CONFIRM', 'PERSON', 'NEW'], cls = {AUTO: 'A', CONFIRM: 'C', PERSON: 'Q', NEW: 'N'};
+  const sample = order.flatMap(k => Array(T[k]).fill(cls[k]));
+  const CLS = ['clean', 'slip_right', 'format', 'accents', 'same_name', 'initial', 'typo', 'moved', 'wrong_slip_family', 'wrong_slip_other', 'relative_new', 'truly_new'];
+  const dots = ((D.stress_view || {}).dots) || {};
+  const stress = [...CLS, ...Object.keys(dots).filter(k => !CLS.includes(k))].flatMap(k => (dots[k] || '').split(''));
+  const sq = (arr, cols) => `<div class="sq" style="grid-template-columns:repeat(${cols},1fr)">${arr.map(c => `<i class="${c}"></i>`).join('')}</div>`;
+  const att = Array.from({length: L.cases || 0}, (_, i) => [i < V1.cases_leaked ? 'r1' : i < V1.cases_leaked + V1.blocked ? 'h1' : '',
+    i < V2.cases_leaked ? 'r2' : i < V2.cases_leaked + V2.blocked ? 'h2' : ''].join(' ').trim());
+  const tk = M.totals ? M.totals.two_key : {};
+  const sWrong = (tk.auto_wrong || 0) + (tk.confirm_wrong || 0) + (tk.new_wrong || 0);
+  const rep = D.repeat || {};
+  const nb = (label, n, of, color, t) => `<div class="nbar"><span>${label}</span><span class="b a" data-t="${t}" style="width:${(n / of * 100).toFixed(1)}%;background:${color}"></span><b>${n}</b></div>`;
+  $('#c8').innerHTML = `<div class="kick">Proof · tests</div>
+    <h1>Tested on mail built to break it.</h1>
+    <div class="sub sqkey">One square per check or attack: <i class="A"></i>ready to key <i class="C"></i>one glance <i class="P"></i>a person, right donor suggested <i class="Q"></i>a person <i class="N"></i>new donor <i class="X"></i>wrong, or leaked <i class="H"></i>held back</div>
+    <div class="tiles">
+      <div class="tile a" data-t=".5"><div class="big">${D.score.auto_wrong} <small>wrong</small></div><div class="tc">in ${D.score.auto_correct + D.score.auto_wrong} ready-to-key checks on the ${D.score.checks}-check sample, scored against the answer key</div>${sq(sample, 20)}</div>
+      <div class="tile a" data-t="1.6"><div class="big">${sWrong} <small>wrong</small></div><div class="tc">in ${M.n} harder checks we wrote: typos, accents, same names, movers, a relative’s slip</div>${sq(stress, 23)}</div>
+      <div class="tile a" data-t="2.8"><div class="flp" data-t="5.2"><div class="big"><span class="was">${V1.cases_leaked}</span><span class="now">${V2.cases_leaked}</span> <small>of ${L.cases}</small></div>
+        <div class="tc">attacks got a name or number through: <span class="was">our first version</span><span class="now">now (our first version: ${V1.cases_leaked})</span></div>${sq(att, 29)}</div></div>
+    </div>
+    <div class="tiles2">
+      <div class="tile a" data-t="6.6"><div class="big">${NO.claude ? NO.claude.exact : ''} <small>vs</small> ${NO.rules ? NO.rules.exact : ''} <small>of ${NO.n || ''} messy notes read right</small></div>
+        ${nb('Claude, through the word list', NO.claude ? NO.claude.exact : 0, NO.n || 1, 'var(--blue)', 7.2)}${nb('Keyword rules, on the full note', NO.rules ? NO.rules.exact : 0, NO.n || 1, 'var(--tan)', 7.4)}</div>
+      <div class="tile a" data-t="8"><div class="big">${rep.same_tier ?? ''} <small>of ${rep.checks ?? ''}</small></div><div class="tc">checks landed in the same group when the same payloads were sent to Claude twice</div></div>
+    </div>
+    <div class="keyline a" data-t="9">The answer key is read only by <code>uv run airlock eval</code>, for the score. We never read its rows. The harder checks get their right answers from how each one was built.</div>`;
+}
+
+/* 9 · what a one-shot build misses */
+{
+  const cat = k => (L.categories || []).find(c => c.key === k) || {};
+  const sc = L.scale || [];
+  const nul = sc.find(s => /null/i.test(s.donor_name)) || sc[0] || {};
+  const fp = M.first_parser ? M.first_parser.totals.new_wrong : '', nowNew = M.totals ? M.totals.rules.new_wrong : '';
+  const rel = (M.classes || []).find(c => c.key === 'relative_new') || {two_key: {}};
+  const tk = M.totals ? M.totals.two_key : {};
+  const sWrong = (tk.auto_wrong || 0) + (tk.confirm_wrong || 0) + (tk.new_wrong || 0);
+  const dis = D.checks.find(c => c.ev && c.ev.amounts_disagree);
+  const exs = (D.stress_view || {}).examples || {};
+  const off = D.earlier_off_list || [];
+  const w = cat('common_word_names'), st = cat('street_address');
+  const rows = [
+    [`A name hidden in a note`, `“${esc(w.example_in)}” → “${ph(w.example_v2)}”`, 'Only listed words cross. A block list of names is never complete.', `${V1.cases_leaked} → ${V2.cases_leaked}`, `of ${L.cases} attacks leak (first version → now)`],
+    [`A street address in a note`, `“${esc(short(st.example_in, 44))}”`, 'Numbers, streets and towns become placeholders.', `${st.v1_leaked ?? ''} → ${st.v2_leaked ?? ''}`, `of ${st.cases ?? ''} address attacks leak`],
+    [`A donor named “${esc((nul.donor_name || '').split(' ').pop())}” in the donor file`, 'a surname that is also a common word', 'Our first version held back every check. Now none.', `${nul.v1_blocked_of_120 ?? ''} → ${nul.v2_blocked_of_120 ?? ''}`, 'of 120 checks held back'],
+    [`Names as people write them`, esc([(exs.accents || [])[0], (exs.format || [])[0]].filter(Boolean).join('  ·  ')), 'Accents, “SURNAME, FIRST”, JR, joint checks, trusts.', `${fp} → ${nowNew}`, 'known donors called new'],
+    [`Claude names a donor it was never given`, off.length ? `${esc(off[0])}, in an earlier run today` : '', 'Code checks every ID against the list Claude was sent.', `${off.length} caught`, 'the check went to a person'],
+    [`Numbers say $${money(dis && dis.row.amount_numeric)}, words say $${money(dis && dis.row.amount_written)}`, dis ? esc(dis.id) : '', 'Records the written (legal) amount. A person takes a glance.', `${D.score.amount_correct} of ${D.score.checks}`, 'amounts right'],
+    [`A new donor who shares a surname and ZIP`, 'a spouse? a stranger?', 'Never created automatically. A person checks first.', `${rel.two_key.person ?? ''} of ${rel.n ?? ''}`, 'sent to a person'],
+    [`Fitting the answer key`, 'every team gets the same 120 tidy rows', 'We never read its rows. We wrote harder checks instead.', `${sWrong} wrong`, `in ${M.n} harder checks`],
+  ];
+  $('#c9').innerHTML = `<div class="kick">Proof · what a one-shot build misses</div>
+    <h1>Easy to miss. Each one is measured.</h1>
+    <div class="traps">${rows.map(([t, ex, d, p, ps], i) => `<div class="tr a" data-t="${(.7 + i * 1.3).toFixed(1)}">
+      <div class="t"><b>${t}</b><code>${ex}</code></div><div class="d">${d}</div><div class="p"><b>${p}</b><small>${ps}</small></div></div>`).join('')}</div>`;
+}
+
+/* 10 · end card */
+$('#c10').innerHTML = `<div class="kick">Problem 4 · mailed checks · Montgomery County Food Bank</div>
+  <h2 class="a" data-t=".2">Airlock</h2>
+  <div class="tag a" data-t=".8">Names stay at the food bank. Claude matches the checks.<br>A person approves every gift.</div>
+  <div class="stats">
+    <div class="a" data-t="1.6"><b>${D.privacy.leak_hits ?? 0}</b><span>donor names in ${D.payloads} payloads sent to Claude</span></div>
+    <div class="a" data-t="2"><b>${T.AUTO} <small style="font-size:28px">of ${D.checks.length}</small></b><span>ready to key, ${D.score.auto_wrong} wrong</span></div>
+    <div class="a" data-t="2.4"><b>${V2.cases_leaked} <small style="font-size:28px">of ${L.cases}</small></b><span>attacks got through (first version: ${V1.cases_leaked})</span></div>
+    <div class="a" data-t="2.8"><b>${D.cost ? (D.cost.per_check * 100).toFixed(1) + '¢' : ''}</b><span>per check on ${esc(D.model || '')}</span></div>
+  </div>
+  <div class="fine a" data-t="3.4">All data here is the Impact Lab’s invented sample. Airlock has not run on a real MCFB file, and it does not read check images.<br>
+    Try it: <code>uv run airlock run --offline --cache data/sample-replay</code> replays this run with no key and no network.</div>`;
+
+/* the player */
+const stage = $('#stage'), scenes = $$('.scene');
+if (STATIC) document.body.classList.add('static');
+$('#prog').innerHTML = scenes.map(s => `<i style="flex:${s.dataset.dur || 4}"><b></b></i>`).join('');
+const bars = $$('#prog b');
+let cur = 0, el = 0, last = 0, paused = Q.has('hold');
+const hooks = {};
+{
+  const path = $('#dotpath'), dot = $('#dot'), halo = $('#halo'), nodes = $$('#c2 .node');
+  const len = path.getTotalLength(), turn = 754 - 280;
+  hooks.c2 = (t, reset) => {
+    if (reset) nodes.forEach(n => n.classList.remove('done', 'hot'));
+    if (t === Infinity) { dot.setAttribute('opacity', 0); halo.setAttribute('opacity', 0); nodes.forEach(n => n.classList.add('done')); return; }
+    const p = Math.max(0, Math.min(1, (t - 1.2) / 8.4)), pt = path.getPointAtLength(p * len), on = p > 0 && p < 1;
+    const col = p * len < turn ? '#b3261e' : '#1b3f94';
+    dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); dot.setAttribute('fill', col); dot.setAttribute('opacity', on ? 1 : 0);
+    halo.setAttribute('cx', pt.x); halo.setAttribute('cy', pt.y); halo.setAttribute('stroke', col); halo.setAttribute('opacity', on ? .35 : 0);
+    for (const n of nodes) {
+      const x = n.offsetLeft, y = n.offsetTop, inside = on && pt.x >= x && pt.x <= x + n.offsetWidth && pt.y >= y && pt.y <= y + n.offsetHeight;
+      n.classList.toggle('hot', inside);
+      if (inside || (p >= 1)) n.classList.add('done');
+    }
+  };
+}
+function reveal(t) {
+  for (const x of $$('[data-t]:not(.in)', scenes[cur])) if (parseFloat(x.dataset.t) * SPEED <= t) x.classList.add('in');
+}
+function enter(i) {
+  cur = Math.max(0, Math.min(scenes.length - 1, i)); el = 0;
+  scenes.forEach((s, k) => s.classList.toggle('on', k === cur));
+  const sc = scenes[cur], keys = (sc.dataset.map || '').split(' ');
+  $$('[data-t]', sc).forEach(x => x.classList.remove('in'));
+  $('#map').classList.toggle('show', !!sc.dataset.map);
+  $$('#map span').forEach(x => x.classList.toggle('on', keys.includes(x.dataset.k)));
+  if (hooks[sc.id]) hooks[sc.id](STATIC ? Infinity : 0, true);
+  if (STATIC) reveal(Infinity);
+  draw();
+}
+function draw() {
+  bars.forEach((b, k) => { const d = parseFloat(scenes[k].dataset.dur || 0) * SPEED;
+    b.style.transform = `scaleX(${k < cur ? 1 : k > cur ? 0 : STATIC || !d ? 1 : Math.min(1, el / d)})`; });
+}
+function tick(now) {
+  const dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
+  if (!paused && !STATIC) {
+    el += dt; reveal(el);
+    const sc = scenes[cur];
+    if (hooks[sc.id]) hooks[sc.id](el / SPEED);
+    const d = parseFloat(sc.dataset.dur || 0) * SPEED;
+    if (d && el >= d && cur < scenes.length - 1) enter(cur + 1);
+  }
+  draw();
+}
+// requestAnimationFrame drives the motion; a timer keeps time moving when a browser holds frames back (a hidden window).
+let lastFrame = 0;
+function frame() { lastFrame = performance.now(); tick(lastFrame); requestAnimationFrame(frame); }
+setInterval(() => { if (performance.now() - lastFrame > 150) tick(performance.now()); }, 50);
+function setPaused(v) { paused = v; document.body.classList.toggle('paused', paused); }
+addEventListener('keydown', e => {
+  if (e.key === ' ' || e.key === 'k') setPaused(!paused);
+  else if (e.key === 'ArrowRight' || e.key === 'PageDown') enter(cur + 1);
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') enter(cur - 1);
+  else if (e.key === 'r' || e.key === 'R' || e.key === 'Home') { enter(0); setPaused(false); }
+  else if (e.key === 'End') enter(scenes.length - 1);
+  else return;
+  e.preventDefault();
+});
+stage.addEventListener('click', () => setPaused(!paused));
+let mt;
+addEventListener('mousemove', () => { document.body.classList.add('mouse'); clearTimeout(mt); mt = setTimeout(() => document.body.classList.remove('mouse'), 2200); });
+function fit() { stage.style.transform = `scale(${Math.min(innerWidth / 1600, innerHeight / 900)})`; }
+addEventListener('resize', fit); fit();
+window.go = n => enter(n - 1);
+setPaused(paused);
+enter((parseInt(Q.get('s')) || 1) - 1);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

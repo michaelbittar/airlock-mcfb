@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C106659",
+  "confidence": "high",
+  "reason": "Barcode gives C106659, and the surname, both first names on the joint check and the ZIP all match this household record; the other candidates share only the surname and ZIP, with conflicting first names.",
+  "review_question": null,
+  "amount_to_record": 30.0,
+  "amount_note": null,
+  "appeal_code": "26HOL-DM",
+  "fund": "Backpack program (restricted)",
+  "actions": [
+   {
+    "type": "fund_designation",
+    "detail": "Memo and slip note both restrict the gift to the Backpack program."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 1295,
+  "output_tokens": 195,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

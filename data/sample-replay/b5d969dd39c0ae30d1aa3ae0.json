@@ -1,0 +1,26 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C104957",
+  "confidence": "high",
+  "reason": "The only candidate, household record C104957, matches both people on this joint check by exact surname and first names, and its ZIP matches; the $15 gift is lower than this donor's usual $82.50 but fits a past holiday mail giver.",
+  "review_question": null,
+  "amount_to_record": 15.0,
+  "amount_note": null,
+  "appeal_code": "UNSOL",
+  "fund": "General operating",
+  "actions": [
+   {
+    "type": "tribute_acknowledgment",
+    "detail": "Memo says 'in memory' but no honoree name is legible in the redacted text; check the paper check for the honoree and any notification details."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 529,
+  "output_tokens": 334,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}

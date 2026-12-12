@@ -1,0 +1,30 @@
+{
+ "decision": {
+  "decision": "MATCH",
+  "donor_id": "C107601",
+  "confidence": "high",
+  "reason": "The slip ID gives C107601, and the surname, first name and ZIP on the check all match that record; it is the only candidate.",
+  "review_question": null,
+  "amount_to_record": 185.0,
+  "amount_note": "Written and numeric amounts agree at $185. This is far above the donor's usual $20 gift, which is worth a glance but does not affect the match.",
+  "appeal_code": "26HOL-DM",
+  "fund": "General operating",
+  "actions": [
+   {
+    "type": "tribute_acknowledgment",
+    "detail": "Memo says 'in memory'. No honoree name survived redaction, so check the paper check and slip for who the gift honors."
+   },
+   {
+    "type": "monthly_giving_interest",
+    "detail": "Slip note asks about monthly giving and how to sign up; the record shows no current monthly status."
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 559,
+  "output_tokens": 420,
+  "cache_read_input_tokens": 2731,
+  "cache_creation_input_tokens": 0
+ }
+}
