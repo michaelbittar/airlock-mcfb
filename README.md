@@ -12,7 +12,9 @@
 - **Fix:** the food bank's computer compares the name with the donor file. Claude gets typed evidence (a Pydantic model with no field that can hold a name) and answers in a fixed shape (structured outputs). The local rules and Claude must name the same donor. A person keys every gift.
 - **Measured:** 76 of 120 sample checks ready to key, 0 wrong. 0 wrong in 253 harder checks we wrote. 1 of 377 attacks got a name or number through; our first version let 297 through. 1.1 cents a check.
 
-**Demo:** open `demo/index.html`. It plays by itself (about 1:40), one step per screen. Space pauses, arrows step, R restarts. Stills of every screen are in `demo/shots/`.
+**Demo video:** (link in the submission form)
+
+**Demo page:** download the repo and open `demo/story.html` in a browser, full screen. Click or press → to step through 21 screens: the problem, the cast, the architecture one part at a time, the code with a worked example, and the results. The voiceover is in `docs/VOICEOVER.md`. The older self-playing page with more detail is `demo/index.html`.
 
 ## In one line
 Airlock matches each mailed check to a Raiser's Edge donor ID for the Development Coordinator at the Montgomery County Food Bank (MCFB), and gets Claude's second opinion without sending Claude a name, address, ZIP or check number.
