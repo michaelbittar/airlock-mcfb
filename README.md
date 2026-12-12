@@ -14,7 +14,7 @@
 
 **Demo video:** (link in the submission form)
 
-**Demo page:** download the repo and open `demo/story.html` in a browser, full screen. Click or press → to step through 21 screens: the problem, the cast, the architecture one part at a time, the code with a worked example, and the results. The voiceover is in `docs/VOICEOVER.md`. The older self-playing page with more detail is `demo/index.html`.
+**Demo page (live):** https://michaelbittar.github.io/airlock-mcfb/demo/story.html (or open `demo/story.html` from the repo in a browser, full screen). Click or press → to step through 21 screens: the problem, the cast, the architecture one part at a time, the code with a worked example, and the results. The voiceover is in `docs/VOICEOVER.md`. The older self-playing page with more detail is `demo/index.html`.
 
 ## In one line
 Airlock matches each mailed check to a Raiser's Edge donor ID for the Development Coordinator at the Montgomery County Food Bank (MCFB), and gets Claude's second opinion without sending Claude a name, address, ZIP or check number.
